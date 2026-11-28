@@ -121,6 +121,8 @@ def get_child_fk_col(parent, child, schema_data):
         return 'issuer_user_id'
     if parent == 'users' and child == 'work_order_isolations':
         return 'lease_holder_user_id'
+    if parent == 'users' and child == 'plant_layout_revisions':
+        return 'approved_by_user_id'
         
     expected_fk = parent
     if expected_fk.endswith('ies'): expected_fk = expected_fk[:-3] + 'y_id'

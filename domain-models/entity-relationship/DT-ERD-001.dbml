@@ -529,7 +529,7 @@ Ref: "mtto"."work_orders"."id" < "vis"."work_order_isolations"."work_order_id" [
 Ref: "vis"."isolation_points"."id" < "vis"."work_order_isolations"."isolation_point_id" [delete: restrict, update: cascade]
 Ref: "adm"."users"."id" < "vis"."work_order_isolations"."lease_holder_user_id" [delete: set null, update: cascade]
 Ref: "tax"."functional_locations"."id" < "vis"."plant_layout_revisions"."functional_location_id" [delete: restrict, update: cascade]
-Ref: "adm"."users"."id" < "vis"."plant_layout_revisions"."user_id" [delete: set null, update: cascade]
+Ref: "adm"."users"."id" < "vis"."plant_layout_revisions"."approved_by_user_id" [delete: set null, update: cascade]
 Ref: "adm"."users"."id" < "adm"."user_roles"."user_id" [delete: cascade, update: cascade]
 Ref: "adm"."roles"."id" < "adm"."user_roles"."role_id" [delete: cascade, update: cascade]
 Ref: "adm"."roles"."id" < "adm"."role_permissions"."role_id" [delete: cascade, update: cascade]
