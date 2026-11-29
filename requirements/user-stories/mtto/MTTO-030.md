@@ -36,14 +36,14 @@ applicable_trs:
 | FR-106 | The system shall allow the transition of a standard work order toward a warranty claim status, notifying responsible personnel regarding the initiation of the external process. | Functional Suitability | Medium | Enterprise Integration Patterns |
 | FR-107 | The system shall require selecting or entering a categorized technical justification when opting to proceed with internal maintenance on an Equipment Unit with an active warranty. | Functional Suitability | High | Compliance / Audit Trail Best Practices |
 | FR-109 | The system shall not present warranty alerts when the coverage has expired according to the Equipment Unit's master records. | Functional Suitability | High | Enterprise Asset Management (EAM) Best Practices |
-| FR-114 | The system shall validate the presence of a justification for the voluntary omission of external coverages, blocking flow advancement if the mandatory field is empty. | Functional Suitability | High | ISO 14224:2016 / EAM Data Quality |
+| FR-114 | The system shall validate the presence of a justification for the voluntary omission of external coverages, blocking flow advancement if the mandatory field is empty. | Functional Suitability | High | ISO 55001:2014, Clause 7.5 / Wireman Vol. 4 (CMMS Warranty Administration) |
 | FR-115 | The system may present comparative intervention cost information when historical data permits such estimation. | Functional Suitability | Low | Enterprise Asset Management (EAM) Best Practices |
 
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
 | NFR-108 | Every decision of internal maintenance on warranted Equipment Units shall be recorded with its respective technical justification and timestamp. | Security | High | ISO/IEC 27001:2022, Annex A.8.15 (Logging) |
-| NFR-110 | Authorized personnel may manage and update warranty parameters from the Equipment Unit's technical record in the master catalog. | Security | High | NIST SP 800-192 (RBAC Framework) |
+| NFR-110 | Authorized personnel may manage and update warranty parameters from the Equipment Unit's technical record in the master catalog. | Security | High | ANSI/INCITS 359-2012 (R2017) / NIST SP 800-53 Rev. 5 (AC-3, AC-6) |
 | NFR-111 | The validation of warranty validity must be performed in < 2 seconds to avoid interrupting the operational flow in the field. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-112 | Warranty alerts must be presented clearly and prominently, ensuring the user perceives the warning before proceeding. | Interaction Capability | High | Nielsen Norman Group (NN/g) - Visibility of System Status |
 | NFR-113 | The Equipment Unit's warranty data must be available during the consultation of the technical record in the field. | Flexibility | High | Offline-First Design Principles |

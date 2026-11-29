@@ -29,7 +29,7 @@ _No acceptance criteria in gherkin.csv for this US._
 ## Functional Requirements (FR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| FR-043 | On the detail screen of an Equipment Unit or component, the system shall display a documentation section with the list of manuals, blueprints, and guides associated with that hierarchical level. | Functional Suitability | High | ISO 14224:2016, Section 6 — Taxonomy |
+| FR-043 | On the detail screen of an Equipment Unit or component, the system shall display a documentation section with the list of manuals, blueprints, and guides associated with that hierarchical level. | Functional Suitability | High | ISO 55001:2014, Clause 7.5 (Documented information) & ISO 14224:2016, Clause 8.2 |
 | FR-044 | Each document must present descriptive metadata: title, version, update date, and local availability status. | Functional Suitability | High | ISO 9001 — Documented Information Control |
 | FR-045 | The system shall allow the visualization of technical documents via an integrated viewer, without requiring the user to be redirected to an external application. | Functional Suitability | High | Interaction Design Best Practices |
 | FR-047 | The system shall allow the Technician to individually mark documents for offline consultation. The system shall visually confirm when the document is available locally. | Functional Suitability | High | Offline-First Design Principles |
@@ -45,9 +45,9 @@ _No acceptance criteria in gherkin.csv for this US._
 | NFR-052 | The opening of locally stored documents must complete in < 2 seconds to guarantee operational fluidity. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-053 | The local search engine must return results in < 1 second for the end user. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-054 | The verification of document versions must be performed in the background without impacting the interface's interactivity. | Performance Efficiency | High | Asynchronous Worker Patterns |
-| NFR-055 | The document viewer must maintain the reading state (current page, zoom level) upon device orientation changes. | Interaction Capability | Low | Web Rendering Optimization Standards |
+| NFR-055 | The document viewer must maintain the reading state (current page, zoom level) upon device orientation changes. | Interaction Capability | Low | NN/g Session State Persistence / ADR-004 (.NET MAUI Blazor Hybrid Lifecycle) |
 | NFR-056 | The system must support the automatic resumption of downloads in the event of network connectivity interruptions. | Reliability | High | Enterprise Integration Patterns (Retry Mechanisms) |
-| NFR-057 | The query interface must be compatible with the mobile devices and operating systems defined in the plant's standards. | Flexibility | High | Responsive Web Design Standards |
+| NFR-057 | The query interface must be compatible with the mobile devices and operating systems defined in the plant's standards. | Flexibility | High | ADR-004 (.NET MAUI Blazor Hybrid) / W3C WCAG 2.1 AA |
 
 ## Source
 - Automatically generated from [user-stories.csv](../../data/user-stories.csv), [gherkin.csv](../../data/gherkin.csv) and [srs.csv](../../data/srs.csv).

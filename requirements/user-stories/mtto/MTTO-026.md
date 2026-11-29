@@ -42,20 +42,20 @@ applicable_trs:
 | FR-066 | The system shall allow querying the technical breakdown of the priority calculation, referencing the industrial standards applicable to each factor. | Functional Suitability | Low | ISO/IEC 25010:2023 — Functional Suitability (Appropriateness) |
 | FR-067 | The system shall provide advanced filtering capabilities by priority category, Functional Location, and date ranges. | Functional Suitability | High | Nielsen Norman Group (NN/g) - Information Filtering |
 | FR-068 | The system shall generate grouping recommendations when it detects multiple pending priority interventions on the same physical Equipment Unit. | Functional Suitability | Medium | Reliability-Centered Maintenance (RCM) Principles |
-| FR-069 | The prioritized backlog information may be exported in structured formats for analysis in external tools. | Functional Suitability | Medium | Data Portability Principles |
-| FR-074 | The calculation engine must be deterministic: the same inputs for equipment criticality and work class must produce identical scores throughout the system. | Functional Suitability | High | ISO/IEC 25010:2023 — Functional Suitability (Accuracy) |
-| FR-075 | The system shall automatically recalculate priorities upon changes in the criticality of master equipment to keep the backlog updated. | Functional Suitability | High | ACID Database Transaction Properties (Consistency) |
+| FR-069 | The prioritized backlog information may be exported in structured formats for analysis in external tools. | Functional Suitability | Medium | IETF RFC 4180 (CSV) & RFC 8259 (JSON) / Wireman Vol. 4 |
+| FR-074 | The calculation engine must be deterministic: the same inputs for equipment criticality and work class must produce identical scores throughout the system. | Functional Suitability | High | ISO/IEC 25010:2023 — Functional Suitability (Functional correctness) |
+| FR-075 | The system shall automatically recalculate priorities upon changes in the criticality of master equipment to keep the backlog updated. | Functional Suitability | High | Domain-Driven Design / Event-Driven Architecture & Standard EAM RIME |
 | FR-076 | Significant changes in the priority category of an intervention must automatically notify the responsible planning personnel. | Functional Suitability | Medium | Enterprise Integration Patterns (Publish-Subscribe) |
 
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
 | NFR-061 | The system shall classify and visually differentiate requests into priority bands according to their score (e.g., >80: Emergency, 50-79: High, 20-49: Normal, <20: Low). | Interaction Capability | High | The High Performance HMI Handbook |
-| NFR-062 | The management dashboard shall organize requests descending by RIME Score, restricting manual alteration of the order to authorized profiles (Supervisors). | Security | High | NIST SP 800-192 (RBAC Framework) |
+| NFR-062 | The management dashboard shall organize requests descending by RIME Score, restricting manual alteration of the order to authorized profiles (Supervisors). | Security | High | ANSI/INCITS 359-2012 (R2017) / NIST SP 800-53 Rev. 5 (AC-3, AC-6) |
 | NFR-070 | The RIME Score calculation upon changes in the Work Class must be performed in <100ms in the user interface. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-071 | The operational dashboard visualization must maintain a response of < 2 seconds with large volumes of information. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-072 | The master configuration parameters of the prioritization model must be versioned and protected against unauthorized access. | Security | High | NIST SP 800-53 (Configuration Management) |
-| NFR-073 | The visibility of technical priority scores shall be restricted to the roles defined in the system's governance policy. | Security | High | NIST SP 800-192 (RBAC Framework) |
+| NFR-073 | The visibility of technical priority scores shall be restricted to the roles defined in the system's governance policy. | Security | High | ANSI/INCITS 359-2012 (R2017) / NIST SP 800-53 Rev. 5 (AC-3, AC-6) |
 
 ## Source
 - Automatically generated from [user-stories.csv](../../data/user-stories.csv), [gherkin.csv](../../data/gherkin.csv) and [srs.csv](../../data/srs.csv).

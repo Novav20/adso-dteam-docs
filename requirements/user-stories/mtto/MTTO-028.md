@@ -35,8 +35,8 @@ applicable_trs:
 |---|---|---|---|---|
 | FR-077 | The system shall allow access to the technical assistance interface from the Work Orders, maintaining the active session's query history. | Functional Suitability | High | Conversational UI Patterns |
 | FR-078 | The system shall process natural language queries, searching for related concepts within the Equipment Unit's documentary base. | Functional Suitability | High | Retrieval-Augmented Generation (RAG) Architecture |
-| FR-081 | The assistant shall detect queries outside the maintenance domain, redirecting the user to the corresponding technical support channels. | Functional Suitability | High | Domain-Driven Design / AI Guardrails |
-| FR-084 | The system shall allow technical personnel to rate the utility of the received responses to feed the engine's continuous improvement processes. | Functional Suitability | Medium | RLHF (Reinforcement Learning from Human Feedback) |
+| FR-081 | The assistant shall detect queries outside the maintenance domain, redirecting the user to the corresponding technical support channels. | Functional Suitability | High | OWASP Top 10 for LLM Applications / NIST AI RMF 1.0 (Safe) |
+| FR-084 | The system shall allow technical personnel to rate the utility of the received responses to feed the engine's continuous improvement processes. | Functional Suitability | Medium | NIST AI RMF 1.0 (Measure & Manage) / Human-in-the-Loop Feedback Patterns |
 
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
@@ -48,7 +48,7 @@ applicable_trs:
 | NFR-085 | The system shall provide an administrative dashboard to supervise executed queries and manage possible inconsistencies detected in responses. | Maintainability | High | NIST AI Risk Management Framework (RMF) - Accountability |
 | NFR-086 | The processing of the query and the generation of the technical response must complete in < 15 seconds to guarantee field fluidity. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-087 | The system must feature retry mechanisms against transient failures in communication with the intelligence service. | Reliability | High | Enterprise Integration Patterns (Retry Mechanisms) |
-| NFR-088 | The engine shall guarantee consistent and objective results for the same query, minimizing the variability of the generated responses. | Reliability | High | AI Model Determinism / Temperature Control |
+| NFR-088 | The engine shall guarantee consistent and objective results for the same query, minimizing the variability of the generated responses. | Reliability | High | NIST AI RMF 1.0 (Valid and Reliable) |
 | NFR-089 | The system shall apply data minimization policies, storing only the summaries and metadata necessary for operational traceability. | Security | High | GDPR / Data Minimization Principles |
 | NFR-090 | The system shall maintain response latency as the available documentary repository grows. | Performance Efficiency | Medium | ISO/IEC 25010:2023 — Performance Efficiency (Capacity) |
 

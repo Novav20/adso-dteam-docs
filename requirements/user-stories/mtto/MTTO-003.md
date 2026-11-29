@@ -47,7 +47,7 @@ applicable_trs:
 | NFR-025 | The system shall support files up to 50 MB per individual upload. | Performance Efficiency | Medium | ISO/IEC 25010:2023 - Performance Efficiency (Capacity) |
 | NFR-026 | The upload processing and confirmation time must be < 5 seconds under normal network conditions. | Performance Efficiency | Medium | ISO/IEC 25010:2023 - Performance Efficiency (Time behavior) |
 | NFR-027 | The document storage infrastructure must feature redundancy to prevent the loss of critical technical evidence. | Reliability | High | ISO/IEC 25010:2023 - Reliability (Recoverability) |
-| NFR-028 | The upload interface shall be fully functional and maintain visual consistency across both desktop browsers and mobile devices. | Interaction Capability | Medium | W3C Responsive Web Design (RWD) Guidelines |
+| NFR-028 | The upload interface shall be fully functional and maintain visual consistency across both desktop browsers and mobile devices. | Interaction Capability | Medium | W3C WCAG 2.1 SC 1.4.10 (Reflow) & CSS Media Queries / ADR-004 |
 | NFR-029 | The system shall perform automated malware scanning on all uploaded files before allowing them to be viewed or downloaded by other users. | Security | Low | OWASP Application Security Verification Standard (V12) |
 
 ## Source

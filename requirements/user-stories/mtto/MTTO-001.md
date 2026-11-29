@@ -45,8 +45,8 @@ applicable_trs:
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| NFR-007 | The scheduling service must have fault tolerance and automatic retry mechanisms to recover from service interruptions. | Reliability | High | Offline-First Design Principles (Google Developers) |
-| NFR-008 | The management interface shall respond to user interactions in under 1 second to maintain planning workflow fluidity. | Performance Efficiency | Medium | The High Performance HMI Handbook (Hollifield) |
+| NFR-007 | The scheduling service must have fault tolerance and automatic retry mechanisms to recover from service interruptions. | Reliability | High | Enterprise Integration Patterns (Retry) / Background Scheduler Resilience |
+| NFR-008 | The management interface shall respond to user interactions in under 1 second to maintain planning workflow fluidity. | Performance Efficiency | Medium | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) & NN/g Response Time Limits |
 | NFR-009 | The system shall support the continuous growth of plan volumes without perceptible performance degradation. | Performance Efficiency | Medium | ISO/IEC 25010:2023 - Performance Efficiency (Capacity) |
 
 ## Source
