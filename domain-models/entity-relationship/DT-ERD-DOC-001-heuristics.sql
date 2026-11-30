@@ -28,6 +28,19 @@ CREATE EXTENSION IF NOT EXISTS timescaledb;
 SELECT create_hypertable(
     'vis.telemetry_signals',
     'timestamp',
+    chunk_time_interval => INTERVAL '1 day',
+    if_not_exists => TRUE
+);
+
+ALTER TABLE vis.telemetry_signals SET (
+    timescaledb.enable_columnstore = true,
+    timescaledb.segmentby = 'equipment_unit_id, signal_type',
+    timescaledb.orderby = 'timestamp DESC'
+);
+
+SELECT add_columnstore_policy(
+    'vis.telemetry_signals',
+    compress_after => INTERVAL '7 days',
     if_not_exists => TRUE
 );
 

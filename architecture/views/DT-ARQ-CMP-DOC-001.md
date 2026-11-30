@@ -37,7 +37,7 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **media_repo** | Media Repository | Secondary Port (Out) | IMediaRepository | Manages SAS token issuance for external evidence storage (ADR-008). |
 | **api_controllers** | REST API Controllers | Driving Adapter | Minimal APIs | Exposes HTTPS `/api/v1/...` endpoints; enforces optimistic concurrency control using PostgreSQL `xmin` mapped to EF Core `ConcurrencyToken` (`ETag` / `If-Match`, `DT-ARQ-DB-DOC-001 §3.12`). |
 | **signalr_hub** | SignalR Hub | Driving Adapter | SignalR.Hub | Persistent bidirectional channel over WebSockets (WSS); degrades to polling if the industrial network fails. |
-| **telemetry_listener** | Telemetry Listener (IoT) | Driving Adapter | IHostedService | Asynchronous consumer (AMQP) of the Azure IoT Hub broker; injects telemetry to the LOTO port. |
+| **telemetry_listener** | Telemetry Listener (IoT) | Driving Adapter | IHostedService | Asynchronous `EventProcessorClient` (AMQP, Blob checkpoints in `object_storage`) with `BoundedChannel(Wait)` backpressure, OPC UA `StatusCode` quality gate, and hysteresis/On-Delay filtering before LOTO/CBM escalation. |
 | **sync_worker** | Background Sync Worker | Driving Adapter | IHostedService | Asynchronously and idempotently processes offline queues transmitted from mobile clients after recovering connection (TR-007). |
 | **tax_port** | Taxonomy Port | Primary Port (In) | ITaxonomyService | Manages the ISO 14224 hierarchy (asset registration, decommissioning, re-parenting, and cycle validation). |
 | **mtto_port** | Maintenance Port | Primary Port (In) | IWorkOrderService | Backlog administration, priority calculations, preventive scheduling, and failure reporting. |
@@ -54,12 +54,12 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **notify_port** | Notification Port | Secondary Port (Out) | INotificationPort | Synchronous broadcast of safety alerts and LOTO status to the outside. |
 | **telemetry_bus** | Telemetry Stream Bus | Domain Service | ITelemetryBus | Internal pub/sub channel for high-frequency safety telemetry streams. |
 | **telemetry_repo** | Telemetry Repository Port | Secondary Port (Out) | ITelemetryRepository | Persistence interface for historical time-series data. |
-| **telemetry_ef_adapter**| Telemetry EF Adapter | Driven Adapter | TelemetryDbContext | Unit of Work; optimized bulk-inserts into TimescaleDB. |
+| **telemetry_ef_adapter**| Telemetry EF Adapter | Driven Adapter | NpgsqlBinaryImporter / TelemetryDbContext | High-throughput `COPY BINARY` (`NpgsqlDbType.Numeric`) persistence into TimescaleDB chunks + `LATERAL` reads. |
 | **tax_ef_adapter** | Taxonomy EF Adapter | Driven Adapter | TaxonomyDbContext | Unit of Work for Taxonomy domain schema. |
 | **mtto_ef_adapter** | Maintenance EF Adapter | Driven Adapter | MaintenanceDbContext | Unit of Work for Maintenance domain schema. |
 | **inv_ef_adapter** | Inventory EF Adapter | Driven Adapter | InventoryDbContext | Unit of Work for Inventory domain schema. |
 | **sec_ef_adapter** | Security EF Adapter | Driven Adapter | SecurityDbContext | Unit of Work; persists AuditLog to append-only table. |
-| **signalr_broadcaster**| SignalR Broadcaster | Driven Adapter | IHubContext<T> | Broadcasts data to SignalR channels filtering by authorized role. |
+| **signalr_broadcaster**| SignalR Broadcaster | Driven Adapter | IHubContext<T> | Dual-lane broadcast: `BoundedChannel(DropOldest)` for `ReceiveTelemetryReading` vs. non-droppable lane for safety/LOTO events, role-filtered. |
 | **db_postgres** | PostgreSQL Master | External System | Relational Database | Master relational store (PostgreSQL 18 + TimescaleDB). |
 | **azure_iot** | Azure IoT Hub | External System | Cloud Broker | Managed broker for asynchronous telemetry ingestion. |
 | **redis_cache** | Redis Cache | External System | In-Memory Datastore | Distributed cache for idempotency keys. |
