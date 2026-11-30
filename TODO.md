@@ -1,6 +1,6 @@
 # DTEAM: Product Engineering Roadmap & Technical Tasks
 
-This file is the Single Source of Truth (SSoT) for engineering deliverables, architectural tasks, and implementation milestones for the DTEAM system (Asset Performance Management / Digital Twin).
+This file is the Single Source of Truth (SSoT) for **promoted, prioritized, and ordered engineering execution tasks** for the DTEAM system (Asset Performance Management / Digital Twin). Discovered limitations, future ideas, and unscheduled gaps are triaged before promotion here.
 
 All documentation and specifications referenced here reside in `adso-dteam-docs/` and are authored strictly in **100% Technical English**.
 
@@ -107,7 +107,7 @@ All documentation and specifications referenced here reside in `adso-dteam-docs/
 - [x] **DT-UI-SVG-DOC-001: SVG Ingestion Contract (v2.3 Approved)**
   - [x] Normative 7-layer standard (`L-CIVL-BOTM`, `L-CIVL-PROP`, `L-CIVL-PUBROAD`, `L-MECH-EQPM`, `L-PIPE-PROC`, `L-INSP-INST`, `L-FIRE-PROT`, `L-ELEC-HAZ`, `L-ANNO-TEXT`).
   - [x] ISO 14224 binding attributes (`data-func-loc`, `data-equip-id`, `data-status`) and generalizable `CALIBRATION-VECTOR` (`data-nominal-span="0.65"`).
-  - [x] MOC audit header metadata (`data-moc-id`, `data-rev-number`, `data-checksum-sha256`), `$6,000$-node` operational target (`15,000` hard cap), ISO 128 4-tier zoom-adaptive scaling, dynamic `3.0 px` text halos, and spatial clearance Rules 4–6 (`DT-UI-SVG-DOC-001.md`).
+  - [x] MOC audit header metadata (`data-moc-id`, `data-rev-number`, `data-checksum-sha256`), `$5,000$-node` operational target (`15,000` hard cap), ISO 128 4-tier zoom-adaptive scaling, dynamic `3.0 px` text halos, and spatial clearance Rules 4–6 (`DT-UI-SVG-DOC-001.md`).
 
 - [x] **Universal Markdown Relative Links Migration**
   - [x] 100% universal Markdown relative links across all specifications and architectural docs.
@@ -137,7 +137,7 @@ All documentation and specifications referenced here reside in `adso-dteam-docs/
   - [x] Resolve all missing `CHECK` enums and explicit FK mappings (`issuer_user_id`, `lease_holder_user_id`, `subunit_id`, `maintainable_item_id`) in [`scripts/generate_ddl.py`](scripts/generate_ddl.py) with strict fail-fast validation.
   - [x] Reconcile 4-dimensional `EquipmentUnit` state transitions in [`DT-DM-DOC-002.md`](domain-models/class/DT-DM-DOC-002.md) and promote [`DT-UL-DOC-001.md`](domain-models/ubiquitous-language/DT-UL-DOC-001.md) to `APPROVED`.
 
-- [ ] **Pre-Implementation Architecture & Contract Alignment (Batch 3)**
+- [x] **Pre-Implementation Architecture & Contract Alignment (Batch 3)**
   - [x] Resolve `ITaxonomyService` vs. `IInventoryService` ownership of `INV-025` (`SwapAssetAsync`) in [`DT-ARQ-CMP-DOC-001.md`](architecture/views/DT-ARQ-CMP-DOC-001.md).
   - [x] Document the Cross-DbContext Unit of Work / Shared `DbConnection` transaction pattern in [`DT-ARQ-DB-DOC-001.md`](architecture/DT-ARQ-DB-DOC-001.md).
   - [x] Define the canonical multi-project `.sln` structure (`Dteam.Contracts`, shared `Dteam.Ui` Razor Class Library, `Dteam.Web`, `Dteam.Mobile`, modular monolith assemblies, and `.NET Aspire` local orchestration) in [`DT-ARQ-TECH-001.md`](architecture/DT-ARQ-TECH-001.md).
@@ -151,23 +151,31 @@ All documentation and specifications referenced here reside in `adso-dteam-docs/
 
 ---
 
-## Phase 4: Frontend Implementation (.NET 10 / C# 14 / Blazor Hybrid)
+## Phase 4: Implementation & Verification (`adso-dteam-code` — Prioritized Execution Queue)
 
-- [ ] **Pre-Phase 4 Documentation Quality & Governance Gate**
-  - [x] **Human Readability, DRY & SSoT Audit:** Eliminate fragile hardcoded prose values, cross-layer content misplacement, and redundant DTO/formula duplication; resolve carried non-blocking audit notes (`NB-01..NB-08`, `DT-ARQ-CMP-001-component-model.dsl` stereotype, `adm.password_policies` coverage in `DT-DM-DOC-*`/`DT-ARQ-DB-DOC-001`).
-  - [x] **Dimension-Agnostic 2D/3D Ubiquitous Language:** Decouple rendering-specific 2D/SVG terminology from core domain concepts in [`DT-UL-DOC-001.md`](domain-models/ubiquitous-language/DT-UL-DOC-001.md) and domain/use-case docs.
-  - [x] **Modular Guardrail Suite (`scripts/verify_all.py`):** Refactor monolithic checks into `parsers/` (single-pass Markdown, C#, SQL), `rules/` (pure seam checks covering `GRD-01`–`GRD-21`), and thin `SKILL.md` workflow guides.
-  - [ ] Codify Offline-First & Outbox guard skill: `.agents/skills/dteam-offline-sync-guard/` ([ADR-006](architecture/adr/ADR-006.md)).
-  - [ ] Build automated C# SSoT contract verifier (`verify_csharp_contracts.py` / ArchUnitNET) — Markdown-level `GRD-05`..`08` done; compiled C# `.sln` ArchUnitNET/Roslyn check pending Phase 4.
-  - [ ] Execute `.NET 10 MAUI Blazor Hybrid + SQLCipher` Walking Skeleton spike.
+> **Execution Order:** Tasks below are ordered strictly by dependency and safety risk. Do not start vertical slices (4.4) until Steps 4.1–4.3 pass verification.
 
-- [ ] **Razor Components Migration**
-  - [ ] `CanvasViewport2D.razor`: Pan and focal zoom SVG engine with optimized JSInterop.
-  - [ ] `ViewportToolbar.razor`: Floating navigation and tag search toolbar.
-  - [ ] `AssetTaskFaceplate.razor`: Adaptable container (Desktop lateral sidebar / Tablet bottom sheet).
-  - [ ] Subcomponents: `MovingAnalogIndicator.razor`, `ActiveWorkOrdersList.razor`, `SafetyContextSummary.razor`.
+### 4.1. Deterministic Solution Scaffold & Core Contracts (Priority P0)
+- [ ] **Initialize `adso-dteam-code` (`Dteam.sln`):** Python + `dotnet` CLI scaffold creating `AppHost`, `ServiceDefaults`, `Contracts`, `Shared`, `Ui`, `Modules/Dteam.*`, `Api`, `Web`, `Mobile`, and `tests/*` per [`DT-ARQ-TECH-001.md`](architecture/DT-ARQ-TECH-001.md).
+- [ ] **Build & License Guardrails:** Configure `Directory.Build.props` (`<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`), `.editorconfig`, and safe NuGet policy (ban `AutoMapper`, `MediatR`, `FluentAssertions v8+`, `MassTransit v9+`; standardize on `Shouldly`/`xUnit`, manual mapping, and `IEventBus`).
+- [ ] **Shared Contracts & Error Taxonomy (`Dteam.Contracts` & `Dteam.Shared`):** Generate canonical enums from [`DT-DM-DOC-001.md`](domain-models/class/DT-DM-DOC-001.md) §4, implement `Result<T>` + `ErrorType` → RFC 7807 `ProblemDetails` (`<MODULE>.<ENTITY>.<RULE>`), and compile `.feature` files from [`gherkin.csv`](requirements/data/gherkin.csv) into `Dteam.Acceptance.Tests`.
+- [ ] **Architecture Tests (`Dteam.Architecture.Tests`):** Enforce hexagonal layer boundaries, `internal` module isolation, and zero `EF Core` / direct `HttpClient` bypasses in `Dteam.Mobile` via `NetArchTest.Rules`.
 
-- [ ] **SignalR Telemetry & Offline Store**
-  - [ ] Real-time subscription by `TagNumber` with debouncing on rapid selections.
-  - [ ] Priority 4 diagnostic fallback upon heartbeat timeout or connection loss.
-  - [ ] SQLCipher encrypted local database with outbox command queue and SHA-256 evidence sealing.
+### 4.2. Walking Skeleton & Critical Technical Spikes (Priority P0)
+- [ ] **Local Orchestration & Persistence Spike:** Boot `Dteam.AppHost` with PostgreSQL 18 + TimescaleDB (`DT-ERD-001.sql`, `1-day` chunks, `compress_after => 7 days`) and Redis 7.x; verify `Dteam.Integration.Tests` (`Aspire.Hosting.Testing`) `DbContext.Model` parity against `DT-ERD-001.sql`.
+- [ ] **Mobile SQLCipher & Android 14/15 Lifecycle Spike (`Dteam.Mobile`):** Implement `SqlCipherConnectionFactory` (`PRAGMA key` → `WAL` → `busy_timeout = 5000` → `synchronous = NORMAL`), singleton writer `SemaphoreSlim(1,1)` + `BEGIN IMMEDIATE`, `AndroidX.WorkManager` `SyncOutbox` drain, and session-scoped `loto_watchdog` (`ElapsedRealtime` monotonic check).
+- [ ] **Spatial SVG & Telemetry Interop Spike (`Dteam.Ui` + `Dteam.Api`):** Implement `CanvasViewport2D.razor` (`ShouldRender()` isolated, JS `viewBox` pan/zoom, `StaticContentCacheControlProvider`), client `16ms–50ms` coalescing buffer, `EventProcessorClient` + `BoundedChannel(Wait)` + `NpgsqlBinaryImporter` (`NpgsqlDbType.Numeric`), and server dual-lane SignalR (`DropOldest` MAI vs. guaranteed safety lane).
+- [ ] **Mobile Profiling & Early Cloud Baseline:** Verify `>= 30 FPS` on `5,000`-node SVG + `0` SQLCipher lock errors on Android (`#if DEBUG` DevTools, `dotnet-dsrouter`, `dotnet-trace`), then validate early single-node Docker VPS deploy (TLS 1.3 + SignalR WSS) under GitHub Flow + SemVer.
+
+### 4.3. Agentic SOP Skills & CI Enforcement (Priority P1)
+- [ ] **Implementation SOP Skills:** Add `dteam-offline-sync-guard`, `dteam-contracts-api-sync`, `dteam-db-ef-timescale-sync`, and `dteam-blazor-ui-sync` with local `pre-commit`/`pre-push` hooks and GitHub Actions CI + `main` branch protection.
+- [ ] **Executable Traceability & Mutation Gates:** Enforce `@US-ID`/`@FR-ID` Reqnroll tags, `Coverlet` coverage, `OpenAPI` vs. `Dteam.Contracts` parity, and `Stryker.NET` mutation testing on `Domain/`.
+
+### 4.4. MVP Vertical Slices (Priority P1 — Ordered by Dependency & Safety Risk)
+- [ ] **Slice Group A — Security & Governance (`ADM`):** `ADM-013` (RBAC/SoD) → `ADM-014` (User Lifecycle/Lockout) → `ADM-032` (WORM SHA-256 `AuditLog`).
+- [ ] **Slice Group B — Taxonomy & Inventory (`INV`):** `INV-027` (Functional Locations L1–L5) → `INV-005` (Equipment Onboarding) → `INV-007` (Commissioning Gate) → `INV-031` (Spare Parts Catalog) → `INV-006` (Kardex Movements + Outbox) → `INV-025` (Atomic Rotable Swap via `SharedDbConnection`).
+- [ ] **Slice Group C — Maintenance Execution (`MTTO`):** `MTTO-001` (Calendar Plans) → `MTTO-029` (Battery Limits + L7/L8) → `MTTO-026` (RIME Backlog) → `MTTO-023` (Usage/CBM Monotonic Triggers + OPC UA Quality/Hysteresis) → `MTTO-002` (Two-Stage WO Closure `SOD-MTTO-01` + SHA-256 Media).
+- [ ] **Slice Group D — Digital Twin & Safety (`VIS`):** `VIS-033` (2D Plant Canvas + Faceplate) → `VIS-008` (PTW + SIMOPS Layer) → `VIS-011` (LOTO Zero-Energy `0.0 V`/`0.5 psig` + `ConfirmTryOut()` + `OFFLINE_LOTO_LEASE`).
+
+### 4.5. Promoted Post-MVP Backlog (Unscheduled — Promote from Roadmap Only After MVP Release)
+- [ ] *Reserved for Post-MVP evolutions once MVP slices (4.4) pass full acceptance.*
