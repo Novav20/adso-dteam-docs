@@ -169,18 +169,18 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm |
 | --- | --- | --- |
-| SEVERE | Facilities not enclosed or outdoors; exposed to vibration, heat, dust, or salt spray. | ISO 14224:2016 Table A.70 |
-| MODERATE | Partially enclosed or moderately exposed facilities; natural ventilation. | ISO 14224:2016 Table A.70 |
-| LOW | Enclosed or indoor facilities; minimal exposure; mechanical ventilation. | ISO 14224:2016 Table A.70 |
-| UNKNOWN | Information on environmental exposure is not available. | ISO 14224:2016 Table A.70 |
+| SEVERE | Facilities not enclosed or outdoors; exposed to vibration, heat, dust, or salt spray. | ISO 14224:2016 Clause 9.4 / Table 5 (Environmental context; values aligned with Annex A, e.g., Table A.70) |
+| MODERATE | Partially enclosed or moderately exposed facilities; natural ventilation. | ISO 14224:2016 Clause 9.4 / Table 5 (Environmental context; values aligned with Annex A, e.g., Table A.70) |
+| LOW | Enclosed or indoor facilities; minimal exposure; mechanical ventilation. | ISO 14224:2016 Clause 9.4 / Table 5 (Environmental context; values aligned with Annex A, e.g., Table A.70) |
+| UNKNOWN | Information on environmental exposure is not available. | ISO 14224:2016 Clause 9.4 / Table 5 (Environmental context; values aligned with Annex A, e.g., Table A.70) |
 
 #### 4.7 MaintainableItem.status
 
 | Value | Meaning | Reference Norm |
 | --- | --- | --- |
 | OPERATIONAL | Healthy and operating within design parameters. | ISO 13374 (Normal) |
-| DEGRADED | Partial failure or condition warning; requires monitoring or planned intervention. | ISO 14224 (Partial Failure) / ISO 13374 (Alert) |
-| FAILED | Complete functional failure; the item can no longer perform its required function. | ISO 14224 (Complete Failure) |
+| DEGRADED | Degraded failure or incipient condition warning; requires monitoring or planned intervention. | ISO 14224:2016 Clause 3.28 / Table 6 (Degraded failure; covers Incipient failure monitoring) / ISO 13374 (Alert) |
+| FAILED | Critical functional failure; the item can no longer perform its required function. | ISO 14224:2016 Clause 3.28 / Table 6 (Critical failure) |
 | UNDER_REPAIR | The component is actively being maintained, repaired, or replaced. | EAM Transactional State |
 | REPLACED | End of the component's lifecycle in that location; preserved for MTBF history. | Reliability History |
 
@@ -266,9 +266,9 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| PREVENTIVE | Systematic preventive maintenance (time/usage-based). | ISO 14224 (Preventative) |
-| PREDICTIVE | Predictive monitoring (vibration analysis, thermography, etc.). | ISO 14224 (Condition-based) |
-| CONDITION_BASED | Direct actions triggered by sensor limits in telemetry. | ISO 13374 / CBM |
+| PREVENTIVE | Systematic preventive maintenance (time/usage-based). | ISO 14224:2016 Table 8 (Preventive) |
+| PREDICTIVE | Predictive monitoring (vibration analysis, thermography, etc.; mapped from `CONDITION_BASED` on generated WOs per `DT-DM-DOC-002`). | Predictive Analytics / RCM (ISO 13374) |
+| CONDITION_BASED | Direct actions triggered by sensor limits in telemetry. | ISO 14224:2016 Table 8 (Condition-based) / ISO 13374 |
 
 #### 4.16 MaintenancePlan.monitoredSignalType
 
@@ -283,6 +283,8 @@ This segregation allows for:
 | RPM | Angular velocity threshold trigger. | Condition-Based Monitoring (ISO 13374) |
 | OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
 | CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
+| DISTANCE | Cumulative travel/distance threshold trigger (`KILOMETERS`). | Usage-Based / CBM Cadence |
+| WEAR_DEPTH_MM | Component wear/thickness loss threshold trigger (`WEAR_DEPTH_MM`). | Condition-Based Monitoring (ISO 13374) |
 
 #### 4.17 MaintenancePlan.requiredSpecialty
 
@@ -348,9 +350,9 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| CORRECTIVE | Reactive corrective maintenance (repair after failure). | ISO 14224 (Corrective) |
-| PREVENTIVE | Systematic scheduled preventive (derived from plan). | ISO 14224 (Preventative) |
-| PREDICTIVE | Scheduled predictive monitoring or inspection. | ISO 14224 (Condition-based) |
+| CORRECTIVE | Reactive corrective maintenance (repair after failure). | ISO 14224:2016 Table 8 (Corrective) |
+| PREVENTIVE | Systematic scheduled preventive (derived from plan). | ISO 14224:2016 Table 8 (Preventive) |
+| PREDICTIVE | Scheduled predictive monitoring or condition-triggered inspection (receives `CONDITION_BASED` plans per `DT-DM-DOC-002`). | RCM / ISO 14224:2016 Table 8 (Condition-based) |
 | IMPROVEMENT | Modification, redesign, or technical improvement (CAPEX/OPEX). | Change Management / Engineering |
 
 #### 4.23 WorkRequest.status
@@ -415,6 +417,7 @@ This segregation allows for:
 | CHEMICAL | Double Block and Bleed. | Chemical / Process LOTO |
 | THERMAL | Thermal isolation of hot or cryogenic surfaces. | Thermal LOTO |
 | GRAVITATIONAL | Physical blocks to prevent suspended masses from falling. | Gravitational LOTO |
+| OTHER | Controlled fallback for non-standard energy isolation (e.g., radiation, vacuum) requiring mandatory description. | Controlled Fallback (`§2.3`) |
 
 #### 4.29 MeshMapping.mappingStatus
 
@@ -437,6 +440,8 @@ This segregation allows for:
 | RPM | Angular velocity measurement. | Tachometer |
 | OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage Hour Meter |
 | CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Cycle Counter |
+| DISTANCE | Cumulative travel/distance measurement (`KILOMETERS`). | Distance / Odometer Sensor |
+| WEAR_DEPTH_MM | Component wear/thickness loss measurement (`WEAR_DEPTH_MM`). | Wear / Ultrasonic Thickness Sensor |
 
 #### 4.31 VisualLayer.status
 
@@ -472,9 +477,10 @@ This segregation allows for:
 | COLD_WORK | Standard work without spark hazards (mechanical, cleaning). | Industrial Safety (OSHA) |
 | CONFINED_SPACE | Entry into tanks, ducts, or areas with limited ventilation. | Confined Space (High Risk) |
 | ELECTRICAL | Intervention in high or medium voltage lines (requires LOTO). | Electrical Risk |
-| WORK_AT_HEIGHT | Work above 1.5m in height with fall risk. | Heights (OSHA / Res. 4272) |
+| WORK_AT_HEIGHT | Work above 2.0 m (Res. 4272/2021 Art. 3) or 1.22 m / 1.83 m (OSHA 1910.28 / 1926.501) with fall risk; >= 1.5 m unprotected edge (Art. 13). | Heights (OSHA 1910.28 / 1926.501; Res. 4272/2021) |
 | EXCAVATION | Excavations, trenches, or deep earthworks. | Excavation (OSHA) |
 | CHEMICAL | Handling or exposure to hazardous chemicals or noxious gases. | Chemical Risk |
+| OTHER | Controlled fallback for specialized high-risk work permits not listed above. | Controlled Fallback (`§2.3`) |
 
 #### 4.35 WorkPermit.status
 
@@ -561,7 +567,7 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| VERIFIED_INTACT | Partition anchor hash matches the final sealed audit record within the retention window. | ISO 27001 A.8.16 / ADR-003 (`FR-350`) |
+| VERIFIED_INTACT | Partition anchor hash matches the final sealed audit record within the retention window. | ISO/IEC 27001:2022 A.8.15 (Logging) & A.8.24 / ADR-003 (`FR-350`) |
 | VERIFYING_IN_PROGRESS | Asynchronous cryptographic anchor verification is executing on the partition segment. | Forensic Integrity Check (`FR-351`) |
 | TAMPER_BREACH_DETECTED | Cryptographic anchor mismatch or missing chained link detected within the partition window. | Tamper Quarantine (`TR-003-NFR-377`) |
 
@@ -592,10 +598,10 @@ Let $P_r \subseteq \text{RbacModule} \times \text{RbacAction}$ denote the permis
 
 | Domain Mechanism | Parameter / Hazard Class | Canonical Threshold | Safety Invariant & Normative Basis |
 | :--- | :--- | :--- | :--- |
-| **Zero-Energy Verification** | Electrical Voltage (`V`) | `0.0 V` | `MeasuredValue > 0.0 V` triggers fail-safe negative interlock lock and evacuation broadcast (`OSHA 1910.147 §(d)(6)`). |
-| **Zero-Energy Verification** | Process Pressure (`P`) | `0.5 psig` | `MeasuredValue > 0.5 psig` blocks LOTO Zero-Energy confirmation and mechanical decoupling (`ISO 45001 §8.1`). |
-| **SIMOPS Clearance Radius** | `HOT_WORK` | `15 m` | Dynamic circular/corridor clearance radius around point or linear ignition sources (`IOGP 459 / API 2015`). |
-| **SIMOPS Clearance Radius** | `CONFINED_SPACE` | `13 m` | Dynamic containment clearance radius around confined-space permit zones (`IOGP 459 / API 2015`). |
+| **Zero-Energy Verification** | Electrical Voltage (`V`) | `0.0 V` | `MeasuredValue > 0.0 V` triggers fail-safe negative interlock lock and evacuation broadcast (`OSHA 1910.147 §(d)(6)` / `NFPA 70E Art. 120.6`). |
+| **Zero-Energy Verification** | Process Pressure (`P`) | `0.5 psig` | `MeasuredValue > 0.5 psig` blocks LOTO Zero-Energy confirmation and mechanical decoupling (`DTEAM Instrumentation Tolerance`; `OSHA 1910.147(d)(5)/(6)` zero-energy verification, aligned with `OSHA 1910.119` atmospheric tank limit <= 0.5 psig). |
+| **SIMOPS Clearance Radius** | `HOT_WORK` | `15 m` | Dynamic circular/corridor clearance radius around point or linear ignition sources (`DTEAM Hydrocarbon Perimeter`; `API Std 2015 / API RP 2009` 15 m [50 ft] vapor/ignition buffer, stricter than `NFPA 51B / OSHA 1910.252` 35 ft [10.7 m]). |
+| **SIMOPS Clearance Radius** | `CONFINED_SPACE` | `13 m` | Dynamic containment clearance radius around confined-space permit zones (`DTEAM Domain Policy`; SIMOPS containment perimeter under `API Std 2015 / OSHA 1910.146`). |
 | **SIMOPS Clearance Radius** | Default (`ELECTRICAL`, `WORK_AT_HEIGHT`, `EXCAVATION`, `CHEMICAL`, `COLD_WORK`) | `5 m` | Default asset-envelope operational perimeter when specialized high-radius zones do not apply. |
 
 ## 6. Physical Mapping and Data Dictionary

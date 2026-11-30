@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS mtto.maintenance_plans (
     CONSTRAINT ck_maintenance_plans_maintenance_method CHECK (maintenance_method IN ('PREVENTIVE', 'PREDICTIVE', 'CONDITION_BASED')),
     CONSTRAINT ck_maintenance_plans_frequency_type CHECK (frequency_type IN ('CALENDAR_TIME', 'OPERATING_HOURS', 'CYCLES', 'SENSOR_THRESHOLD')),
     CONSTRAINT ck_maintenance_plans_interval_unit CHECK (interval_unit IN ('DAYS', 'WEEKS', 'MONTHS', 'YEARS', 'OPERATING_HOURS', 'CYCLES', 'KILOMETERS', 'WEAR_DEPTH_MM')),
-    CONSTRAINT ck_maintenance_plans_monitored_signal_type CHECK (monitored_signal_type IN ('TEMPERATURE', 'PRESSURE', 'VIBRATION', 'FLOW_RATE', 'VOLTAGE', 'CURRENT', 'RPM', 'OPERATING_HOURS', 'CYCLES')),
+    CONSTRAINT ck_maintenance_plans_monitored_signal_type CHECK (monitored_signal_type IN ('TEMPERATURE', 'PRESSURE', 'VIBRATION', 'FLOW_RATE', 'VOLTAGE', 'CURRENT', 'RPM', 'OPERATING_HOURS', 'CYCLES', 'DISTANCE', 'WEAR_DEPTH_MM')),
     CONSTRAINT ck_maintenance_plans_status CHECK (status IN ('DRAFT', 'ACTIVE', 'INACTIVE', 'ARCHIVED')),
     CONSTRAINT pk_maintenance_plans PRIMARY KEY (id)
 );
@@ -342,7 +342,7 @@ CREATE TABLE IF NOT EXISTS vis.isolation_points (
     is_verified                    BOOLEAN NOT NULL DEFAULT FALSE,
 
     CONSTRAINT uq_isolation_points_isolation_tag UNIQUE (isolation_tag),
-    CONSTRAINT ck_isolation_points_isolation_type CHECK (isolation_type IN ('ELECTRICAL', 'MECHANICAL', 'PNEUMATIC', 'HYDRAULIC', 'CHEMICAL', 'THERMAL', 'GRAVITATIONAL')),
+    CONSTRAINT ck_isolation_points_isolation_type CHECK (isolation_type IN ('ELECTRICAL', 'MECHANICAL', 'PNEUMATIC', 'HYDRAULIC', 'CHEMICAL', 'THERMAL', 'GRAVITATIONAL', 'OTHER')),
     CONSTRAINT pk_isolation_points PRIMARY KEY (id)
 );
 
@@ -378,7 +378,7 @@ CREATE TABLE IF NOT EXISTS vis.telemetry_signals (
     threshold                      DECIMAL(18,6),
     is_safety_critical             BOOLEAN NOT NULL,
 
-    CONSTRAINT ck_telemetry_signals_signal_type CHECK (signal_type IN ('TEMPERATURE', 'PRESSURE', 'VIBRATION', 'FLOW_RATE', 'VOLTAGE', 'CURRENT', 'RPM', 'OPERATING_HOURS', 'CYCLES')),
+    CONSTRAINT ck_telemetry_signals_signal_type CHECK (signal_type IN ('TEMPERATURE', 'PRESSURE', 'VIBRATION', 'FLOW_RATE', 'VOLTAGE', 'CURRENT', 'RPM', 'OPERATING_HOURS', 'CYCLES', 'DISTANCE', 'WEAR_DEPTH_MM')),
     CONSTRAINT pk_telemetry_signals PRIMARY KEY (timestamp, id)
 );
 
@@ -426,7 +426,7 @@ CREATE TABLE IF NOT EXISTS vis.work_permits (
     status                         VARCHAR(20) NOT NULL,
 
     CONSTRAINT uq_work_permits_permit_identifier UNIQUE (permit_identifier),
-    CONSTRAINT ck_work_permits_permit_type CHECK (permit_type IN ('HOT_WORK', 'COLD_WORK', 'CONFINED_SPACE', 'ELECTRICAL', 'WORK_AT_HEIGHT', 'EXCAVATION', 'CHEMICAL')),
+    CONSTRAINT ck_work_permits_permit_type CHECK (permit_type IN ('HOT_WORK', 'COLD_WORK', 'CONFINED_SPACE', 'ELECTRICAL', 'WORK_AT_HEIGHT', 'EXCAVATION', 'CHEMICAL', 'OTHER')),
     CONSTRAINT ck_work_permits_status CHECK (status IN ('DRAFT', 'PENDING', 'APPROVED', 'EXPIRED', 'REVOKED', 'CLOSED')),
     CONSTRAINT pk_work_permits PRIMARY KEY (id)
 );
