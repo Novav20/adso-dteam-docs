@@ -26,7 +26,7 @@ This matrix breaks down the physical infrastructure and software artifacts deplo
 | Parent Node ID | Node / Execution Environment | Stereotype / Platform | Component ID | Component Name | C4 Type | Technology / Runtime | Technical Responsibility |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | mobile_node | Mobile Device | Edge Node (Android / iOS Device) | mobile_app | Frontend App | Container | .NET MAUI Blazor Hybrid | Field touch execution and offline synchronization (TR-002, TR-007). |
-| mobile_node | Mobile Device | Edge Node (Android / iOS Device) | loto_watchdog | LOTO Watchdog | Component | Background Thread (C#) | Continuous safety heartbeat monitoring (TR-010). |
+| mobile_node | Mobile Device | Edge Node (Android / iOS Device) | loto_watchdog | LOTO Watchdog | Component | Session-Scoped Safety Monitor (C#) | Active-session LOTO heartbeat & monotonic resume check (TR-010). |
 | mobile_node | Mobile Device | Edge Node (Android / iOS Device) | local_db | Local DB | ContainerDb | SQLite (sqlite-net-pcl) | Local encrypted offline persistence on mobile device. |
 | scada_node | Local Control Station | Edge Gateway (Industrial PC / SCADA) | scada_engine | Sensor Emulator | Component | SCADA Engine (C# / Python) | Instrumentation gateway; emulates and transmits sensor readings via MQTT. |
 | workstation_node| Workstation | Client Node (Desktop PC / Web Browser) | admin_portal | Web Admin Portal | Container | Blazor Web App | Web administrative interface for HSEQ supervision, WOs, and KPI dashboards. |
@@ -66,8 +66,8 @@ This matrix specifies the point-to-point communication channels between software
 
 To mitigate electromagnetic interference (EMI) in industrial plants that causes mobile network dropouts:
 
-1. **Heartbeat Monitoring:** The native LOTO Watchdog thread on the mobile device validates the connection against the central server by sending a periodic ping over WebSockets (WSS).
-2. **Tolerance Threshold and Grace Window:** To tolerate radio frequency attenuation (RF Shadowing) and roaming delays (AP Roaming) characteristic of metallic structures in refineries without generating false positives, a tolerance threshold of **30 seconds** (grace window) is established.
+1. **Session-Scoped Heartbeat Monitoring:** The LOTO Watchdog activates strictly during open LOTO isolation plans or `IN_PROGRESS` work orders (never as a shift-long `dataSync` Foreground Service subject to Android 15's 6-hour daily cap; uses foreground session + MDM battery-optimization exemption / scoped `specialUse` FGS where required, paired with high-priority push wakeups for `EmergencyEvacuationBroadcast`). It validates connectivity by sending a periodic ping over WebSockets (WSS).
+2. **Tolerance Threshold, Grace Window, and Doze Resume Check:** To tolerate radio frequency attenuation (RF Shadowing) and roaming delays (AP Roaming) characteristic of metallic structures in refineries without generating false positives, a tolerance threshold of **30 seconds** (grace window) is established. On every OS resume or wake from Doze sleep, `loto_watchdog` MUST recompute `monotonicNow - lastAckMonotonic` using the **hardware monotonic clock** (`ElapsedRealtime`) so OS suspension can never silently extend the 30-second grace window or 60-minute offline lease.
 3. **Local Fail-Safe Action:** If the 30-second window expires without receiving a heartbeat:
    * If the device has an active Cryptographic LOTO Lease (Offline Lease according to ADR-006), it transitions to offline safe mode allowing step-by-step local verifications.
    * If there is no valid lease or it has expired, the Watchdog directly writes a **Preventive Security Lockout** status in the local SQLite database, freezing the technician's screen via the non-dismissible critical modal (--dt-z-modal-fail-safe: 1500).

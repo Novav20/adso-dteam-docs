@@ -171,6 +171,8 @@ To prevent event-name drift across Blazor Web App and .NET MAUI Blazor Hybrid cl
 
 ### 5.1. Canonical SignalR Event Payload Contracts
 
+> **Client Dispatch Coalescing Rule:** Clients receiving high-frequency `/hubs/telemetry` `ReceiveTelemetryReading` bursts MUST coalesce incoming readings in a **`16ms`–`50ms` frame buffer** (`Channel<T>` / timer) and push compact flat arrays over `IJSRuntime` so `TryDispatchAsync` and JSON serialization never block pan/zoom gestures.
+
 The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOffset utcTimestamp`) expose the following canonical fields:
 
 | Event Record | Canonical Payload Fields |

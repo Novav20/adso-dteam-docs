@@ -2,7 +2,7 @@ workspace "System Deployment Model" {
     model {
         sys = softwareSystem "System Software" {
             mobile_app = container "Frontend App" "Field touch execution and offline synchronization (TR-002, TR-007)." ".NET MAUI Blazor Hybrid" "Mobile"
-            loto_watchdog = container "LOTO Watchdog" "Continuous safety heartbeat monitoring (TR-010)." "Background Thread (C#)" "ComponentShape"
+            loto_watchdog = container "LOTO Watchdog" "Active-session LOTO heartbeat & monotonic resume check (TR-010)." "Session-Scoped Safety Monitor (C#)" "ComponentShape"
             local_db = container "Local DB" "Local encrypted offline persistence on mobile device." "SQLite (sqlite-net-pcl)" "Database"
             scada_engine = container "Sensor Emulator" "Instrumentation gateway; emulates and transmits sensor readings via MQTT." "SCADA Engine (C# / Python)" "ComponentShape"
             admin_portal = container "Web Admin Portal" "Web administrative interface for HSEQ supervision, WOs, and KPI dashboards." "Blazor Web App" "WebBrowser"
