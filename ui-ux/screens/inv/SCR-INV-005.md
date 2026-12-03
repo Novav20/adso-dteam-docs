@@ -337,6 +337,7 @@ sequenceDiagram
 3. **Audited Non-Critical Attribute Update (`FR-120`, `FR-139`):** In Audited Edit Mode (or during controlled technical parameter editing in Commissioning Gate Mode per `FR-139`), clicking `[Commit Audited Update]` dispatches `PUT /api/v1/taxonomy/equipment-units/{id}` with headers `X-Idempotency-Key: {uuidv7}` and `If-Match: "{ConcurrencyToken}"` (optimistic concurrency control per [DT-ARQ-DB-DOC-001 §3.12](../../../architecture/DT-ARQ-DB-DOC-001.md#312-optimistic-concurrency-control-via-postgresql-xmin-system-column)) and `UpdateEquipmentMasterRecordCommand` (§7.2.3), requiring a mandatory `TechnicalJustification` ($\ge 15$ characters) persisted inside the immutable `AuditLog` structured state payload governed by [DT-ERD-DOC-001 §6.7](../../../domain-models/entity-relationship/DT-ERD-DOC-001.md#67-admaudit_logsprevious_state-and-new_state). Concurrent updates return HTTP 409 Conflict.
 4. **Asset Commissioning Gate Endpoints (`UC-INV-007`, `FR-137`–`FR-144`, `NFR-145`–`NFR-147`):**
    * `GET /api/v1/taxonomy/equipment-units/pending-commissioning` — retrieves the prioritized list of `PendingCommissioningItemDto` records awaiting technical release (`FR-137`).
+   * `POST /api/v1/taxonomy/equipment-units/{id}/media-upload-sas` — issues a short-lived Valet Key SAS token for uploading a SHA-256 verified manufacturer manual (`PDF`) persisted as `mtto.media_attachments` (`equipment_unit_id`, `FR-144`, `ADR-008`).
    * `POST /api/v1/taxonomy/equipment-units/{id}/commission` — dispatches `CommissionEquipmentUnitCommand` with `X-Idempotency-Key: {uuidv7}` and `If-Match: "{ConcurrencyToken}"`, enforcing the Commissioning Gate checklist (valid Level 5 Functional Location linkage, Criticality & `IsSce` attestation, physical battery limits & Level 8 `MaintainableItem` structure `MaintainableItemCount >= 1`, mapped LOTO isolation points `ConfiguredIsolationPointCount >= 1`, and manufacturer manual `PDF` attachment `ManufacturerManualCount >= 1` per `FR-138`, `FR-144`, blocking on `UC-INV-007 AF-002`), transitioning the asset to operational readiness (`EquipmentLifecycleStatus.INSTALLED`, `EquipmentOperationalStatus.STANDBY`), initializing operating hours baseline (`FR-140`), and sealing the SHA-256 audit entry (`FR-144`, `NFR-145`, `NFR-147`).
    * `POST /api/v1/taxonomy/equipment-units/{id}/reject-commissioning` — dispatches `RejectEquipmentCommissioningCommand` with `X-Idempotency-Key: {uuidv7}` and `If-Match: "{ConcurrencyToken}"`, persisting `RejectionReason` (`UC-INV-007 AF-001`, `FR-141`) and notifying the registering engineer.
    * `GET /api/v1/taxonomy/equipment-units/commissioning-report?from={isoDate}&to={isoDate}` — exports structured periodic commissioning compliance reports (`CSV` / `JSON`, `FR-143`).
@@ -768,6 +769,7 @@ public record EquipmentUnitMasterCardDto
     public string? RejectionReason { get; init; }
     public decimal OperatingHours { get; init; }
     public decimal SurveillanceHours { get; init; }
+    public int ManufacturerManualCount { get; init; }
     public required EquipmentOperationalStatus OperationalStatus { get; init; }
     public required EquipmentLifecycleStatus LifecycleStatus { get; init; }
     public required EquipmentMaintenanceStatus MaintenanceStatus { get; init; }
@@ -778,6 +780,7 @@ public record EquipmentUnitMasterCardDto
     public bool IsSce { get; init; }
     public int ConfiguredIsolationPointCount { get; init; }
     public int MaintainableItemCount { get; init; }
+    public int ManufacturerManualCount { get; init; }
     public Guid? FunctionalLocationId { get; init; }
     public string? InheritedTagNumber { get; init; }
     public string? InheritedLocationName { get; init; }
@@ -846,6 +849,7 @@ public record PendingCommissioningItemDto
     public string? AssignedFunctionalLocationTag { get; init; }
     public int ConfiguredIsolationPointCount { get; init; }
     public int MaintainableItemCount { get; init; }
+    public int ManufacturerManualCount { get; init; }
     public required bool IsTechnicalCompletenessPassed { get; init; }
     public required DateTimeOffset RegisteredAtUtc { get; init; }
     public required uint ConcurrencyToken { get; init; }

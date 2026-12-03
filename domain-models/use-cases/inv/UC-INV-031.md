@@ -60,7 +60,7 @@ In step 3, if the Warehouse Manager classifies the spare part under the `JUST_IN
 ### AF-003: Versioned Stock Policy or Lifecycle Status Update
 When the Warehouse Manager updates the replenishment policy, reorder thresholds, supplier warranty terms, or lifecycle status (`ACTIVE`, `SUSPENDED`, or `OBSOLETE`) of an existing Spare Part ([FR-174](../../../requirements/user-stories/inv/INV-031.md#functional-requirements-fr)):
 1. The Manager selects an existing Spare Part in the catalog, modifies its replenishment policy parameters or status (such as transitioning a discontinued part to `OBSOLETE` to block new purchases while preserving historical reliability records), and enters a mandatory audit justification ($\ge 15$ characters).
-2. The System validates that `ReorderPoint` does not exceed `MaxCapacity` and commits the update atomically, incrementing the revision number and recording the before-and-after version states in the SHA-256 chained audit trail ([TR-001](../../../requirements/common/TR-001.md)).
+2. The System validates that `ReorderPoint` does not exceed `MaxCapacity` and commits the update atomically under optimistic concurrency control, recording the before-and-after version states in the SHA-256 chained audit trail ([TR-001](../../../requirements/common/TR-001.md)).
 
 ## 5. Postconditions
 * The Spare Part is uniquely standardized in the Part Master catalog, linked to its ISO 14224 Equipment Class, Commodity Code, ISO 80000 Unit of Measure, and approved Supplier.

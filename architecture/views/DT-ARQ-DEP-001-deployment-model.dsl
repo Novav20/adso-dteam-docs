@@ -9,7 +9,7 @@ workspace "System Deployment Model" {
             iot_hub = container "Azure IoT Hub" "Managed broker for asynchronous high-frequency telemetry ingestion." "Azure IoT Hub Service" "Broker"
             object_storage = container "Azure Blob Storage" "Valet Key object storage for ISO 14224 multimedia evidence and WORM cold-archived audit partitions (ADR-008, TR-002)." "Azure Storage Account" "Database"
             nginx_proxy = container "Nginx Reverse Proxy" "TLS 1.3 termination, reverse routing, and static web delivery." "Nginx (Alpine Linux)" "ComponentShape"
-            backend_api = container "Backend API Monolith" "Modular monolith with DDD business logic and domain services." ".NET 10 Web API Monolith" "ComponentShape"
+            backend_api = container "Backend API Monolith" "Modular monolith with DDD business logic, ASP.NET Core RateLimiter (`SECURITY_ALERT` auditing), and domain services." ".NET 10 Web API Monolith" "ComponentShape"
             postgres_db = container "PostgreSQL Master" "Relational master store, immutable audit (ADR-003), and time series." "PostgreSQL 18 + TimescaleDB" "Database"
             redis_cache = container "Redis Cache" "Distributed in-memory datastore for idempotency caching keys (ADR-007)." "Redis 7.x" "Database"
             smtp_relay = container "SMTP Relay" "Asynchronous institutional email delivery for account activation, password resets, and lockout alerts (ADM-014)." "External SMTP Server" "ComponentShape"

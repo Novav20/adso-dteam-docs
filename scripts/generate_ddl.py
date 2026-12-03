@@ -326,6 +326,10 @@ def parse_erd(
                 constraints.append(
                     f"    CONSTRAINT pk_{raw_table} PRIMARY KEY ({', '.join(pk_cols)})"
                 )
+            if table_name == "mtto.media_attachments":
+                constraints.append(
+                    "    CONSTRAINT chk_media_attachments_parent CHECK (work_order_id IS NOT NULL OR equipment_unit_id IS NOT NULL)"
+                )
 
             sql += ",\n".join(col_defs)
             if constraints:

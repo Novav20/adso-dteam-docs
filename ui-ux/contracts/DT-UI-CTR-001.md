@@ -471,6 +471,14 @@ public readonly record struct PermissionGrantKeyDto(
     RbacAction Action
 );
 
+// Consumed by: User Profile / Change Password Modal (FR-266)
+public record ChangeOwnPasswordCommand
+{
+    public required string CurrentPassword { get; init; }
+    public required string NewPassword { get; init; }
+    public required uint ConcurrencyToken { get; init; }
+}
+
 // Consumed by: SCR-INV-006, SCR-INV-031
 /// <summary>
 /// Standardized ISO 80000 / UNECE Rec 20 Units of Measure per FR-181.

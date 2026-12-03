@@ -7,7 +7,7 @@ workspace "System Component Model" {
         local_db = softwareSystem "SQLite Offline DB" "Offline-first relational store (SQLCipher encrypted)." "Database"
         loto_watchdog = softwareSystem "LOTO Safety Watchdog" "Real-time verification of Zero Energy thresholds on the mobile client." "External"
         object_storage = softwareSystem "Azure Blob Storage" "Binary evidence persistence for ISO 14224 photographs." "External"
-        smtp_adapter = softwareSystem "SMTP Relay Adapter" "Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions." "External"
+        smtp_relay = softwareSystem "SMTP Relay" "Institutional mail server receiving TLS-encrypted emails from `smtp_adapter` (ADM-014)." "External"
         db_postgres = softwareSystem "PostgreSQL Master" "Master relational store (PostgreSQL 18 + TimescaleDB)." "Database"
         azure_iot = softwareSystem "Azure IoT Hub" "Managed broker for asynchronous telemetry ingestion." "Broker"
         redis_cache = softwareSystem "Redis Cache" "Distributed cache for idempotency keys." "Database"
@@ -19,6 +19,7 @@ workspace "System Component Model" {
                     idempotency_filter = component "Idempotency Filter" "Intercepts Minimal API mutating requests with the canonical `X-Idempotency-Key` header; prevents reprocessing critical transitions resent after reconnection (TR-007, ADR-007)." "IEndpointFilter" "ComponentShape"
                     api_controllers = component "REST API Controllers" "Exposes HTTPS `/api/v1/...` endpoints; enforces optimistic concurrency control using PostgreSQL `xmin` mapped to EF Core `ConcurrencyToken` (`ETag` / `If-Match`, `DT-ARQ-DB-DOC-001 §3.12`)." "Minimal APIs" "ComponentShape"
                     signalr_hub = component "SignalR Hub" "Persistent bidirectional channel over WebSockets (WSS); polling degradation is strictly prohibited on `/hubs/telemetry` LOTO safety channels." "SignalR.Hub" "ComponentShape"
+                    rate_limiter = component "API Rate Limiter" "Enforces configurable per-IP/per-user rate limits and emits `SECURITY_ALERT` audit entries on threshold breaches (TR-004-NFR-382/384)." "ASP.NET Core RateLimiter" "ComponentShape"
                     telemetry_listener = component "Telemetry Listener (IoT)" "Asynchronous `EventProcessorClient` (AMQP, Blob checkpoints in `object_storage`) with `BoundedChannel(Wait)` backpressure, OPC UA `StatusCode` quality gate, and hysteresis/On-Delay filtering before LOTO/CBM escalation." "IHostedService" "ComponentShape"
                     sync_worker = component "Background Sync Worker" "Asynchronously and idempotently processes offline queues transmitted from mobile clients after recovering connection (TR-007)." "IHostedService" "ComponentShape"
                 }
@@ -28,7 +29,7 @@ workspace "System Component Model" {
                     inv_port = component "Inventory Port" "Warehouse transactions, critical stock control, and physical equipment rotation (Asset Swap)." "IInventoryService" "ComponentShape"
                     loto_port = component "Safety & LOTO Port" "Secure job authorization: permit approval, physical lockouts, and Zero Energy condition." "ILotoService" "ComponentShape"
                     spatial_ingestion_port = component "Spatial Ingestion Port" "Validates MOC plant layout revisions (`DT-UI-SVG-DOC-001`), verifies SHA-256 checksums, and persists `vis.plant_layout_revisions` + MOC audit trail." "ISpatialIngestionService / SpatialIngestionWorker" "ComponentShape"
-                    sec_port = component "Security Port" "IAM governance: authentication, session renewal, RBAC validations, and immutable auditing." "ISecurityService" "ComponentShape"
+                    sec_port = component "Security Port" "IAM governance: authentication, session renewal, RBAC + creator-ownership predicates (`TR-006-NFR-398`), and immutable auditing." "ISecurityService" "ComponentShape"
                     rime_calc = component "RIME Calculator" "Encapsulates the RIME prioritization calculation using the Strategy pattern (ADR-002)." "IRimeCalculator" "ComponentShape"
                     event_bus = component "Event Bus Port" "Decouples internal logic between monolith modules via in-memory domain events." "IEventBus" "Broker"
                     telemetry_bus = component "Telemetry Stream Bus" "Internal pub/sub channel for high-frequency safety telemetry streams." "ITelemetryBus" "Broker"
@@ -43,6 +44,7 @@ workspace "System Component Model" {
                     telemetry_repo = component "Telemetry Repository Port" "Persistence interface for historical time-series data." "ITelemetryRepository" "ComponentShape"
                 }
                 group "Driven Adapters" {
+                    smtp_adapter = component "SMTP Relay Adapter" "Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions." "MailKit / SmtpClient" "ComponentShape"
                     telemetry_ef_adapter = component "Telemetry EF Adapter" "High-throughput `COPY BINARY` (`NpgsqlDbType.Numeric`) persistence into TimescaleDB chunks + `LATERAL` reads." "NpgsqlBinaryImporter / TelemetryDbContext" "ComponentShape"
                     tax_ef_adapter = component "Taxonomy EF Adapter" "Unit of Work for Taxonomy domain schema." "TaxonomyDbContext" "ComponentShape"
                     mtto_ef_adapter = component "Maintenance EF Adapter" "Unit of Work for Maintenance domain schema." "MaintenanceDbContext" "ComponentShape"
@@ -85,7 +87,13 @@ workspace "System Component Model" {
         idempotency_filter -> idempotency_repo "Delegates durable logging (Stage 2) into the domain transaction." "In-Process Method Call"
         idempotency_repo -> db_postgres "Executes ACID transaction inserting the IdempotencyLog record." "TCP/IP (SQL)"
         mobile_app -> object_storage "Uploads binary failure evidence directly via Valet Key (pre-signed SAS token)." "HTTPS / REST"
+        tax_port -> media_repo "Requests Valet Key SAS tokens for EquipmentUnit manufacturer manual PDFs (INV-007 / FR-144)." "In-Process Method Call"
         mtto_port -> media_repo "Requests SAS tokens for multimedia persistence." "In-Process Method Call"
+        sec_port -> email_port "Dispatches account activation, password reset, and lockout alert emails (ADM-014)." "C# Interface (DI)"
+        email_port -> smtp_adapter "Implements asynchronous email delivery via MailKit/SmtpClient." "C# Class Inheritance"
+        smtp_adapter -> smtp_relay "Transmits encrypted institutional notifications to external SMTP relay." "SMTP (TLS 587/465)"
+        web_admin -> rate_limiter "Passes API requests through ASP.NET Core RateLimiter before controller dispatch (TR-004)." "HTTPS"
+        rate_limiter -> api_controllers "Forwards permitted requests or logs `SECURITY_ALERT` on limit breach." "In-Process Middleware"
         media_repo -> object_storage "Authenticates via Managed Identity to generate and issue SAS tokens." "HTTPS / Azure SDK"
         sync_worker -> mtto_port "Routes dequeued offline work orders to the maintenance domain." "In-Process Method Call"
         mtto_port -> event_bus "Publishes domain events (e.g., WorkOrderClosed) for cross-module orchestration." "In-Process Method Call"
@@ -110,7 +118,7 @@ workspace "System Component Model" {
             include local_db
             include loto_watchdog
             include object_storage
-            include smtp_adapter
+            include smtp_relay
             include db_postgres
             include azure_iot
             include redis_cache

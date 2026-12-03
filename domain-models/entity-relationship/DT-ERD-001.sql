@@ -179,7 +179,8 @@ CREATE TABLE IF NOT EXISTS mtto.media_attachments (
     uploaded_at                    TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
 
     CONSTRAINT ck_media_attachments_file_type CHECK (file_type IN ('PDF', 'JPG', 'PNG')),
-    CONSTRAINT pk_media_attachments PRIMARY KEY (id)
+    CONSTRAINT pk_media_attachments PRIMARY KEY (id),
+    CONSTRAINT chk_media_attachments_parent CHECK (work_order_id IS NOT NULL OR equipment_unit_id IS NOT NULL)
 );
 
 CREATE TABLE IF NOT EXISTS mtto.work_order_histories (

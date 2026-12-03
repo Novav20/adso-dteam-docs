@@ -38,7 +38,9 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **api_controllers** | REST API Controllers | Driving Adapter | Minimal APIs | Exposes HTTPS `/api/v1/...` endpoints; enforces optimistic concurrency control using PostgreSQL `xmin` mapped to EF Core `ConcurrencyToken` (`ETag` / `If-Match`, `DT-ARQ-DB-DOC-001 §3.12`). |
 | **signalr_hub** | SignalR Hub | Driving Adapter | SignalR.Hub | Persistent bidirectional channel over WebSockets (WSS); polling degradation is strictly prohibited on `/hubs/telemetry` LOTO safety channels. |
 | **email_port** | Email Dispatch Port | Secondary Port (Out) | IEmailDispatcher | Abstracts asynchronous institutional email dispatch for account activation links, password resets, and brute-force lockout alerts (ADM-014, FR-258, NFR-270). |
-| **smtp_adapter** | SMTP Relay Adapter | Secondary Adapter (Out) | MailKit / SmtpClient | Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions. |
+| **smtp_adapter** | SMTP Relay Adapter | Driven Adapter | MailKit / SmtpClient | Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions. |
+| **smtp_relay** | SMTP Relay | External System | External SMTP Server | Institutional mail server receiving TLS-encrypted emails from `smtp_adapter` (ADM-014). |
+| **rate_limiter** | API Rate Limiter | Driving Adapter | ASP.NET Core RateLimiter | Enforces configurable per-IP/per-user rate limits and emits `SECURITY_ALERT` audit entries on threshold breaches (TR-004-NFR-382/384). |
 | **telemetry_listener** | Telemetry Listener (IoT) | Driving Adapter | IHostedService | Asynchronous `EventProcessorClient` (AMQP, Blob checkpoints in `object_storage`) with `BoundedChannel(Wait)` backpressure, OPC UA `StatusCode` quality gate, and hysteresis/On-Delay filtering before LOTO/CBM escalation. |
 | **sync_worker** | Background Sync Worker | Driving Adapter | IHostedService | Asynchronously and idempotently processes offline queues transmitted from mobile clients after recovering connection (TR-007). |
 | **tax_port** | Taxonomy Port | Primary Port (In) | ITaxonomyService | Manages the ISO 14224 hierarchy (asset registration, decommissioning, re-parenting, and cycle validation). |
@@ -46,7 +48,7 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **inv_port** | Inventory Port | Primary Port (In) | IInventoryService | Warehouse transactions, critical stock control, and physical equipment rotation (Asset Swap). |
 | **loto_port** | Safety & LOTO Port | Primary Port (In) | ILotoService | Secure job authorization: permit approval, physical lockouts, and Zero Energy condition. |
 | **spatial_ingestion_port** | Spatial Ingestion Port | Primary Port (In) | ISpatialIngestionService / SpatialIngestionWorker | Validates MOC plant layout revisions (`DT-UI-SVG-DOC-001`), verifies SHA-256 checksums, and persists `vis.plant_layout_revisions` + MOC audit trail. |
-| **sec_port** | Security Port | Primary Port (In) | ISecurityService | IAM governance: authentication, session renewal, RBAC validations, and immutable auditing. |
+| **sec_port** | Security Port | Primary Port (In) | ISecurityService | IAM governance: authentication, session renewal, RBAC + creator-ownership predicates (`TR-006-NFR-398`), and immutable auditing. |
 | **rime_calc** | RIME Calculator | Domain Service | IRimeCalculator | Encapsulates the RIME prioritization calculation using the Strategy pattern (ADR-002). |
 | **event_bus** | Event Bus Port | Domain Service | IEventBus | Decouples internal logic between monolith modules via in-memory domain events. |
 | **asset_repo** | Asset Repository Port | Secondary Port (Out) | IEquipmentRepository | Persistence interface for the master catalog (FunctionalLocation, EquipmentUnit). |
@@ -104,7 +106,13 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **idempotency_filter** | **idempotency_repo** | In-Process Method Call | Delegates durable logging (Stage 2) into the domain transaction. |
 | **idempotency_repo** | **db_postgres** | TCP/IP (SQL) | Executes ACID transaction inserting the IdempotencyLog record. |
 | **mobile_app** | **object_storage** | HTTPS / REST | Uploads binary failure evidence directly via Valet Key (pre-signed SAS token). |
+| **tax_port** | **media_repo** | In-Process Method Call | Requests Valet Key SAS tokens for EquipmentUnit manufacturer manual PDFs (INV-007 / FR-144). |
 | **mtto_port** | **media_repo** | In-Process Method Call | Requests SAS tokens for multimedia persistence. |
+| **sec_port** | **email_port** | C# Interface (DI) | Dispatches account activation, password reset, and lockout alert emails (ADM-014). |
+| **email_port** | **smtp_adapter** | C# Class Inheritance | Implements asynchronous email delivery via MailKit/SmtpClient. |
+| **smtp_adapter** | **smtp_relay** | SMTP (TLS 587/465) | Transmits encrypted institutional notifications to external SMTP relay. |
+| **web_admin** | **rate_limiter** | HTTPS | Passes API requests through ASP.NET Core RateLimiter before controller dispatch (TR-004). |
+| **rate_limiter** | **api_controllers** | In-Process Middleware | Forwards permitted requests or logs `SECURITY_ALERT` on limit breach. |
 | **media_repo** | **object_storage** | HTTPS / Azure SDK | Authenticates via Managed Identity to generate and issue SAS tokens. |
 | **sync_worker** | **mtto_port** | In-Process Method Call | Routes dequeued offline work orders to the maintenance domain. |
 | **mtto_port** | **event_bus** | In-Process Method Call | Publishes domain events (e.g., WorkOrderClosed) for cross-module orchestration. |
@@ -205,9 +213,9 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 
 ### 6.1. Canonical REST Endpoint Catalog
 
-The catalog below consolidates all **72 normalized Minimal API endpoints** (**74 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
+The catalog below consolidates all **74 normalized Minimal API endpoints** (**76 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
 
-#### 6.1.1. `taxonomy` Context (21 Normalized / 23 Verbatim Routes)
+#### 6.1.1. `taxonomy` Context (22 Normalized / 24 Verbatim Routes)
 
 | Method + Route | Command / Response DTO | Idempotency / Concurrency | Consuming Screens |
 | :--- | :--- | :--- | :--- |
@@ -225,6 +233,7 @@ The catalog below consolidates all **72 normalized Minimal API endpoints** (**74
 | `GET /api/v1/taxonomy/equipment-units/lookup` | `EquipmentUnitLookupQueryDto` $\to$ `PagedLookupResultDto<EquipmentUnitLookupDto>` | Read-only (`GET`) | `SCR-MTTO-001`, `SCR-MTTO-023`, `SCR-MTTO-029` |
 | `GET /api/v1/taxonomy/equipment-units/verify-uniqueness?serial={serialNumber}` (alias `?serial={sn}`) | `SerialUniquenessResultDto` | Read-only (`GET`) | `SCR-INV-005` |
 | `GET /api/v1/taxonomy/equipment-units/pending-commissioning` | `IReadOnlyList<PendingCommissioningItemDto>` | Read-only (`GET`) | `SCR-INV-005` |
+| `POST /api/v1/taxonomy/equipment-units/{id}/media-upload-sas` | `IssueMediaUploadSasCommand` $\to$ `MediaUploadSasResponseDto` | `X-Idempotency-Key` | `SCR-INV-005` |
 | `POST /api/v1/taxonomy/equipment-units/{id}/commission` | `CommissionEquipmentUnitCommand` $\to$ `EquipmentUnitMasterCardDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-INV-005` |
 | `POST /api/v1/taxonomy/equipment-units/{id}/reject-commissioning` | `RejectEquipmentCommissioningCommand` $\to$ `EquipmentUnitMasterCardDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-INV-005` |
 | `GET /api/v1/taxonomy/equipment-units/commissioning-report` (`?from={isoDate}&to={isoDate}`) | Structured `CSV` / `JSON` compliance report | Read-only (`GET`) | `SCR-INV-005` |

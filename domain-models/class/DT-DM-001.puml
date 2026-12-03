@@ -65,6 +65,7 @@ package "Asset Taxonomy (ISO 14224)" <<Folder>> #F0F0F0 {
         - WarehouseId: UUID?
         --
         + Activate(): void
+        + AttachManufacturerManual(fileUrl: String, integrityHashSha256: String): void
         + ValidateChronology(): void
         + DefineBoundaries(boundaryStart: String, boundaryEnd: String): void
         + UpdateOperationalStatus(newStatus: Enum): void
