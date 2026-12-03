@@ -45,7 +45,7 @@ applicable_trs:
 | FR-010 | The system shall allow a Technician to register the closure of a Work Order from a mobile device, including Actual Man-Hours. | Functional Suitability | High | Wireman Vol 4 - The Core CMMS Engine |
 | FR-011 | The closure form shall allow selecting and saving the Maintainable Item (Level 8), Failure Mode, Failure Mechanism, and Failure Cause, strictly using the ISO 14224 taxonomy. | Functional Suitability | High | ISO 14224 failure data and taxonomies |
 | FR-012 | The system shall block the Work Order status transition until mandatory taxonomy fields are completed; it shall display a specific error message if fields are missing to enforce ISO 14224 compliance. | Functional Suitability | High | ISO 14224 mandatory data constraints |
-| FR-013 | The system shall allow attaching multimedia evidence (PDF, JPG, PNG; video deferred to Post-MVP); files must be linked to the Work Order and remain visible to the Supervisor and Reliability Engineer. | Functional Suitability | Medium | SMRP Best Practices (CMMS Data Quality) |
+| FR-013 | The system shall allow attaching documentary and photographic evidence (PDF, JPG, PNG) linked to the Work Order so it remains visible to the Supervisor and Reliability Engineer. | Functional Suitability | Medium | SMRP Best Practices (CMMS Data Quality) |
 | FR-014 | Upon form submission, the Work Order status shall transition to 'COMPLETE' (pending administrative closure by an independent Supervisor under SOD-MTTO-01), and an event notification shall be triggered for the Maintenance Supervisor and Reliability Engineer. | Functional Suitability | High | Wireman Vol 4 - The Core CMMS Engine |
 
 ## Non-Functional Requirements (NFR)

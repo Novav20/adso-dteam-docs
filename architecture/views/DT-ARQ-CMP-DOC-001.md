@@ -213,7 +213,7 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 
 ### 6.1. Canonical REST Endpoint Catalog
 
-The catalog below consolidates all **74 normalized Minimal API endpoints** (**76 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
+The catalog below consolidates all **73 normalized Minimal API endpoints** (**75 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
 
 #### 6.1.1. `taxonomy` Context (22 Normalized / 24 Verbatim Routes)
 

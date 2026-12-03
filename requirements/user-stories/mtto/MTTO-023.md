@@ -36,7 +36,7 @@ applicable_trs:
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
 | FR-583 | The system shall allow the configuration of preventive plans associated with cumulative usage variables (e.g., hour meters, cycle counters, processed volume). | Functional Suitability | High | ISO 14224:2016, Clause 8.3 & Clause 9.4 / RCM Principles |
-| FR-584 | The system shall provide an API interface (REST endpoint) to receive external counter readings originating from SCADA systems or IoT devices. | Functional Suitability | High | RESTful API Design Patterns |
+| FR-584 | The system shall expose an external programmatic ingestion interface to receive cumulative counter and telemetry readings from SCADA systems or field IoT devices. | Functional Suitability | High | RESTful API Design Patterns |
 | FR-585 | The system shall calculate the cumulative usage value and automatically trigger the creation of a Work Order when telemetry reaches or exceeds the configured threshold. | Functional Suitability | High | Reliability-Centered Maintenance (RCM) Principles |
 | FR-586 | The system shall block the processing of usage readings presenting values lower than the historical cumulative of the Equipment Unit to prevent misadjustments due to incorrect resets. | Functional Suitability | High | Data Validation Best Practices (Monotonicity Checks) |
 | FR-587 | The Planner may manually record counter readings from the Equipment Unit's technical record as a fallback mechanism against telemetry failures. | Functional Suitability | Medium | Graceful Degradation Patterns |

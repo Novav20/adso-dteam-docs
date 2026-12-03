@@ -392,14 +392,38 @@ def evaluate_grd_18(index: RepoIndex) -> list[Finding]:
                         )
                     )
 
-    # Audit requirements/data/srs.csv for dimension-coupled terms (WARNING since Notion-exported CSV).
-    # Explicitly scoped Post-MVP 3D/WebGL capability requirements are exempt.
+    # Audit requirements/data/srs.csv for dimension-coupled terms & IEEE 29148 design leaks.
+    # Explicitly scoped Post-MVP 3D/WebGL capability requirements are exempt from dimension-coupled check.
     _srs_3d_exempt = {"NFR-195", "NFR-223", "FR-240", "FR-242", "NFR-244"}
+    _srs_design_leak_re = re.compile(
+        r"\b(?:ADR-\d{3}|(?:tax|mtto|inv|vis|adm)\.[a-z][a-z0-9_]+|xmin|SignalR|SQLCipher|Post-MVP)\b|0\.\.1"
+    )
     for row_idx, row in enumerate(index.srs_rows, start=2):
         req_id = (row.get("Req ID") or f"row-{row_idx}").strip()
+        desc = row.get("Description") or ""
+        status = (row.get("Status") or "").strip()
+        release = (row.get("Release") or "").strip()
+
+        if status == "Approved" and release in ("", "MVP"):
+            dlm = _srs_design_leak_re.search(desc)
+            if dlm:
+                findings.append(
+                    Finding(
+                        rule_id="GRD-18",
+                        severity=SEVERITY_WARNING,
+                        scope="ul",
+                        file=SSOT_PATHS.srs_csv,
+                        line=row_idx,
+                        message=(
+                            f"Approved MVP requirement `{req_id}` leaks design/implementation token "
+                            f"`{dlm.group(0)}` in Description."
+                        ),
+                        remediation="Move design/ADR references to `Design / ADR Traceability` and tech/cardinality notes to `Observations`.",
+                    )
+                )
+
         if req_id in _srs_3d_exempt:
             continue
-        desc = row.get("Description") or ""
         m = _DIM_COUPLED_RE.search(desc)
         if m:
             findings.append(

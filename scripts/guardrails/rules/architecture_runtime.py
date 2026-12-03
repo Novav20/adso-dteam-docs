@@ -198,6 +198,27 @@ def evaluate_grd_13(index: RepoIndex) -> list[Finding]:
         else:
             catalog_map[key] = (set(screens), line_no)
 
+    _norm_count_m = re.search(
+        r"\*\*(\d+)\s+normalized\s+Minimal\s+API\s+endpoints\*\*",
+        cmp_doc.raw_text,
+        re.IGNORECASE,
+    )
+    if _norm_count_m and int(_norm_count_m.group(1)) != len(catalog_map):
+        findings.append(
+            Finding(
+                rule_id="GRD-13",
+                severity=SEVERITY_WARNING,
+                scope="api",
+                file=cmp_path,
+                line=None,
+                message=(
+                    f"DT-ARQ-CMP-DOC-001 §6.1 declares {_norm_count_m.group(1)} normalized endpoints, "
+                    f"but tables contain {len(catalog_map)}."
+                ),
+                remediation="Update the normalized endpoint count summary in DT-ARQ-CMP-DOC-001 §6.1.",
+            )
+        )
+
     # Collect all VERB /api/v1/... calls in SCR-*.md
     scr_calls: dict[tuple[str, str], dict[str, int]] = {}
     scr_id_to_rel: dict[str, str] = {}
@@ -689,6 +710,43 @@ def evaluate_grd_16(index: RepoIndex) -> list[Finding]:
                             f"is missing from '{SSOT_PATHS.arq_cmp_dsl}'."
                         ),
                         remediation="Regenerate DT-ARQ-CMP-001-component-model.dsl via scripts/generate_component_structurizr.py.",
+                    )
+                )
+
+    # 3c. Verify every `include <id>` in DT-ARQ-CMP-001-component-model.dsl is declared and wired in relationships
+    if cmp_dsl is not None:
+        declared_ids = set(
+            re.findall(r"^\s*([a-z][a-z0-9_]*)\s*=\s*(?:component|softwareSystem)\b", cmp_dsl, re.MULTILINE)
+        )
+        rel_pairs = re.findall(r"^\s*([a-z][a-z0-9_]*)\s*->\s*([a-z][a-z0-9_]*)\b", cmp_dsl, re.MULTILINE)
+        wired_ids = {s for pair in rel_pairs for s in pair}
+        for line_no, raw_line in enumerate(cmp_dsl.splitlines(), start=1):
+            im = re.match(r"^\s*include\s+([a-z][a-z0-9_]*)\s*$", raw_line)
+            if im:
+                inc_id = im.group(1)
+                if inc_id not in declared_ids:
+                    findings.append(
+                        Finding(
+                            rule_id="GRD-16",
+                            severity=SEVERITY_BLOCKER,
+                            scope="arch",
+                            file=SSOT_PATHS.arq_cmp_dsl,
+                            line=line_no,
+                            message=f"Dangling Structurizr 'include {inc_id}' has no declaration in '{SSOT_PATHS.arq_cmp_dsl}'.",
+                            remediation="Fix stereotype in DT-ARQ-CMP-DOC-001 §2 and regenerate the DSL.",
+                        )
+                    )
+        for comp_id in sorted(declared_ids - {"monolith"}):
+            if comp_id not in wired_ids:
+                findings.append(
+                    Finding(
+                        rule_id="GRD-16",
+                        severity=SEVERITY_WARNING,
+                        scope="arch",
+                        file=SSOT_PATHS.arq_cmp_dsl,
+                        line=None,
+                        message=f"Declared Structurizr element '{comp_id}' has no relationships ('->') in '{SSOT_PATHS.arq_cmp_dsl}'.",
+                        remediation="Wire the element in DT-ARQ-CMP-DOC-001 §3 and regenerate the DSL.",
                     )
                 )
 
