@@ -232,3 +232,7 @@ flowchart TD
   2. Presence of unverified isolation cutoff points in the active LOTO Isolation Plan.
   3. Real-time telemetry reading above safe zero-energy thresholds ($V > 0.0\text{ V}$ or $P > 0.5\text{ psig}$; safe window requires $V == 0.0\text{ V}$ and $P \le 0.5\text{ psig}$) or expiration of the **30-second Grace Window** without receiving a 2-second heartbeat acknowledgment (`LotoHeartbeatAck` over `/hubs/telemetry`, per [DT-ARQ-DEP-DOC-001 §4](../architecture/views/DT-ARQ-DEP-DOC-001.md#4-perimeter-security-mechanism-loto-watchdog-fail-safe)) in the absence of a validated Cryptographic Offline LOTO Lease ([ADR-006](../architecture/adr/ADR-006.md)).
 * **Screen Behavior:** Interrupts navigation and deploys a red blocking modal overlay (`--dt-color-alarm-critical`) at the maximum stacking level (`--dt-z-modal-fail-safe` = `1500`). This window is **non-dismissible**; it cannot be closed or bypassed via gestures or keyboard until the field safety conditions are physically rectified and verified by the system.
+
+### 6.4. Self-Service User Profile & Password Change Modal (`FR-266`)
+* **Trigger:** Accessible to all authenticated roles from the top-bar user menu (`Profile & Security -> Change Password`).
+* **Contract:** Dispatches `POST /api/v1/security/me/password` (`ChangeOwnPasswordCommand` with `X-Idempotency-Key` and `If-Match`), enforcing active `PasswordPolicy` complexity and history rules without requiring administrator intervention.

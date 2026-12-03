@@ -37,6 +37,7 @@ This matrix breaks down the physical infrastructure and software artifacts deplo
 | docker_engine | Docker Engine | Container Runtime (Linux VPS) | backend_api | Backend API Monolith | Container | .NET 10 Web API Monolith | Modular monolith with DDD business logic and domain services. |
 | db_server | Database Server | Database Node (Managed DB / Container) | postgres_db | PostgreSQL Master | ContainerDb | PostgreSQL 18 + TimescaleDB | Relational master store, immutable audit (ADR-003), and time series. |
 | cache_server | Cache Server | In-Memory Node | redis_cache | Redis Cache | ContainerDb | Redis 7.x | Distributed in-memory datastore for idempotency caching keys (ADR-007). |
+| mail_server | Institutional Mail Relay | External SMTP Service | smtp_relay | SMTP Relay | Container | External SMTP Server | Asynchronous institutional email delivery for account activation, password resets, and lockout alerts (ADM-014). |
 
 ---
 
@@ -58,6 +59,7 @@ This matrix specifies the point-to-point communication channels between software
 | backend_api | Cloud Host Server | postgres_db | Database Server | TCP/IP | Port 5432 | SSL / Private Net | Persistence operations via EF Core under Unit of Work pattern. |
 | backend_api | Cloud Host Server | redis_cache | Cache Server | TCP (RESP) | Port 6379 | TLS / Private Net | Millisecond-latency idempotency key validation (SETNX) to prevent duplicate transactions. |
 | backend_api | Cloud Host Server | object_storage | Azure Cloud Platform | HTTPS | Port 443 | TLS 1.3 / Managed Identity | Issuance of short-lived Valet Key SAS tokens and sealed cold-archive partition uploads (ADR-008). |
+| backend_api | Cloud Host Server | smtp_relay | Institutional Mail Relay | SMTP | Port 587 / 465 | TLS 1.3 (STARTTLS) | Asynchronous institutional email dispatch for account activation, password resets, and lockout alerts (ADM-014). |
 | mobile_app | Mobile Device | object_storage | Azure Cloud Platform | HTTPS | Port 443 | TLS 1.3 / Pre-Signed SAS | Direct binary upload of SHA-256 sealed ISO 14224 multimedia evidence bypassing the API monolith (ADR-008). |
 
 ---

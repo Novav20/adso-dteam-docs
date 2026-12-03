@@ -172,7 +172,8 @@ Table "mtto"."maintenance_plans" {
 
 Table "mtto"."media_attachments" {
   "id" "UUID" [pk, not null, default: `uuidv7()`, note: 'Unique identifier of the entity (PK).']
-  "work_order_id" "UUID" [not null, note: 'Foreign key to the related table.']
+  "work_order_id" "UUID" [note: 'Foreign key to the related work order (nullable when attached to an equipment unit manual).']
+  "equipment_unit_id" "UUID" [note: 'Foreign key to the equipment unit for manufacturer manuals (INV-007 / FR-144).']
   "failure_record_id" "UUID" [note: 'Foreign key to the specific failure occurrence.']
   "file_url" "VARCHAR(255)" [not null, note: 'Evidence location.']
   "file_type" "VARCHAR(20)" [not null, note: 'Controlled attachment file format.']
@@ -504,6 +505,7 @@ Ref: "tax"."equipment_units"."id" < "mtto"."backlog_items"."equipment_unit_id" [
 Ref: "mtto"."work_orders"."id" < "mtto"."failure_records"."work_order_id" [delete: cascade, update: cascade]
 Ref: "tax"."maintainable_items"."id" < "mtto"."failure_records"."maintainable_item_id" [delete: restrict, update: cascade]
 Ref: "mtto"."work_orders"."id" < "mtto"."media_attachments"."work_order_id" [delete: cascade, update: cascade]
+Ref: "tax"."equipment_units"."id" < "mtto"."media_attachments"."equipment_unit_id" [delete: cascade, update: cascade]
 Ref: "mtto"."failure_records"."id" < "mtto"."media_attachments"."failure_record_id" [delete: cascade, update: cascade]
 Ref: "mtto"."work_orders"."id" < "mtto"."work_order_histories"."work_order_id" [delete: cascade, update: cascade]
 Ref: "inv"."locators"."id" < "inv"."inventory_transactions"."locator_id" [delete: restrict, update: cascade]

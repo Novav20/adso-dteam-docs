@@ -35,10 +35,10 @@ applicable_trs:
 ## Functional Requirements (FR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| FR-001 | The system shall allow the Planner to select an equipment unit (ISO 14224 Level 6) and link one or more maintainable items (Level 8) to the preventive plan. | Functional Suitability | High | ISO 14224 taxonomy and boundaries |
+| FR-001 | The system shall allow the Planner to select an equipment unit (ISO 14224 Level 6) and optionally link 0..1 maintainable item (Level 8) to the preventive plan. | Functional Suitability | High | ISO 14224 taxonomy and boundaries |
 | FR-002 | The plan creation form shall allow defining a preventive maintenance frequency strictly based on calendar time intervals. | Functional Suitability | High | Wireman Vol 4 - The Core CMMS Engine |
 | FR-003 | The system shall automatically calculate the date of the next Work Order based on the selected frequency and the last registered closure of the plan. | Functional Suitability | High | ISO 14224 recommended data and maintenance history |
-| FR-004 | The system shall block saving the plan if any mandatory technical fields are missing (equipment unit, maintainable item, and frequency). | Functional Suitability | High | ISO 14224 recommended data and validation |
+| FR-004 | The system shall block saving the plan if mandatory technical fields are missing (equipment unit and calendar frequency); Level 8 maintainable item is optional (0..1) for L6/L7-level plans. | Functional Suitability | High | ISO 14224 recommended data and validation |
 | FR-005 | The system shall automatically project and generate Work Orders according to the defined time interval without manual intervention. | Functional Suitability | High | Wireman Vol 4 - The Core CMMS Engine |
 | FR-006 | The system shall display a registry of active preventive plans that exposes key tracking attributes (equipment unit, maintainable item, time frequency, next estimated work order date, and status). | Functional Suitability | High | Wireman Vol 4 - The Core CMMS Engine |
 

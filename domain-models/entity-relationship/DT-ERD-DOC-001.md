@@ -175,7 +175,8 @@ All tables and columns follow the `snake_case` naming standard. The database is 
 | Physical Field | PostgreSQL Type | Nullability | Constraints / Keys | Default Value | Justification |
 | --- | --- | --- | --- | --- | --- |
 | id | UUID | NOT NULL | PK | uuidv7() | Unique identifier of the entity (PK). |
-| work_order_id | UUID | NOT NULL | FK | - | Foreign key to the related table. |
+| work_order_id | UUID | NULL | FK | NULL | Foreign key to the related work order (nullable when attached to an equipment unit manual). |
+| equipment_unit_id | UUID | NULL | FK | NULL | Foreign key to the equipment unit for manufacturer manuals (INV-007 / FR-144). |
 | failure_record_id | UUID | NULL | FK | NULL | Foreign key to the specific failure occurrence. |
 | file_url | VARCHAR(255) | NOT NULL | | - | Evidence location. |
 | file_type | VARCHAR(20) | NOT NULL | CHECK | - | Controlled attachment file format. |
@@ -577,6 +578,7 @@ All tables and columns follow the `snake_case` naming standard. The database is 
 | work_orders | 1 : 0..N | failure_records | diagnoses | CASCADE | CASCADE |
 | maintainable_items | 1 : 0..N | failure_records | affected by | RESTRICT | CASCADE |
 | work_orders | 1 : 0..N | media_attachments | evidenced by | CASCADE | CASCADE |
+| equipment_units | 1 : 0..N | media_attachments | documented by | CASCADE | CASCADE |
 | failure_records | 1 : 0..N | media_attachments | detailed by | CASCADE | CASCADE |
 | work_orders | 1 : 0..N | work_order_histories| audited via | CASCADE | CASCADE |
 | locators | 1 : 0..N | inventory_transactions| transacts | RESTRICT | CASCADE |

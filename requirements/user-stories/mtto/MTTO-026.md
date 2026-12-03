@@ -35,7 +35,7 @@ applicable_trs:
 ## Functional Requirements (FR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| FR-058 | The system shall automatically retrieve the numerical value of the Equipment Unit Criticality (scale 1 to 10) statically registered in the affected equipment's record. | Functional Suitability | High | Standard EAM / RIME Methodology |
+| FR-058 | The system shall automatically retrieve the numerical value of Criticality (scale 1 to 10) inherited from the assigned Level 5 Functional Location per ADR-010. | Functional Suitability | High | Standard EAM / RIME Methodology |
 | FR-059 | The Work Request creation form shall require the mandatory selection of the Work Class, associating the corresponding standardized numerical weight (1 to 10). | Functional Suitability | High | Standard EAM / RIME Methodology |
 | FR-060 | The system shall calculate the RIME score by delegating the operation to the configurable prioritization engine under the adopted RIME industrial standard (see ADR-002). | Functional Suitability | High | Standard EAM / RIME Methodology |
 | FR-065 | Each request presented in the system must display its priority metadata, affected Equipment Unit, intervention type, and estimated costs. | Functional Suitability | High | Standard EAM / RIME Methodology |
@@ -43,14 +43,14 @@ applicable_trs:
 | FR-067 | The system shall provide advanced filtering capabilities by priority category, Functional Location, and date ranges. | Functional Suitability | High | Nielsen Norman Group (NN/g) - Information Filtering |
 | FR-068 | The system shall generate grouping recommendations when it detects multiple pending priority interventions on the same physical Equipment Unit. | Functional Suitability | Medium | Reliability-Centered Maintenance (RCM) Principles |
 | FR-069 | The prioritized backlog information may be exported in structured formats for analysis in external tools. | Functional Suitability | Medium | IETF RFC 4180 (CSV) & RFC 8259 (JSON) / Wireman Vol. 4 |
-| FR-074 | The calculation engine must be deterministic: the same inputs for equipment criticality and work class must produce identical scores throughout the system. | Functional Suitability | High | ISO/IEC 25010:2023 — Functional Suitability (Functional correctness) |
-| FR-075 | The system shall automatically recalculate priorities upon changes in the criticality of master equipment to keep the backlog updated. | Functional Suitability | High | Domain-Driven Design / Event-Driven Architecture & Standard EAM RIME |
+| FR-074 | The calculation engine must be deterministic: the same inputs for Functional Location criticality (ADR-010) and work class must produce identical scores throughout the system. | Functional Suitability | High | ISO/IEC 25010:2023 — Functional Suitability (Functional correctness) |
+| FR-075 | The system shall automatically recalculate priorities upon changes in the criticality of the assigned Level 5 Functional Location (ADR-010) to keep the backlog updated. | Functional Suitability | High | Domain-Driven Design / Event-Driven Architecture & Standard EAM RIME |
 | FR-076 | Significant changes in the priority category of an intervention must automatically notify the responsible planning personnel. | Functional Suitability | Medium | Enterprise Integration Patterns (Publish-Subscribe) |
 
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| NFR-061 | The system shall classify and visually differentiate requests into priority bands according to their score (e.g., >80: Emergency, 50-79: High, 20-49: Normal, <20: Low). | Interaction Capability | High | The High Performance HMI Handbook |
+| NFR-061 | The system shall classify and visually differentiate requests into priority bands according to their score (>=80: Emergency (Do First), 50-79: High (Schedule), 20-49: Normal (Plan), <20: Low (Wish)). | Interaction Capability | High | The High Performance HMI Handbook |
 | NFR-062 | The management dashboard shall organize requests descending by RIME Score, restricting manual alteration of the order to authorized profiles (Supervisors). | Security | High | ANSI/INCITS 359-2012 (R2017) / NIST SP 800-53 Rev. 5 (AC-3, AC-6) |
 | NFR-070 | The RIME Score calculation upon changes in the Work Class must be performed in <100ms in the user interface. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |
 | NFR-071 | The operational dashboard visualization must maintain a response of < 2 seconds with large volumes of information. | Performance Efficiency | High | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) |

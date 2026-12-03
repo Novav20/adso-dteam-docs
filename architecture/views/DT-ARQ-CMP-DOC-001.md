@@ -36,7 +36,9 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **idempotency_repo** | Idempotency Repository | Secondary Port (Out) | IIdempotencyRepository | Abstracts relational persistence of the IdempotencyLog to join the Domain's Unit of Work (ADR-007). |
 | **media_repo** | Media Repository | Secondary Port (Out) | IMediaRepository | Manages SAS token issuance for external evidence storage (ADR-008). |
 | **api_controllers** | REST API Controllers | Driving Adapter | Minimal APIs | Exposes HTTPS `/api/v1/...` endpoints; enforces optimistic concurrency control using PostgreSQL `xmin` mapped to EF Core `ConcurrencyToken` (`ETag` / `If-Match`, `DT-ARQ-DB-DOC-001 §3.12`). |
-| **signalr_hub** | SignalR Hub | Driving Adapter | SignalR.Hub | Persistent bidirectional channel over WebSockets (WSS); degrades to polling if the industrial network fails. |
+| **signalr_hub** | SignalR Hub | Driving Adapter | SignalR.Hub | Persistent bidirectional channel over WebSockets (WSS); polling degradation is strictly prohibited on `/hubs/telemetry` LOTO safety channels. |
+| **email_port** | Email Dispatch Port | Secondary Port (Out) | IEmailDispatcher | Abstracts asynchronous institutional email dispatch for account activation links, password resets, and brute-force lockout alerts (ADM-014, FR-258, NFR-270). |
+| **smtp_adapter** | SMTP Relay Adapter | Secondary Adapter (Out) | MailKit / SmtpClient | Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions. |
 | **telemetry_listener** | Telemetry Listener (IoT) | Driving Adapter | IHostedService | Asynchronous `EventProcessorClient` (AMQP, Blob checkpoints in `object_storage`) with `BoundedChannel(Wait)` backpressure, OPC UA `StatusCode` quality gate, and hysteresis/On-Delay filtering before LOTO/CBM escalation. |
 | **sync_worker** | Background Sync Worker | Driving Adapter | IHostedService | Asynchronously and idempotently processes offline queues transmitted from mobile clients after recovering connection (TR-007). |
 | **tax_port** | Taxonomy Port | Primary Port (In) | ITaxonomyService | Manages the ISO 14224 hierarchy (asset registration, decommissioning, re-parenting, and cycle validation). |
@@ -291,7 +293,7 @@ The catalog below consolidates all **72 normalized Minimal API endpoints** (**74
 | `GET /api/v1/telemetry/equipment-units/{id}/signals` | `IReadOnlyList<TelemetrySignalDto>` | Read-only (`GET`) | `SCR-MTTO-023` |
 | `POST /api/v1/telemetry/signals/{id}/manual-readings` | `RecordManualReadingCommand` $\to$ `CbmTriggerEventDto` | `X-Idempotency-Key` (no `If-Match`; append-only hypertable) | `SCR-MTTO-023` |
 
-#### 6.1.7. `security` Context (16 Routes)
+#### 6.1.7. `security` Context (17 Routes)
 
 | Method + Route | Command / Response DTO | Idempotency / Concurrency | Consuming Screens |
 | :--- | :--- | :--- | :--- |
@@ -306,6 +308,7 @@ The catalog below consolidates all **72 normalized Minimal API endpoints** (**74
 | `PUT /api/v1/security/users/{id}/roles` | `AssignUserRolesCommand` $\to$ `RoleUnionEvaluationDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-ADM-014` |
 | `POST /api/v1/security/users/{id}/lifecycle` | `ExecuteUserLifecycleTransitionCommand` $\to$ `UserDetailProfileDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-ADM-014` |
 | `POST /api/v1/security/users/{id}/password-reset` | `IssuePasswordResetCommand` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-ADM-014` |
+| `POST /api/v1/security/me/password` | `ChangeOwnPasswordCommand` | `X-Idempotency-Key` + `If-Match` (`xmin`) | User Profile / Change Password Modal (`FR-266`) |
 | `POST /api/v1/security/users/{id}/tokens/revoke` | `RevokeUserTokensCommand` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-ADM-014` |
 | `PUT /api/v1/security/password-policy` | `UpdatePasswordSecurityPolicyCommand` $\to$ `PasswordSecurityPolicyDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-ADM-014` |
 | `GET /api/v1/security/audit-logs` | `AuditLogWorkspaceDto` | Read-only (`GET`; logs `QUERY` Meta-Audit) | `SCR-ADM-032` |

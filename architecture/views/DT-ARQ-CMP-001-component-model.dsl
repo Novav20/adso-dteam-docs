@@ -7,6 +7,7 @@ workspace "System Component Model" {
         local_db = softwareSystem "SQLite Offline DB" "Offline-first relational store (SQLCipher encrypted)." "Database"
         loto_watchdog = softwareSystem "LOTO Safety Watchdog" "Real-time verification of Zero Energy thresholds on the mobile client." "External"
         object_storage = softwareSystem "Azure Blob Storage" "Binary evidence persistence for ISO 14224 photographs." "External"
+        smtp_adapter = softwareSystem "SMTP Relay Adapter" "Sends TLS-encrypted (`587`/`465`) institutional notifications via external SMTP relay without blocking primary API transactions." "External"
         db_postgres = softwareSystem "PostgreSQL Master" "Master relational store (PostgreSQL 18 + TimescaleDB)." "Database"
         azure_iot = softwareSystem "Azure IoT Hub" "Managed broker for asynchronous telemetry ingestion." "Broker"
         redis_cache = softwareSystem "Redis Cache" "Distributed cache for idempotency keys." "Database"
@@ -17,8 +18,8 @@ workspace "System Component Model" {
                 group "Driving Adapters" {
                     idempotency_filter = component "Idempotency Filter" "Intercepts Minimal API mutating requests with the canonical `X-Idempotency-Key` header; prevents reprocessing critical transitions resent after reconnection (TR-007, ADR-007)." "IEndpointFilter" "ComponentShape"
                     api_controllers = component "REST API Controllers" "Exposes HTTPS `/api/v1/...` endpoints; enforces optimistic concurrency control using PostgreSQL `xmin` mapped to EF Core `ConcurrencyToken` (`ETag` / `If-Match`, `DT-ARQ-DB-DOC-001 §3.12`)." "Minimal APIs" "ComponentShape"
-                    signalr_hub = component "SignalR Hub" "Persistent bidirectional channel over WebSockets (WSS); degrades to polling if the industrial network fails." "SignalR.Hub" "ComponentShape"
-                    telemetry_listener = component "Telemetry Listener (IoT)" "Asynchronous consumer (AMQP) of the Azure IoT Hub broker; injects telemetry to the LOTO port." "IHostedService" "ComponentShape"
+                    signalr_hub = component "SignalR Hub" "Persistent bidirectional channel over WebSockets (WSS); polling degradation is strictly prohibited on `/hubs/telemetry` LOTO safety channels." "SignalR.Hub" "ComponentShape"
+                    telemetry_listener = component "Telemetry Listener (IoT)" "Asynchronous `EventProcessorClient` (AMQP, Blob checkpoints in `object_storage`) with `BoundedChannel(Wait)` backpressure, OPC UA `StatusCode` quality gate, and hysteresis/On-Delay filtering before LOTO/CBM escalation." "IHostedService" "ComponentShape"
                     sync_worker = component "Background Sync Worker" "Asynchronously and idempotently processes offline queues transmitted from mobile clients after recovering connection (TR-007)." "IHostedService" "ComponentShape"
                 }
                 group "Application Core" {
@@ -33,6 +34,7 @@ workspace "System Component Model" {
                     telemetry_bus = component "Telemetry Stream Bus" "Internal pub/sub channel for high-frequency safety telemetry streams." "ITelemetryBus" "Broker"
                     idempotency_repo = component "Idempotency Repository" "Abstracts relational persistence of the IdempotencyLog to join the Domain's Unit of Work (ADR-007)." "IIdempotencyRepository" "ComponentShape"
                     media_repo = component "Media Repository" "Manages SAS token issuance for external evidence storage (ADR-008)." "IMediaRepository" "ComponentShape"
+                    email_port = component "Email Dispatch Port" "Abstracts asynchronous institutional email dispatch for account activation links, password resets, and brute-force lockout alerts (ADM-014, FR-258, NFR-270)." "IEmailDispatcher" "ComponentShape"
                     asset_repo = component "Asset Repository Port" "Persistence interface for the master catalog (FunctionalLocation, EquipmentUnit)." "IEquipmentRepository" "ComponentShape"
                     mtto_repo = component "Maintenance Repository Port" "Persistence interface for transactional entities (WorkOrder, FailureRecord)." "IWorkOrderRepository" "ComponentShape"
                     inv_repo = component "Inventory Repository Port" "Persistence interface for material control and safety inventories." "IInventoryRepository" "ComponentShape"
@@ -41,12 +43,12 @@ workspace "System Component Model" {
                     telemetry_repo = component "Telemetry Repository Port" "Persistence interface for historical time-series data." "ITelemetryRepository" "ComponentShape"
                 }
                 group "Driven Adapters" {
-                    telemetry_ef_adapter = component "Telemetry EF Adapter" "Unit of Work; optimized bulk-inserts into TimescaleDB." "TelemetryDbContext" "ComponentShape"
+                    telemetry_ef_adapter = component "Telemetry EF Adapter" "High-throughput `COPY BINARY` (`NpgsqlDbType.Numeric`) persistence into TimescaleDB chunks + `LATERAL` reads." "NpgsqlBinaryImporter / TelemetryDbContext" "ComponentShape"
                     tax_ef_adapter = component "Taxonomy EF Adapter" "Unit of Work for Taxonomy domain schema." "TaxonomyDbContext" "ComponentShape"
                     mtto_ef_adapter = component "Maintenance EF Adapter" "Unit of Work for Maintenance domain schema." "MaintenanceDbContext" "ComponentShape"
                     inv_ef_adapter = component "Inventory EF Adapter" "Unit of Work for Inventory domain schema." "InventoryDbContext" "ComponentShape"
                     sec_ef_adapter = component "Security EF Adapter" "Unit of Work; persists AuditLog to append-only table." "SecurityDbContext" "ComponentShape"
-                    signalr_broadcaster = component "SignalR Broadcaster" "Broadcasts data to SignalR channels filtering by authorized role." "IHubContext<T>" "ComponentShape"
+                    signalr_broadcaster = component "SignalR Broadcaster" "Dual-lane broadcast: `BoundedChannel(DropOldest)` for `ReceiveTelemetryReading` vs. non-droppable lane for safety/LOTO events, role-filtered." "IHubContext<T>" "ComponentShape"
                 }
             }
         }
@@ -108,6 +110,7 @@ workspace "System Component Model" {
             include local_db
             include loto_watchdog
             include object_storage
+            include smtp_adapter
             include db_postgres
             include azure_iot
             include redis_cache

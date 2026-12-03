@@ -171,7 +171,8 @@ package "Maintenance Management (MTTO)" <<Folder>> #F0F0F0 {
     }
     class MediaAttachment <<Value Object>> {
         - Id: UUID
-        - WorkOrderId: UUID
+        - WorkOrderId: UUID?
+        - EquipmentUnitId: UUID?
         - FailureRecordId: UUID?
         - FileUrl: String
         - FileType: String
@@ -536,6 +537,7 @@ EquipmentUnit "1" *-- "0..*" BacklogItem : pending for
 WorkOrder "1" *-- "0..*" FailureRecord : diagnoses
 MaintainableItem "1" --> "0..*" FailureRecord : affected by
 WorkOrder "1" *-- "0..*" MediaAttachment : evidenced by
+EquipmentUnit "1" *-- "0..*" MediaAttachment : documented by
 FailureRecord "1" *-- "0..*" MediaAttachment : detailed by
 WorkOrder "1" *-- "0..*" WorkOrderHistory : audited via
 Locator "1" --> "0..*" InventoryTransaction : transacts

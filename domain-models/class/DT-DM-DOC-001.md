@@ -49,7 +49,7 @@ The approved capsules set provides strong guidance for LOTO, competencies, and s
 
 ### 2.5 Modeling Note on MediaAttachment
 
-`MediaAttachment` is modeled as a Value Object in the domain layer because its business meaning is purely evidential. However, a relational implementation could still assign it a technical surrogate key if the storage engine requires independent row addressing. That persistence detail does not change the classification in the domain.
+`MediaAttachment` is modeled as a Value Object in the domain layer because its business meaning is purely evidential (supporting `WorkOrder`/`FailureRecord` field evidence and `EquipmentUnit` manufacturer manual `PDF` attachments at the `INV-007` Commissioning Gate). However, a relational implementation could still assign it a technical surrogate key if the storage engine requires independent row addressing. That persistence detail does not change the classification in the domain.
 
 ### 2.6 Module Isolation via Database Schemas
 

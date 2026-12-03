@@ -12,6 +12,7 @@ workspace "System Deployment Model" {
             backend_api = container "Backend API Monolith" "Modular monolith with DDD business logic and domain services." ".NET 10 Web API Monolith" "ComponentShape"
             postgres_db = container "PostgreSQL Master" "Relational master store, immutable audit (ADR-003), and time series." "PostgreSQL 18 + TimescaleDB" "Database"
             redis_cache = container "Redis Cache" "Distributed in-memory datastore for idempotency caching keys (ADR-007)." "Redis 7.x" "Database"
+            smtp_relay = container "SMTP Relay" "Asynchronous institutional email delivery for account activation, password resets, and lockout alerts (ADM-014)." "External SMTP Server" "ComponentShape"
         }
 
         # Relationships
@@ -27,6 +28,7 @@ workspace "System Deployment Model" {
         backend_api -> postgres_db "Persistence operations via EF Core under Unit of Work pattern." "TCP/IP (Port 5432) - SSL / Private Net"
         backend_api -> redis_cache "Millisecond-latency idempotency key validation (SETNX) to prevent duplicate transactions." "TCP (RESP) (Port 6379) - TLS / Private Net"
         backend_api -> object_storage "Issuance of short-lived Valet Key SAS tokens and sealed cold-archive partition uploads (ADR-008)." "HTTPS (Port 443) - TLS 1.3 / Managed Identity"
+        backend_api -> smtp_relay "Asynchronous institutional email dispatch for account activation, password resets, and lockout alerts (ADM-014)." "SMTP (Port 587 / 465) - TLS 1.3 (STARTTLS)"
         mobile_app -> object_storage "Direct binary upload of SHA-256 sealed ISO 14224 multimedia evidence bypassing the API monolith (ADR-008)." "HTTPS (Port 443) - TLS 1.3 / Pre-Signed SAS"
 
         # Deployment Environment
@@ -57,6 +59,9 @@ workspace "System Deployment Model" {
             }
             cache_server = deploymentNode "Cache Server" "" "In-Memory Node" {
                 redis_cache_inst = containerInstance redis_cache
+            }
+            mail_server = deploymentNode "Institutional Mail Relay" "" "External SMTP Service" {
+                smtp_relay_inst = containerInstance smtp_relay
             }
         }
     }

@@ -169,7 +169,8 @@ CREATE TABLE IF NOT EXISTS mtto.maintenance_plans (
 
 CREATE TABLE IF NOT EXISTS mtto.media_attachments (
     id                             UUID NOT NULL DEFAULT uuidv7(),
-    work_order_id                  UUID NOT NULL,
+    work_order_id                  UUID,
+    equipment_unit_id              UUID,
     failure_record_id              UUID,
     file_url                       VARCHAR(255) NOT NULL,
     file_type                      VARCHAR(20) NOT NULL,
@@ -614,6 +615,7 @@ CREATE INDEX IF NOT EXISTS idx_maintenance_plans_equipment_unit_id ON mtto.maint
 CREATE INDEX IF NOT EXISTS idx_maintenance_plans_subunit_id ON mtto.maintenance_plans (subunit_id);
 CREATE INDEX IF NOT EXISTS idx_maintenance_plans_maintainable_item_id ON mtto.maintenance_plans (maintainable_item_id);
 CREATE INDEX IF NOT EXISTS idx_media_attachments_work_order_id ON mtto.media_attachments (work_order_id);
+CREATE INDEX IF NOT EXISTS idx_media_attachments_equipment_unit_id ON mtto.media_attachments (equipment_unit_id);
 CREATE INDEX IF NOT EXISTS idx_media_attachments_failure_record_id ON mtto.media_attachments (failure_record_id);
 CREATE INDEX IF NOT EXISTS idx_work_order_histories_work_order_id ON mtto.work_order_histories (work_order_id);
 CREATE INDEX IF NOT EXISTS idx_work_orders_equipment_unit_id ON mtto.work_orders (equipment_unit_id);
@@ -728,6 +730,10 @@ ALTER TABLE mtto.maintenance_plans
 
 ALTER TABLE mtto.media_attachments
     ADD CONSTRAINT fk_media_attachments_work_order FOREIGN KEY (work_order_id) REFERENCES mtto.work_orders (id)
+    ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE mtto.media_attachments
+    ADD CONSTRAINT fk_media_attachments_equipment_unit FOREIGN KEY (equipment_unit_id) REFERENCES tax.equipment_units (id)
     ON DELETE CASCADE ON UPDATE CASCADE;
 
 ALTER TABLE mtto.media_attachments
