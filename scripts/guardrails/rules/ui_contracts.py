@@ -174,7 +174,23 @@ def evaluate_grd_05(index: RepoIndex) -> list[Finding]:
             is_viewport_type = bool(_VIEWPORT_TYPE_RE.search(rec.name))
             is_command = rec.name.endswith("Command")
 
+            seen_props: set[str] = set()
             for prop in rec.properties:
+                if prop.name in seen_props:
+                    findings.append(
+                        Finding(
+                            rule_id="GRD-05",
+                            severity=SEVERITY_BLOCKER,
+                            scope="contracts",
+                            file=rel,
+                            line=prop.line or rec.line,
+                            message=(
+                                f"Duplicate C# property '{rec.name}.{prop.name}' (would fail compilation with CS0102)."
+                            ),
+                            remediation="Remove the duplicate property declaration in the DTO/Command contract.",
+                        )
+                    )
+                seen_props.add(prop.name)
                 base_t = _base_csharp_type(prop.type_name)
 
                 # 1. Ban DateTime / DateTime?

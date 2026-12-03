@@ -19,7 +19,7 @@ standard:
 
 This document constitutes the detailed design specification (C4 Level 3) that complements the component diagram (`DT-ARQ-CMP-001-component-model.dsl`). Its purpose is to serve as the single source of truth (SSoT) for the development team, translating the boundaries and functional ports of the diagram into physical C# (.NET 10) code interfaces and PostgreSQL relational storage schemas.
 
-The specification is strictly limited to the scope of the **Minimum Viable Product (MVP)**, consolidating the logic of immutable logs without collisions, automatic backlog prioritization based on the RIME industrial standard, reactive telemetry synchronization for safety, and physical inventory control for Asset Swaps.
+The specification is strictly limited to the scope of the **Minimum Viable Product (MVP)** (with accepted MVP trade-offs and Post-MVP evolutions governed in [DT-ARQ-LIM-DOC-001](../DT-ARQ-LIM-DOC-001.md)), consolidating the logic of immutable logs without collisions, automatic backlog prioritization based on the RIME industrial standard, reactive telemetry synchronization for safety, and physical inventory control for Asset Swaps.
 
 ---
 
@@ -213,7 +213,7 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 
 ### 6.1. Canonical REST Endpoint Catalog
 
-The catalog below consolidates all **73 normalized Minimal API endpoints** (**75 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
+The catalog below consolidates all **73 normalized Minimal API endpoints** (**74 catalog table rows** across `§6.1.1`–`§6.1.7`, **75 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts plus the self-service `me/password` modal, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
 
 #### 6.1.1. `taxonomy` Context (22 Normalized / 24 Verbatim Routes)
 
@@ -233,7 +233,7 @@ The catalog below consolidates all **73 normalized Minimal API endpoints** (**75
 | `GET /api/v1/taxonomy/equipment-units/lookup` | `EquipmentUnitLookupQueryDto` $\to$ `PagedLookupResultDto<EquipmentUnitLookupDto>` | Read-only (`GET`) | `SCR-MTTO-001`, `SCR-MTTO-023`, `SCR-MTTO-029` |
 | `GET /api/v1/taxonomy/equipment-units/verify-uniqueness?serial={serialNumber}` (alias `?serial={sn}`) | `SerialUniquenessResultDto` | Read-only (`GET`) | `SCR-INV-005` |
 | `GET /api/v1/taxonomy/equipment-units/pending-commissioning` | `IReadOnlyList<PendingCommissioningItemDto>` | Read-only (`GET`) | `SCR-INV-005` |
-| `POST /api/v1/taxonomy/equipment-units/{id}/media-upload-sas` | `IssueMediaUploadSasCommand` $\to$ `MediaUploadSasResponseDto` | `X-Idempotency-Key` | `SCR-INV-005` |
+| `POST /api/v1/taxonomy/equipment-units/{id}/media-upload-sas` | `RequestMediaUploadSasCommand` $\to$ `MediaUploadSasResponseDto` | `X-Idempotency-Key` | `SCR-INV-005` |
 | `POST /api/v1/taxonomy/equipment-units/{id}/commission` | `CommissionEquipmentUnitCommand` $\to$ `EquipmentUnitMasterCardDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-INV-005` |
 | `POST /api/v1/taxonomy/equipment-units/{id}/reject-commissioning` | `RejectEquipmentCommissioningCommand` $\to$ `EquipmentUnitMasterCardDto` | `X-Idempotency-Key` + `If-Match` (`xmin`) | `SCR-INV-005` |
 | `GET /api/v1/taxonomy/equipment-units/commissioning-report` (`?from={isoDate}&to={isoDate}`) | Structured `CSV` / `JSON` compliance report | Read-only (`GET`) | `SCR-INV-005` |

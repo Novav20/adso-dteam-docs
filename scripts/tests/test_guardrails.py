@@ -23,6 +23,7 @@ def _make_index_with_screen(screen_text: str) -> RepoIndex:
     idx.screen_docs["ui-ux/screens/vis/SCR-VIS-TEST.md"] = SimpleNamespace(
         rel_path="ui-ux/screens/vis/SCR-VIS-TEST.md",
         raw_text=screen_text,
+        frontmatter={},
     )
     return idx
 
@@ -90,6 +91,73 @@ class TestFindingAffectedFilesFilter(unittest.TestCase):
         )
         self.assertIn("ui-ux/screens/adm/SCR-ADM-013.md", f.affected_files)
         self.assertIsNotNone(run_rules)
+
+
+class TestNewCrossAuditGuardrails(unittest.TestCase):
+    """Negative-control tests for GRD-05 duplicate prop, GRD-13 count, GRD-16 DSL include, GRD-18 IEEE-29148."""
+
+    def test_grd05_flags_duplicate_csharp_property(self) -> None:
+        from guardrails.parsers.csharp_parser import CSharpProp, CSharpRecord
+        from guardrails.rules.ui_contracts import evaluate_grd_05
+
+        idx = _make_index_with_screen("Dummy")
+        idx.csharp_records["ui-ux/screens/inv/SCR-TEST-001.md"] = (
+            CSharpRecord(
+                name="SampleDto",
+                kind="record",
+                base_types=(),
+                file="ui-ux/screens/inv/SCR-TEST-001.md",
+                line=10,
+                properties=(
+                    CSharpProp(name="Count", type_name="int", is_required=False, is_nullable=False, line=11),
+                    CSharpProp(name="Count", type_name="int", is_required=False, is_nullable=False, line=12),
+                ),
+            ),
+        )
+        msgs = [f.message for f in evaluate_grd_05(idx)]
+        self.assertTrue(any("Duplicate C# property 'SampleDto.Count'" in m for m in msgs))
+
+    def test_grd13_flags_normalized_endpoint_count_mismatch(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.architecture_runtime import evaluate_grd_13
+
+        idx = _make_index_with_screen("Dummy")
+        idx.markdown_docs[SSOT_PATHS.arq_cmp_doc] = SimpleNamespace(
+            rel_path=SSOT_PATHS.arq_cmp_doc,
+            raw_text=(
+                "### 6.1. Canonical REST Endpoint Catalog\n\n"
+                "Consolidates **99 normalized Minimal API endpoints**.\n\n"
+                "| Method + Route | Command / Response DTO | Idempotency / Concurrency | Consuming Screens |\n"
+                "| :--- | :--- | :--- | :--- |\n"
+                "| `GET /api/v1/test/ping` | `PingDto` | Read-only (`GET`) | `SCR-TEST-001` |\n"
+            ),
+        )
+        msgs = [f.message for f in evaluate_grd_13(idx)]
+        self.assertTrue(any("declares 99 normalized endpoints, but tables contain 1" in m for m in msgs))
+
+    def test_grd16_flags_dangling_structurizr_include(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.architecture_runtime import evaluate_grd_16
+
+        idx = _make_index_with_screen("Dummy")
+        idx.raw_texts[SSOT_PATHS.arq_cmp_dsl] = "workspace {\n    views {\n        include ghost_node\n    }\n}\n"
+        msgs = [f.message for f in evaluate_grd_16(idx)]
+        self.assertTrue(any("Dangling Structurizr 'include ghost_node'" in m for m in msgs))
+
+    def test_grd18_flags_srs_design_leak_in_approved_mvp(self) -> None:
+        from guardrails.rules.hygiene_ssot import evaluate_grd_18
+
+        idx = _make_index_with_screen("Dummy")
+        idx.srs_rows = [
+            {
+                "Req ID": "FR-999",
+                "Status": "Approved",
+                "Release": "MVP",
+                "Description": "The system shall persist logs using adm.audit_logs per ADR-003.",
+            }
+        ]
+        msgs = [f.message for f in evaluate_grd_18(idx)]
+        self.assertTrue(any("leaks design/implementation token" in m for m in msgs))
 
 
 if __name__ == "__main__":
