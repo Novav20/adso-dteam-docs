@@ -152,7 +152,7 @@
 ## Phase 4: Implementation & Verification (Pre-Board Reference Queue)
 
 ### 4.1. Deterministic Solution Scaffold & Core Contracts (Priority P0)
-- [ ] **Initialize `adso-dteam-code` (`Dteam.sln`):** Python + `dotnet` CLI scaffold creating `AppHost`, `ServiceDefaults`, `Contracts`, `Shared`, `Ui`, `Modules/Dteam.*`, `Api`, `Web`, `Mobile`, and `tests/*` per [`DT-ARQ-TECH-001.md`](../architecture/DT-ARQ-TECH-001.md).
+- [ ] **Initialize `adso-dteam-code` (`Dteam.slnx`):** Python + `dotnet` CLI scaffold creating `AppHost`, `ServiceDefaults`, `Contracts`, `Shared`, `Ui`, `Modules/Dteam.*`, `Api`, `Web`, `Mobile`, and `tests/*` per [`DT-ARQ-TECH-001.md`](../architecture/DT-ARQ-TECH-001.md).
 - [ ] **Build & License Guardrails:** Configure `Directory.Build.props` (`<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`), `.editorconfig`, and safe NuGet policy (ban `AutoMapper`, `MediatR`, `FluentAssertions v8+`, `MassTransit v9+`; standardize on `Shouldly`/`xUnit`, manual mapping, and `IEventBus`).
 - [ ] **Shared Contracts & Error Taxonomy (`Dteam.Contracts` & `Dteam.Shared`):** Generate canonical enums from [`DT-DM-DOC-001.md`](../domain-models/class/DT-DM-DOC-001.md) §4, implement `Result<T>` + `ErrorType` → RFC 7807 `ProblemDetails` (`<MODULE>.<ENTITY>.<RULE>`), and compile `.feature` files from [`gherkin.csv`](../requirements/data/gherkin.csv) into `Dteam.Acceptance.Tests`.
 - [ ] **Architecture Tests (`Dteam.Architecture.Tests`):** Enforce hexagonal layer boundaries, `internal` module isolation, and zero `EF Core` / direct `HttpClient` bypasses in `Dteam.Mobile` via `NetArchTest.Rules`.

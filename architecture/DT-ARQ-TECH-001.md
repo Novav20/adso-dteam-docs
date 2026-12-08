@@ -32,13 +32,13 @@ This document is the consolidated source for identifying the technology stack of
 | Local Orchestration & Observability | .NET Aspire (`AppHost` + `ServiceDefaults`) | Local multi-service startup, OpenTelemetry tracing, and `Aspire.Hosting.Testing` | [ADR-011](adr/ADR-011.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
 | Visualization | 2D First model (SVG), 3D Evolutionary | Digital twin and operational context | [ADR-001](adr/ADR-001.md) |
 
-## Physical Solution Structure (`Dteam.sln`)
+## Physical Solution Structure (`Dteam.slnx`)
 
 `adso-dteam-code` implements a Modular Monolith with **one `internal`-encapsulated module assembly per PostgreSQL schema**, shared cross-cutting assemblies, client hosts, and test suites:
 
 ```text
 adso-dteam-code/
-├── Dteam.sln
+├── Dteam.slnx
 ├── src/
 │   ├── Dteam.ServiceDefaults/               # OpenTelemetry, health checks, resilience
 │   ├── Dteam.AppHost/                       # Local Aspire orchestration (ADR-011)
