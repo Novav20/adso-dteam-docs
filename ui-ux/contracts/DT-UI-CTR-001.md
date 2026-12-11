@@ -201,7 +201,44 @@ public bool IsFocalDeemphasisActive { get; set; } = true;
 
 [Parameter]
 public EventCallback<string> OnCutoffNodeSelected { get; set; }
+
+// Base viewport foundation parameters & methods (implemented in Dteam.Ui):
+[Parameter]
+public double MinZoom { get; set; } = 0.25;
+
+[Parameter]
+public double MaxZoom { get; set; } = 8.0;
+
+[Parameter]
+public int CoalesceWindowMs { get; set; } = 32;
+
+[Parameter]
+public string? AriaLabel { get; set; }
+
+public Task ResetViewAsync();
+public Task BatchUpdateAssetStatesAsync(IReadOnlyDictionary<string, AssetState> states);
 ```
+
+#### `DteamIcon.razor`
+* **Consumed by:** Shared across all modules and shell chrome.
+
+```csharp
+[Parameter]
+public required string Name { get; set; }
+
+[Parameter]
+public int Size { get; set; } = 20;
+
+[Parameter]
+public string? Title { get; set; }
+
+[Parameter]
+public string? CssClass { get; set; }
+
+[Parameter]
+public IReadOnlySet<string>? AdditionalRegisteredIcons { get; set; }
+```
+* **Placeholder Fallback:** Unregistered icon names render a deterministic square-initials SVG placeholder (`DteamIconCatalog`) until the final SVG symbol is added to `icons.svg`.
 
 #### `ViewportToolbar.razor`
 * **Consumed by:** `SCR-VIS-008`, `SCR-VIS-011`, `SCR-VIS-033`.
