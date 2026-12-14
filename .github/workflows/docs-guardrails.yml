@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   verify-guardrails:
-    name: Run DTEAM Guardrails Suite (GRD-01..GRD-21)
+    name: Run DTEAM Guardrails Suite (GRD-01..GRD-22)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

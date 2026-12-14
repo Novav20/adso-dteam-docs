@@ -825,6 +825,7 @@ ALTER TABLE vis.spatial_metadata
     ADD CONSTRAINT fk_spatial_metadata_mesh_mapping FOREIGN KEY (mesh_mapping_id) REFERENCES vis.mesh_mappings (id)
     ON DELETE CASCADE ON UPDATE CASCADE;
 
+-- Note: Deferred in initial Dteam.Visualization EF Core migrations until tax.equipment_units lands (DT-ARQ-DB-DOC-001 §3.13).
 ALTER TABLE vis.telemetry_signals
     ADD CONSTRAINT fk_telemetry_signals_equipment_unit FOREIGN KEY (equipment_unit_id) REFERENCES tax.equipment_units (id)
     ON DELETE CASCADE ON UPDATE CASCADE;
@@ -933,9 +934,9 @@ ALTER TABLE vis.telemetry_signals SET (
     timescaledb.orderby = 'timestamp DESC'
 );
 
-SELECT add_columnstore_policy(
+CALL add_columnstore_policy(
     'vis.telemetry_signals',
-    compress_after => INTERVAL '7 days',
+    after => INTERVAL '7 days',
     if_not_exists => TRUE
 );
 
