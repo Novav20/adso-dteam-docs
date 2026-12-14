@@ -934,3 +934,100 @@ def evaluate_grd_04(index: RepoIndex) -> list[Finding]:
                 )
 
     return findings
+
+
+_LEGACY_SELECT_COLUMNSTORE_RE = re.compile(r"\bSELECT\s+add_columnstore_policy\s*\(", re.IGNORECASE)
+_LEGACY_COMPRESS_AFTER_RE = re.compile(r"\bcompress_after\s*=>", re.IGNORECASE)
+_CALL_COLUMNSTORE_AFTER_RE = re.compile(
+    r"\bCALL\s+add_columnstore_policy\s*\([^;]*\bafter\s*=>",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def evaluate_grd_22(index: RepoIndex) -> list[Finding]:
+    """GRD-22: Enforce TimescaleDB PG18 CALL add_columnstore_policy(..., after => ...) syntax."""
+    findings: list[Finding] = []
+
+    # 1. Ban legacy SELECT add_columnstore_policy( and compress_after => in .sql files and DDL generator
+    ddl_targets = sorted(
+        rel
+        for rel in index.raw_texts
+        if rel.endswith(".sql") or rel == "scripts/generate_ddl.py"
+    )
+    for rel in ddl_targets:
+        raw_text = index.raw_texts[rel]
+        for line_no, line in enumerate(raw_text.splitlines(), start=1):
+            if _LEGACY_SELECT_COLUMNSTORE_RE.search(line):
+                findings.append(
+                    Finding(
+                        rule_id="GRD-22",
+                        severity=SEVERITY_BLOCKER,
+                        scope="erd",
+                        file=rel,
+                        line=line_no,
+                        message=(
+                            "Legacy TimescaleDB syntax 'SELECT add_columnstore_policy(' detected; "
+                            "PG18 requires 'CALL add_columnstore_policy(...)'."
+                        ),
+                        remediation="Replace 'SELECT add_columnstore_policy(...)' with 'CALL add_columnstore_policy(..., after => ...)'.",
+                    )
+                )
+            if _LEGACY_COMPRESS_AFTER_RE.search(line):
+                findings.append(
+                    Finding(
+                        rule_id="GRD-22",
+                        severity=SEVERITY_BLOCKER,
+                        scope="erd",
+                        file=rel,
+                        line=line_no,
+                        message=(
+                            "Legacy TimescaleDB parameter 'compress_after =>' detected; "
+                            "PG18 add_columnstore_policy requires 'after =>'."
+                        ),
+                        remediation="Replace 'compress_after =>' with 'after =>' inside CALL add_columnstore_policy(...).",
+                    )
+                )
+
+    # 2. Enforce CALL add_columnstore_policy(..., after => ...) in canonical SQL DDL files with telemetry_signals
+    for sql_rel in (SSOT_PATHS.erd_sql, "domain-models/entity-relationship/DT-ERD-DOC-001-heuristics.sql"):
+        sql_text = index.raw_texts.get(sql_rel)
+        if sql_text is None:
+            continue
+        if "vis.telemetry_signals" in sql_text and not _CALL_COLUMNSTORE_AFTER_RE.search(sql_text):
+            findings.append(
+                Finding(
+                    rule_id="GRD-22",
+                    severity=SEVERITY_BLOCKER,
+                    scope="erd",
+                    file=sql_rel,
+                    line=None,
+                    message=(
+                        f"'{sql_rel}' defines/configures 'vis.telemetry_signals' without "
+                        "TimescaleDB PG18 'CALL add_columnstore_policy(..., after => ...)'."
+                    ),
+                    remediation="Register columnstore retention via CALL add_columnstore_policy('vis.telemetry_signals', after => INTERVAL '7 days', if_not_exists => TRUE).",
+                )
+            )
+
+    # 3. Ban legacy SELECT add_columnstore_policy( and compress_after => in active Markdown docs
+    for rel, doc in sorted(index.markdown_docs.items()):
+        if rel.startswith(("reports/", "archive/")):
+            continue
+        for line_no, line in enumerate(doc.raw_text.splitlines(), start=1):
+            if _LEGACY_SELECT_COLUMNSTORE_RE.search(line) or _LEGACY_COMPRESS_AFTER_RE.search(line):
+                findings.append(
+                    Finding(
+                        rule_id="GRD-22",
+                        severity=SEVERITY_BLOCKER,
+                        scope="arch",
+                        file=rel,
+                        line=line_no,
+                        message=(
+                            f"Legacy TimescaleDB columnstore syntax detected in '{rel}'; "
+                            "use 'CALL add_columnstore_policy(..., after => ...)'."
+                        ),
+                        remediation="Update documentation to TimescaleDB PG18 CALL add_columnstore_policy(..., after => ...) syntax.",
+                    )
+                )
+
+    return findings

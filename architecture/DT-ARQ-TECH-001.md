@@ -41,7 +41,7 @@ adso-dteam-code/
 ├── Dteam.slnx
 ├── src/
 │   ├── Dteam.ServiceDefaults/               # OpenTelemetry, health checks, resilience
-│   ├── Dteam.AppHost/                       # Local Aspire orchestration (ADR-011)
+│   ├── Dteam.AppHost/                       # Local Aspire orchestration + aspire.config.json (ADR-011)
 │   ├── Dteam.Contracts/                     # Shared DTOs, Commands, Enums (supersedes DT-UI-CTR-001)
 │   ├── Dteam.Shared/                        # IEventBus, ITelemetryBus, AuditSaveChangesInterceptor, SharedDbConnection, IEndpointFilter
 │   ├── Dteam.Ui/                            # Shared RCL (CanvasViewport2D, HUD, forms, tokens.css, icons.svg)
@@ -105,6 +105,7 @@ flowchart TB
 4. Stack changes require a new ADR or an approved update to [ADR-004](adr/ADR-004.md).
 5. Structurizr diagram labels (`DT-ARQ-CMP-001-component-model.dsl`, `DT-ARQ-DEP-001-deployment-model.dsl`) must match the Technology Stack table; diagram file names and view codes remain unchanged.
 6. Authentication session TTLs follow [ADR-006](adr/ADR-006.md#canonical-offline-watchdog-session-constants) and [TR-006](../requirements/common/TR-006.md).
+7. **Aspire Health Gate & Deterministic Startup (`Dteam.AppHost`):** Every API project orchestrated in `Dteam.AppHost` MUST expose `/health` and `/alive` via `Dteam.ServiceDefaults` and register `.WithHttpHealthCheck("/health")` paired with `src/Dteam.AppHost/aspire.config.json`, ensuring `Dteam.Web` and `Dteam.Integration.Tests` (`Aspire.Hosting.Testing`) wait for EF Core/TimescaleDB migrations and HTTP readiness before issuing queries.
 
 ## Related Artifacts
 

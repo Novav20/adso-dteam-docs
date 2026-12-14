@@ -178,6 +178,11 @@ def build_repo_index(
     sql_text = read_once(sql_path, SSOT_PATHS.erd_sql)
     if sql_text is not None:
         index.sql_schema = parse_sql_schema(sql_text, source=SSOT_PATHS.erd_sql)
+    for extra_sql_path in _discover_non_hidden_files(resolved_root, ".sql"):
+        rel_sql = extra_sql_path.relative_to(resolved_root).as_posix()
+        read_once(extra_sql_path, rel_sql)
+    gen_ddl_path = resolved_root / "scripts" / "generate_ddl.py"
+    read_once(gen_ddl_path, "scripts/generate_ddl.py")
 
     dbml_path = resolved_root / SSOT_PATHS.erd_dbml
     dbml_text = read_once(dbml_path, SSOT_PATHS.erd_dbml)

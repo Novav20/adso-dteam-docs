@@ -56,14 +56,14 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | **inv_repo** | Inventory Repository Port | Secondary Port (Out) | IInventoryRepository | Persistence interface for material control and safety inventories. |
 | **sec_repo** | Audit Repository Port | Secondary Port (Out) | ISecurityRepository | Persistence interface for user accounts, security roles, sessions, and AuditLog. |
 | **notify_port** | Notification Port | Secondary Port (Out) | INotificationPort | Synchronous broadcast of safety alerts and LOTO status to the outside. |
-| **telemetry_bus** | Telemetry Stream Bus | Domain Service | ITelemetryBus | Internal pub/sub channel for high-frequency safety telemetry streams. |
+| **telemetry_bus** | Telemetry Stream Bus | Domain Service | ITelemetryBus | Shared telemetry ingestion port (`PublishAsync`, `PublishBatchAsync`, `PublishEvacuationAlertAsync`, `PublishCbmReadingAsync`) routing to `BoundedChannelFullMode.Wait` (`8192`) persistence and dual-lane `/hubs/telemetry` broadcast. |
 | **telemetry_repo** | Telemetry Repository Port | Secondary Port (Out) | ITelemetryRepository | Persistence interface for historical time-series data. |
 | **telemetry_ef_adapter**| Telemetry EF Adapter | Driven Adapter | NpgsqlBinaryImporter / TelemetryDbContext | High-throughput `COPY BINARY` (`NpgsqlDbType.Numeric`) persistence into TimescaleDB chunks + `LATERAL` reads. |
 | **tax_ef_adapter** | Taxonomy EF Adapter | Driven Adapter | TaxonomyDbContext | Unit of Work for Taxonomy domain schema. |
 | **mtto_ef_adapter** | Maintenance EF Adapter | Driven Adapter | MaintenanceDbContext | Unit of Work for Maintenance domain schema. |
 | **inv_ef_adapter** | Inventory EF Adapter | Driven Adapter | InventoryDbContext | Unit of Work for Inventory domain schema. |
 | **sec_ef_adapter** | Security EF Adapter | Driven Adapter | SecurityDbContext | Unit of Work; persists AuditLog to append-only table. |
-| **signalr_broadcaster**| SignalR Broadcaster | Driven Adapter | IHubContext<T> | Dual-lane broadcast: `BoundedChannel(DropOldest)` for `ReceiveTelemetryReading` vs. non-droppable lane for safety/LOTO events, role-filtered. |
+| **signalr_broadcaster**| SignalR Broadcaster | Driven Adapter | IHubContext<T> | Dual-lane broadcast: `BoundedChannelFullMode.DropOldest` (capacity `128`) for MAI `ReceiveTelemetryReading` vs. unbounded non-droppable safety lane (`IsSafetyCritical`, `EvacuationAlertDto`, `CbmTriggerEventDto`, `LotoHeartbeatAck`), role-filtered. |
 | **db_postgres** | PostgreSQL Master | External System | Relational Database | Master relational store (PostgreSQL 18 + TimescaleDB). |
 | **azure_iot** | Azure IoT Hub | External System | Cloud Broker | Managed broker for asynchronous telemetry ingestion. |
 | **redis_cache** | Redis Cache | External System | In-Memory Datastore | Distributed cache for idempotency keys. |
@@ -134,7 +134,7 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 
 | Module / Port | C# Method Signature and Parameters | Requirement / US | Safety Invariant / Business Rule to Validate |
 | :--- | :--- | :--- | :--- |
-| **ITelemetryBus** | `IDisposable SubscribeToSafetyChannel(Guid equipmentUnitId, Action<TelemetryReading> onReading);` | [VIS-011](../../requirements/user-stories/vis/VIS-011.md)<br>[TR-010-NFR-431](../../requirements/common/TR-010.md#non-functional-requirements-nfr) | **Real-Time Synchronization:** Propagates permit revocations and energy spikes in sub-seconds. **Concurrency Control:** The client must apply a $300\text{ ms}$ debounce on asset selection to prevent race conditions due to simultaneous multiple subscriptions. |
+| **ITelemetryBus** | `ValueTask PublishAsync(TelemetryReadingDto reading, CancellationToken ct = default);`<br>`ValueTask PublishBatchAsync(IReadOnlyCollection<TelemetryReadingDto> readings, CancellationToken ct = default);`<br>`ValueTask PublishEvacuationAlertAsync(EvacuationAlertDto alert, CancellationToken ct = default);`<br>`ValueTask PublishCbmReadingAsync(CbmTriggerEventDto triggerEvent, CancellationToken ct = default);` | [VIS-011](../../requirements/user-stories/vis/VIS-011.md)<br>[TR-010-NFR-431](../../requirements/common/TR-010.md#non-functional-requirements-nfr) | **Bounded Ingestion & Dual-Lane Broadcast:** Validates batches, applies `BoundedChannelFullMode.Wait` (`8192`) backpressure toward `NpgsqlBinaryImporter` (`256`-item batches), and routes per-connection SignalR frames through an unbounded safety lane vs. a `DropOldest` (`128`) MAI lane. Clients apply a $300\text{ ms}$ asset-selection debounce and `16ms`–`50ms` frame coalescing. |
 | **ITaxonomyService** | `Task<Guid> RegisterEquipmentAsync(RegisterEquipmentCommand command);` | [INV-005](../../requirements/user-stories/inv/INV-005.md)<br>[FR-119](../../requirements/user-stories/inv/INV-005.md#functional-requirements-fr) | Validates chronological milestone coherence (`ValidateChronology`) and ISO 14224 L6-L8 taxonomic placement before persisting a new serialized `EquipmentUnit`. |
 | **ITaxonomyService** | `Task ActivateEquipmentAsync(Guid equipmentUnitId);` | [INV-007](../../requirements/user-stories/inv/INV-007.md)<br>[FR-139](../../requirements/user-stories/inv/INV-007.md#functional-requirements-fr), [FR-140](../../requirements/user-stories/inv/INV-007.md#functional-requirements-fr) | **Commissioning Gate:** Validates mandatory physical boundaries (`boundary_start`, `boundary_end`) and mapped LOTO isolation points before transitioning `lifecycle_status` from `COMMISSIONING` to `INSTALLED`. |
 | **ITaxonomyService** | `Task ReorganizeTree(Guid locationId, Guid newParentId);` | [INV-027](../../requirements/user-stories/inv/INV-027.md)<br>[FR-162](../../requirements/user-stories/inv/INV-027.md#functional-requirements-fr), [NFR-167](../../requirements/user-stories/inv/INV-027.md#non-functional-requirements-nfr) | Validates that the movement does not generate infinite cycles (a node cannot be its own ancestor, [TR-008-NFR-417](../../requirements/common/TR-008.md#non-functional-requirements-nfr)) and remains within the boundaries of Functional Locations (L1 to L5 of the ISO 14224 taxonomy). |
@@ -196,6 +196,12 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 | **`WorkOrderTransitionEvent`** | `WorkOrderId` (`Guid`), `WorkOrderNumber` (`string`), `EquipmentUnitId` (`Guid`), `OldStatus` (`WorkOrderStatus`), `NewStatus` (`WorkOrderStatus`), `TriggeredByUserId` (`Guid`), `OccurredAtUtc` (`DateTimeOffset`). |
 | **`AssetSwapCompletedEvent`** | `InstallationId` (`Guid`), `FunctionalLocationTag` (`string`), `DismountedSerialNumber` (`string`), `InstalledSerialNumber` (`string`), `CryptographicHash` (`string`), `Timestamp` (`DateTimeOffset`). |
 
+### 5.2. Dual-Lane Ingestion & Development Demo Burst Pattern
+
+- **Persistence Backpressure (`BoundedChannelFullMode.Wait`):** `ITelemetryBus` enqueues validated readings into a bounded channel (`capacity: 8192`, `BoundedChannelFullMode.Wait`), drained by a background worker in deduplicated `256`-item batches into `NpgsqlBinaryImporter` ([DT-ARQ-DB-DOC-001 §3.13](../DT-ARQ-DB-DOC-001.md#313-timescaledb-hypertable-tuning-single-vps-oltp-isolation)).
+- **Per-Connection Dual-Lane SignalR Dispatch:** Each `/hubs/telemetry` subscriber connection maintains two independent queues: (1) a bounded MAI lane (`capacity: 128`, `BoundedChannelFullMode.DropOldest`) that sheds stale non-critical readings under slow clients without stalling ingestion, and (2) an unbounded non-droppable safety lane guaranteeing delivery of `IsSafetyCritical` readings, `EmergencyEvacuationBroadcast`, `CbmReadingRecorded`, and `LotoHeartbeatAck`.
+- **Environment-Gated Demo Simulator (`isDevOrTesting`):** Per [LIM-VIS-004](../DT-ARQ-LIM-DOC-001.md), `POST /api/v1/telemetry/demo/burst` is mapped ONLY when `includeDevelopmentEndpoints` (`isDevOrTesting`: `Development` or `Testing`) is enabled and returns `404` in `Production`; `Dteam.Web` clients (`TelemetryStreamClient`) fall back gracefully to local simulation if the SignalR hub is disconnected.
+
 ---
 
 ## 6. REST API Prefix, Concurrency & Numeric Precision Conventions
@@ -213,7 +219,7 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 
 ### 6.1. Canonical REST Endpoint Catalog
 
-The catalog below consolidates all **73 normalized Minimal API endpoints** (**74 catalog table rows** across `§6.1.1`–`§6.1.7`, **75 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts plus the self-service `me/password` modal, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
+The catalog below consolidates all **75 normalized Minimal API endpoints** (**76 catalog table rows** across `§6.1.1`–`§6.1.7`, **75 verbatim `VERB /api/v1/...` route references** across the 16 `SCR-*.md` screen contracts plus the self-service `me/password` modal, accounting for the optional `?from={isoDate}&to={isoDate}` query parameters on `commissioning-report` and the `?serial={sn}` / `?serial={serialNumber}` parameter alias on `verify-uniqueness`) grouped by bounded context:
 
 #### 6.1.1. `taxonomy` Context (22 Normalized / 24 Verbatim Routes)
 
@@ -295,12 +301,16 @@ The catalog below consolidates all **73 normalized Minimal API endpoints** (**74
 | `GET /api/v1/visualization/equipment-units/{tagNumber}/faceplate` | `EquipmentFaceplateDto` | Read-only (`GET`) | `SCR-VIS-033` |
 | `PUT /api/v1/visualization/mesh-mappings/{equipmentUnitId}` | `UpsertMeshMappingCommand` | `X-Idempotency-Key` + conditional `If-Match` (`xmin` on update; omitted on create) | `SCR-VIS-008` |
 
-#### 6.1.6. `telemetry` Context (2 Routes)
+#### 6.1.6. `telemetry` Context (4 Routes)
 
 | Method + Route | Command / Response DTO | Idempotency / Concurrency | Consuming Screens |
 | :--- | :--- | :--- | :--- |
-| `GET /api/v1/telemetry/equipment-units/{id}/signals` | `IReadOnlyList<TelemetrySignalDto>` | Read-only (`GET`) | `SCR-MTTO-023` |
+| `GET /api/v1/telemetry/equipment-units/{id}/signals` | `IReadOnlyList<TelemetrySignalDto>` (target CBM catalog; Phase 4 interim raw stream returns `IReadOnlyList<TelemetryReadingDto>` with `?latest={bool}&limit={int}`) | Read-only (`GET`) | `SCR-MTTO-023` |
+| `GET /api/v1/telemetry/equipment-units/{id}/signals/latest` | `IReadOnlyList<TelemetryReadingDto>` (`CROSS JOIN LATERAL` latest reading per `TelemetrySignalType`) | Read-only (`GET`) | `Dteam.Web` / `Dteam.Integration.Tests` |
 | `POST /api/v1/telemetry/signals/{id}/manual-readings` | `RecordManualReadingCommand` $\to$ `CbmTriggerEventDto` | `X-Idempotency-Key` (no `If-Match`; append-only hypertable) | `SCR-MTTO-023` |
+| `POST /api/v1/telemetry/demo/burst` | `SimulateTelemetryBurstRequest` $\to$ `SimulateTelemetryBurstResponse` | `Exempt` (`isDevOrTesting`: mapped only in `Development`/`Testing`; omitted in `Production`) | `Dteam.Web` (Demo Simulator per [LIM-VIS-004](../DT-ARQ-LIM-DOC-001.md)) |
+
+> **CBM Signal Catalog vs. Raw Readings Reconciliation (`SCR-MTTO-023`):** `GET /api/v1/telemetry/equipment-units/{id}/signals/latest` (and the Phase 4 interim `?latest={bool}&limit={int}` projection on `/signals`) return raw time-series `TelemetryReadingDto` rows from `vis.telemetry_signals`, whereas `SCR-MTTO-023` CBM configuration binds to `TelemetrySignalDto` (projected from `MaintainableItem` `design_attributes` joined with latest `TelemetrySignal`). Before implementing `SCR-MTTO-023`, either promote `/signals` to `IReadOnlyList<TelemetrySignalDto>` while serving raw time-series history on `/signals/readings` alongside `/signals/latest`, or expose the CBM catalog on a dedicated `/signals/catalog` route.
 
 #### 6.1.7. `security` Context (17 Routes)
 

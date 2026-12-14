@@ -1,8 +1,8 @@
 """
-Guardrail rule registry and scope/filter resolver (`GRD-01`..`GRD-21`).
+Guardrail rule registry and scope/filter resolver (`GRD-01`..`GRD-22`).
 
-Wires all 21 pure Layer 2 rule evaluators from the five domain-named modules:
-- `domain_erd_parity` (`GRD-01`..`GRD-04`)
+Wires all 22 pure Layer 2 rule evaluators from the five domain-named modules:
+- `domain_erd_parity` (`GRD-01`..`GRD-04`, `GRD-22`)
 - `ui_contracts` (`GRD-05`..`GRD-08`)
 - `use_cases_rbac` (`GRD-09`..`GRD-12`)
 - `architecture_runtime` (`GRD-13`..`GRD-16`)
@@ -28,6 +28,7 @@ from .domain_erd_parity import (
     evaluate_grd_02,
     evaluate_grd_03,
     evaluate_grd_04,
+    evaluate_grd_22,
 )
 from .hygiene_ssot import (
     evaluate_grd_17,
@@ -73,6 +74,7 @@ _RULE_EVALUATORS: dict[str, RuleFunc] = {
     "GRD-19": evaluate_grd_19,
     "GRD-20": evaluate_grd_20,
     "GRD-21": evaluate_grd_21,
+    "GRD-22": evaluate_grd_22,
 }
 
 RULE_REGISTRY: dict[str, tuple[RuleSpec, RuleFunc]] = {

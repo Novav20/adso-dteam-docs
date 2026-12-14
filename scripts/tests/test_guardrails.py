@@ -160,5 +160,67 @@ class TestNewCrossAuditGuardrails(unittest.TestCase):
         self.assertTrue(any("leaks design/implementation token" in m for m in msgs))
 
 
+
+
+class TestTimescaleColumnstoreGuardrail(unittest.TestCase):
+    """Negative and positive controls for GRD-22 TimescaleDB PG18 columnstore syntax."""
+
+    def test_grd22_flags_legacy_select_and_compress_after_in_sql(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.domain_erd_parity import evaluate_grd_22
+
+        idx = _make_index_with_screen("Dummy")
+        idx.raw_texts[SSOT_PATHS.erd_sql] = (
+            "CREATE TABLE vis.telemetry_signals (timestamp TIMESTAMPTZ);\n"
+            "SELECT add_columnstore_policy(\n"
+            "    'vis.telemetry_signals',\n"
+            "    compress_after => INTERVAL '7 days',\n"
+            "    if_not_exists => TRUE\n"
+            ");\n"
+        )
+        msgs = [f.message for f in evaluate_grd_22(idx)]
+        self.assertTrue(any("SELECT add_columnstore_policy(" in m for m in msgs))
+        self.assertTrue(any("compress_after =>" in m for m in msgs))
+
+    def test_grd22_flags_legacy_compress_after_in_active_doc(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.domain_erd_parity import evaluate_grd_22
+
+        idx = _make_index_with_screen("Dummy")
+        idx.markdown_docs[SSOT_PATHS.arq_db_doc] = SimpleNamespace(
+            rel_path=SSOT_PATHS.arq_db_doc,
+            raw_text="Columnar compression (`compress_after => INTERVAL '7 days'`).\n",
+            frontmatter={},
+        )
+        msgs = [f.message for f in evaluate_grd_22(idx)]
+        self.assertTrue(any("Legacy TimescaleDB columnstore syntax" in m for m in msgs))
+
+    def test_grd22_flags_missing_call_policy_in_sql(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.domain_erd_parity import evaluate_grd_22
+
+        idx = _make_index_with_screen("Dummy")
+        idx.raw_texts[SSOT_PATHS.erd_sql] = (
+            "CREATE TABLE vis.telemetry_signals (timestamp TIMESTAMPTZ);\n"
+        )
+        msgs = [f.message for f in evaluate_grd_22(idx)]
+        self.assertTrue(any("CALL add_columnstore_policy(..., after => ...)" in m for m in msgs))
+
+    def test_grd22_passes_with_pg18_call_after_syntax(self) -> None:
+        from guardrails.config import SSOT_PATHS
+        from guardrails.rules.domain_erd_parity import evaluate_grd_22
+
+        idx = _make_index_with_screen("Dummy")
+        idx.raw_texts[SSOT_PATHS.erd_sql] = (
+            "CREATE TABLE vis.telemetry_signals (timestamp TIMESTAMPTZ);\n"
+            "CALL add_columnstore_policy(\n"
+            "    'vis.telemetry_signals',\n"
+            "    after => INTERVAL '7 days',\n"
+            "    if_not_exists => TRUE\n"
+            ");\n"
+        )
+        self.assertEqual(evaluate_grd_22(idx), [])
+
+
 if __name__ == "__main__":
     unittest.main()

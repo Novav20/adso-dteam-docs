@@ -38,9 +38,9 @@ ALTER TABLE vis.telemetry_signals SET (
     timescaledb.orderby = 'timestamp DESC'
 );
 
-SELECT add_columnstore_policy(
+CALL add_columnstore_policy(
     'vis.telemetry_signals',
-    compress_after => INTERVAL '7 days',
+    after => INTERVAL '7 days',
     if_not_exists => TRUE
 );
 

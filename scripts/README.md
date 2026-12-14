@@ -4,7 +4,7 @@ This directory contains the unified guardrail verification suite (`verify_all.py
 
 ## `verify_all.py` (Primary Verification Entry Point)
 
-Runs the modular architectural & documentation guardrails (`GRD-01`–`GRD-21`) across the repository:
+Runs the modular architectural & documentation guardrails (`GRD-01`–`GRD-22`) across the repository:
 
 ```bash
 python scripts/verify_all.py --scope all --strict

@@ -37,7 +37,7 @@ class Finding:
 
 @dataclass(frozen=True, slots=True)
 class RuleSpec:
-    """Metadata specification for a guardrail rule (`GRD-01`..`GRD-21`)."""
+    """Metadata specification for a guardrail rule (`GRD-01`..`GRD-22`)."""
 
     rule_id: str
     name: str
@@ -349,6 +349,17 @@ RULE_SPECS: tuple[RuleSpec, ...] = (
         description=(
             "Checks srs.csv integrity and TR-*.md sync, bans unapproved frameworks (React/Angular/Vue/"
             "Flutter), and dynamically verifies MVP SCR-*/UC-* index alignment."
+        ),
+        implemented=True,
+    ),
+    RuleSpec(
+        rule_id="GRD-22",
+        name="TimescaleDB PG18 Columnstore Procedure Syntax",
+        default_severity=SEVERITY_BLOCKER,
+        scopes=("erd", "arch"),
+        description=(
+            "Bans legacy SELECT add_columnstore_policy( and compress_after => syntax in "
+            "DT-ERD-001.sql, DDL scripts, and active docs, enforcing CALL add_columnstore_policy(..., after => ...)."
         ),
         implemented=True,
     ),
