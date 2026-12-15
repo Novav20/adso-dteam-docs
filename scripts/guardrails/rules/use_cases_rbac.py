@@ -59,7 +59,7 @@ _ISO14224_CTX_RE = re.compile(
 
 # Black-box leak patterns inside UC bodies
 _UC_INFRA_TECH_RE = re.compile(
-    r"\b(?:PostgreSQL|SQLite|sqlite-net-pcl|SQLCipher|EF\s+Core|DbContext|DbTransaction|"
+    r"\b(?:PostgreSQL|SQLite|sqlite-net-pcl|Microsoft\.Data\.Sqlite\.Core|SQLitePCLRaw\.bundle_e_sqlcipher|SQLCipher|EF\s+Core|DbContext|DbTransaction|"
     r"AuditSaveChangesInterceptor|SignalR|Redis|Azure\s+Blob|JSONB|UUIDv7|xmin|"
     r"FOR\s+UPDATE\s+NOWAIT|SyncOutbox|Blazor|MAUI|Razor)\b",
     re.IGNORECASE,

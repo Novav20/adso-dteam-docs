@@ -28,7 +28,7 @@ The specification is strictly limited to the scope of the **Minimum Viable Produ
 | Component ID | Component or Functional Port | Architectural Layer / Stereotype | Port / Interface | Technical Responsibility |
 | :--- | :--- | :--- | :--- | :--- |
 | **mobile_app** | Mobile App | Client Application | .NET MAUI Blazor | Offline-first field client for touch execution. |
-| **local_db** | SQLite Offline DB | Persistence | sqlite-net-pcl | Offline-first relational store (SQLCipher encrypted). |
+| **local_db** | SQLite Offline DB | Persistence | Microsoft.Data.Sqlite.Core + SQLitePCLRaw.bundle_e_sqlcipher | Offline-first relational store (SQLCipher encrypted). |
 | **loto_watchdog** | LOTO Safety Watchdog | Component | C# Background Service | Real-time verification of Zero Energy thresholds on the mobile client. |
 | **object_storage** | Azure Blob Storage | External System | Storage Account | Binary evidence persistence for ISO 14224 photographs. |
 | **web_admin** | Web Admin Portal | Client Application | Blazor Web App | HSEQ supervision, planning, and dashboards. |

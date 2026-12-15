@@ -23,7 +23,7 @@ This document is the consolidated source for identifying the technology stack of
 | Backend | .NET 10 / ASP.NET Core | API, DDD business rules, authentication, and processing | [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
 | Real-Time | SignalR over WSS | LOTO Heartbeat (2s), KPIs, and authorized notifications | [TR-010](../requirements/common/TR-010.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
 | API | HTTPS/JSON | Synchronization and client-server operations | [TR-005](../requirements/common/TR-005.md), [TR-007](../requirements/common/TR-007.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
-| Mobile Persistence | `sqlite-net-pcl` + SQLCipher | Local state, offline queue (`TR-007`), and preventive block | [TR-002](../requirements/common/TR-002.md), [TR-007](../requirements/common/TR-007.md), [ADR-004](adr/ADR-004.md) |
+| Mobile Persistence | `Microsoft.Data.Sqlite.Core` + `SQLitePCLRaw.bundle_e_sqlcipher` | Local state, offline queue (`TR-007`), and preventive block | [TR-002](../requirements/common/TR-002.md), [TR-007](../requirements/common/TR-007.md), [ADR-004](adr/ADR-004.md) |
 | Distributed Cache | Redis 7.x | Fast-path idempotency caching for offline-sync retry storms | [ADR-007](adr/ADR-007.md), [TR-007](../requirements/common/TR-007.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
 | Central Database | PostgreSQL 18 + TimescaleDB | Assets, inventory, immutable audit, and time series | [ADR-003](adr/ADR-003.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |
 | Object Storage | Azure Blob Storage | Valet Key offloading for ISO 14224 multimedia evidence | [ADR-008](adr/ADR-008.md), [DT-ARQ-DEP-001](views/DT-ARQ-DEP-DOC-001.md) |

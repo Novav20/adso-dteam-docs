@@ -30,7 +30,7 @@ In accordance with architecture decision **[ADR-004](architecture/adr/ADR-004.md
 
 * **Backend:** Modular Monolith on .NET 10 structured with Hexagonal Architecture (*Ports & Adapters*) and Domain-Driven Design (DDD).
 * **Central Database:** PostgreSQL 18 + TimescaleDB extension (time series for telemetry). ISO 14224 taxonomic tree resolution is handled natively via recursive CTEs.
-* **Mobile Field Client:** .NET MAUI Blazor Hybrid (Android/iOS) with encrypted local relational persistence via `sqlite-net-pcl` with SQLCipher (Offline-First).
+* **Mobile Field Client:** .NET MAUI Blazor Hybrid (Android/iOS) with encrypted local relational persistence via `Microsoft.Data.Sqlite.Core` + `SQLitePCLRaw.bundle_e_sqlcipher` (Offline-First).
 * **Web Administrative Client:** Blazor Web App for HSEQ supervision, backlog planning, and control dashboards on desktop workstations.
 * **Component Library:** Shared Razor components in a Razor Class Library (RCL) consuming Design System tokens.
 * **Real-Time:** SignalR over WebSockets (WSS TLS 1.3) for LOTO safety heartbeat (2s) and process telemetry streaming.
