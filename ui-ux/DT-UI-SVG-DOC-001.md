@@ -340,6 +340,7 @@ Level 3: Micro Equipment Detail   (Scale >= var(--dt-zoom-scale-l2-max))
 5. **Focus+Context De-Emphasis (`<mask>` Clipping):** When isolating a zone or executing LOTO (`SCR-VIS-011`), non-target plant regions attenuate cleanly (`opacity: 0.24`) while preserving full opacity exclusively on the isolated circuit or SVG `<mask>` hole around the target zone/dike.
 6. **Screen-Space Marker Clamping:** Floating cartographic overlays rescale inversely against `pxPerUnit` within strict pixel bounds: smart labels (`9.5–14 px`), ISA-5.1 plates (`36–46 px`), LOTO cutoff discs (`32–40 px`), SIMOPS pins (`26–36 px`), and small tap dots (`5–8 px`).
 7. **Programmatic L1 Zone Summary Pills:** L1 zone pills aggregate counts dynamically from relational EAM/Spatial catalog DTOs rather than requiring separate geometry tables or hardcoded label coordinates.
+8. **Annotation Hit-Test Pass-Through (`L-ANNO-TEXT`):** Layer 7 `<g id="L-ANNO-TEXT" class="dt-layer-anno-text">` text callouts MUST enforce `pointer-events: none;` (`.dt-canvas-stage ::deep .dt-layer-anno-text { pointer-events: none; }`) so centered labels never block pointer clicks on underlying `.dt-interactive` equipment hotspots.
 
 ---
 

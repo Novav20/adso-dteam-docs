@@ -58,7 +58,9 @@ adso-dteam-code/
     ├── Dteam.Domain.Tests/                  # Module subfolders (Taxonomy/, Maintenance/, Inventory/, Visualization/, Administration/) + Stryker.NET
     ├── Dteam.Architecture.Tests/            # NetArchTest.Rules (hexagonal layers, internal isolation, no EF Core in Mobile)
     ├── Dteam.Integration.Tests/             # Aspire.Hosting.Testing + TimescaleDB; module subfolders (Taxonomy/..Administration/)
-    └── Dteam.Acceptance.Tests/              # Reqnroll Gherkin scenarios; module subfolders (Taxonomy/..Administration/)
+    ├── Dteam.Acceptance.Tests/              # Reqnroll Gherkin scenarios; module subfolders (Taxonomy/..Administration/)
+    ├── Dteam.Ui.Tests/                      # bUnit 2.15.2 + Shouldly + JSInterop (.SetVoidResult()) component tests
+    └── Dteam.E2E.Tests/                     # Microsoft.Playwright 1.66.0 + in-memory Kestrel WebApplicationFactory<App> (zero Docker/Postgres; DTEAM_REQUIRE_PLAYWRIGHT=true in CI)
 ```
 
 ### Package Dependency Diagram
@@ -106,6 +108,7 @@ flowchart TB
 5. Structurizr diagram labels (`DT-ARQ-CMP-001-component-model.dsl`, `DT-ARQ-DEP-001-deployment-model.dsl`) must match the Technology Stack table; diagram file names and view codes remain unchanged.
 6. Authentication session TTLs follow [ADR-006](adr/ADR-006.md#canonical-offline-watchdog-session-constants) and [TR-006](../requirements/common/TR-006.md).
 7. **Aspire Health Gate & Deterministic Startup (`Dteam.AppHost`):** Every API project orchestrated in `Dteam.AppHost` MUST expose `/health` and `/alive` via `Dteam.ServiceDefaults` and register `.WithHttpHealthCheck("/health")` paired with `src/Dteam.AppHost/aspire.config.json`, ensuring `Dteam.Web` and `Dteam.Integration.Tests` (`Aspire.Hosting.Testing`) wait for EF Core/TimescaleDB migrations and HTTP readiness before issuing queries.
+8. **Quality Gates, Analyzers & Contract Parity:** The solution enforces `coverlet.runsettings` (`XPlat Code Coverage`), `stryker-config.json` (`dotnet-stryker` `5.2.0`, `80/60/50` thresholds), `Microsoft.CodeAnalysis.BannedApiAnalyzers` (`BannedSymbols.txt`, `RS0030`), `CA2016`, and `constants_should_be_pascal_case`. CI checks out `adso-dteam-docs` to run `--check` drift gates (`generate_contracts_enums.py`, `generate_gherkin_features.py`), while `DteamApiEntryPoint` + `Dteam:SkipMigrations=true` enable `/openapi/v1.json` contract parity and 32 `.feature` traceability tag enforcement without live DB startup.
 
 ## Related Artifacts
 
