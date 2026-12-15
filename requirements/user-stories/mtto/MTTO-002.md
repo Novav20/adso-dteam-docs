@@ -51,7 +51,7 @@ applicable_trs:
 ## Non-Functional Requirements (NFR)
 | ID | Description | ISO 25010 Category | Priority | Source |
 |---|---|---|---|---|
-| NFR-015 | The local persistent storage must guarantee data integrity against unexpected shutdowns and support retry mechanisms. | Reliability | High | ADR-004 (sqlite-net-pcl + SQLCipher) & ADR-006 (SyncOutbox) |
+| NFR-015 | The local persistent storage must guarantee data integrity against unexpected shutdowns and support retry mechanisms. | Reliability | High | ADR-004 (SQLite + SQLCipher encrypted local storage) & ADR-006 (SyncOutbox) |
 | NFR-016 | The system shall process operations on the mobile interface in under 2 seconds to prevent disrupting field workflow. | Performance Efficiency | Medium | ISO/IEC 25010:2023 — Performance Efficiency (Time behavior) & NN/g Response Time Limits |
 | NFR-017 | The system must be compatible with standard mobile operating systems used in the industrial environment. | Flexibility | Medium | ADR-004 (.NET MAUI Blazor Hybrid) / ISO/IEC 25010:2023 — Flexibility (Adaptability) |
 

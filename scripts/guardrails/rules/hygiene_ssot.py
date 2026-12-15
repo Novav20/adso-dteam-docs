@@ -1438,7 +1438,7 @@ _FORBIDDEN_TECH_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bFlutter\b", re.IGNORECASE), "Flutter (unapproved platform — use .NET MAUI)"),
     (
         re.compile(r"\bEntity Framework.*mobile\b", re.IGNORECASE),
-        "EF Core on mobile (forbidden — use sqlite-net-pcl)",
+        "EF Core on mobile (forbidden — use Microsoft.Data.Sqlite.Core + SQLitePCLRaw.bundle_e_sqlcipher)",
     ),
 )
 _TR_REQ_ROW_RE = re.compile(r"\b(TR-\d+-(?:FR|NFR)-\d+)\b")
