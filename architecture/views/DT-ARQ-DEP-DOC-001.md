@@ -1,7 +1,7 @@
 ---
 id: DT-ARQ-DEP-DOC-001
-version: "1.3"
-updated: 2026-09-25
+version: "1.4"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:

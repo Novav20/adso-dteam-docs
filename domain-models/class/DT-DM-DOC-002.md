@@ -1,7 +1,7 @@
 ---
 id: DT-DM-DOC-002
 version: "1.6"
-updated: 2026-11-06
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:

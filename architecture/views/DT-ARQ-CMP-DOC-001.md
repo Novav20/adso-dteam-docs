@@ -1,7 +1,7 @@
 ---
 id: DT-ARQ-CMP-DOC-001
-version: "1.6"
-updated: 2026-11-07
+version: "1.7"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:

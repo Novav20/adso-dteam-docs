@@ -1,7 +1,7 @@
 ---
 id: DT-ARQ-LIM-DOC-001
-version: "1.0"
-updated: 2026-12-03
+version: "1.1"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 ---

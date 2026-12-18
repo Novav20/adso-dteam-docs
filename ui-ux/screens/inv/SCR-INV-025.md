@@ -16,7 +16,7 @@ user_stories:
 use_cases:
   - UC-INV-025
 version: "1.5"
-updated: 2026-11-11
+updated: 2026-12-18
 status: Approved
 ---
 

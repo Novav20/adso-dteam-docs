@@ -14,7 +14,7 @@ user_stories:
 use_cases:
   - UC-VIS-011
 version: "2.2"
-updated: 2026-11-24
+updated: 2026-12-18
 status: Approved
 ---
 

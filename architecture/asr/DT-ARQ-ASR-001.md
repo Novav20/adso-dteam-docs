@@ -1,7 +1,7 @@
 ---
 id: DT-ARQ-ASR-001
 version: "1.2"
-updated: 2026-09-10
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 ---

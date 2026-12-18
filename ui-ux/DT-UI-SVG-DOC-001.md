@@ -1,7 +1,7 @@
 ---
 id: DT-UI-SVG-DOC-001
-version: "2.3"
-updated: 2026-11-24
+version: "2.4"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:

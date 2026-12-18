@@ -13,7 +13,7 @@ user_stories:
 use_cases:
   - UC-ADM-013
 version: "1.1"
-updated: 2026-11-16
+updated: 2026-12-18
 status: Approved
 ---
 

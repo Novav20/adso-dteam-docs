@@ -13,8 +13,8 @@ user_stories:
   - MTTO-002
 use_cases:
   - UC-MTTO-002
-version: "1.7"
-updated: 2026-11-11
+version: "1.8"
+updated: 2026-12-18
 status: Approved
 ---
 

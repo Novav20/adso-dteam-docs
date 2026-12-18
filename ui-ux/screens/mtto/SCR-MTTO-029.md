@@ -16,7 +16,7 @@ user_stories:
 use_cases:
   - UC-MTTO-029
 version: "1.2"
-updated: 2026-11-14
+updated: 2026-12-18
 status: Approved
 ---
 

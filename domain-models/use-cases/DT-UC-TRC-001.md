@@ -1,7 +1,7 @@
 ---
 id: DT-UC-TRC-001
 version: "1.4"
-updated: 2026-10-05
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:

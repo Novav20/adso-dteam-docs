@@ -20,7 +20,7 @@ use_cases:
   - UC-INV-005
   - UC-INV-007
 version: "1.2"
-updated: 2026-11-11
+updated: 2026-12-18
 status: Approved
 ---
 

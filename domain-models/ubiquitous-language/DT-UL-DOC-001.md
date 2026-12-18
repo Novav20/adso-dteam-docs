@@ -1,7 +1,7 @@
 ---
 id: DT-UL-DOC-001
 title: "Ubiquitous Language Glossary"
-version: "1.0"
+version: "1.1"
 updated: 2026-12-18
 status: Approved
 standards:

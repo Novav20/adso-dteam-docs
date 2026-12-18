@@ -15,7 +15,7 @@ user_stories:
 use_cases:
   - UC-VIS-033
 version: "2.3"
-updated: 2026-11-24
+updated: 2026-12-18
 status: Approved
 ---
 
