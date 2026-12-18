@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Planner
   - Reliability Engineer
   - Auditor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-031: Manage Spare Part Master Catalog (Part Master)

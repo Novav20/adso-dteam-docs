@@ -7,6 +7,8 @@ primary_actor: Maintenance Planner
 secondary_actors:
   - Task Planning Service
   - Reliability Engineer (notified)
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-MTTO-001: Schedule Preventive Maintenance

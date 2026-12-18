@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Supervisor
   - Warehouse Manager
   - Reliability Engineer
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-025: Register Rotable Asset Swap (Asset Swap)

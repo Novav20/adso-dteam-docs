@@ -1,10 +1,10 @@
 ---
-code: DT-DM-DOC-002
-version: 1.6
-date: 2026-11-06
+id: DT-DM-DOC-002
+version: "1.6"
+updated: 2026-11-06
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO 9001:2015
   - ISO 14224:2016
   - ISO 55001:2014

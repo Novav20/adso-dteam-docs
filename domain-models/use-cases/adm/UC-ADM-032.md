@@ -6,6 +6,8 @@ user_story: ADM-032
 primary_actor: Auditor
 secondary_actors:
   - Plant Manager
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-ADM-032: Consult Cryptographic Audit Trail (Audit Log)

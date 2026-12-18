@@ -1,10 +1,10 @@
 ---
-code: DT-UI-DS-DOC-001
-version: 2.3
-date: 2026-11-24
+id: DT-UI-DS-DOC-001
+version: "2.3"
+updated: 2026-11-24
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISA-101.01-2015 (Human Machine Interfaces for Process Automation Systems)
   - The High Performance HMI Handbook (Hollifield et al.)
   - ISO 9241-110:2020 / ISO 9241-210:2019 (Ergonomics of Human-System Interaction and Human-Centered Design)
@@ -415,7 +415,7 @@ When symbols are encapsulated in the mandatory geometric containers defined in t
 
 ### 6.5. Status Badge & Counter Discipline (Anti-Badge-Inflation Principle)
 
-In accordance with ANSI/ISA-101.01 §6.2 (Abnormal Situation Management and Salience) and ISO 9241-110 (Information Presentation), the use of visual badges, tags, and status pills is governed by strict functional scoping:
+In accordance with ANSI/ISA-101.01-2015 §6.3 / §7.4 (Abnormal Situation Management and Salience) and ISO 9241-110 (Information Presentation), the use of visual badges, tags, and status pills is governed by strict functional scoping:
 
 1. **Permitted Use Cases for Badges (`--dt-radius-sm`, `--dt-radius-full`):**
    * **Dynamic Operational Lifecycles:** Transient or critical execution states (e.g., `[IN_PROGRESS]`, `[COMPLETE]`, `[OFFLINE · LOCALLY QUEUED]`).

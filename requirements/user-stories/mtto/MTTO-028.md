@@ -1,17 +1,19 @@
 ---
 id: MTTO-028
-nombre: "AI Documentation Consultation Assistant (RAG)"
+title: "AI Documentation Consultation Assistant (RAG)"
+status: Approved
+updated: 2026-12-18
 priority: COULD
 points: 5
 role: Maintenance Technician
 epic: MTTO
 observations: This innovation functionality seeks to reduce technical information search time by using RAG (Retrieval Augmented Generation) architecture. By indexing the equipment's technical manuals, the system allows the technician to make contextual queries, ensuring each technical answer is backed by a direct reference to the manufacturer's documentation, thus minimizing operational risk due to interpretation errors.
 applicable_trs:
-  - "[[TR-002]]"
-  - "[[TR-004]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-009]]"
+  - TR-002
+  - TR-004
+  - TR-005
+  - TR-006
+  - TR-009
 ---
 
 # MTTO-028: AI Documentation Consultation Assistant (RAG)

@@ -1,10 +1,10 @@
 ---
-code: DT-UI-NAV-DOC-001
-version: 1.2
-date: 2026-11-24
+id: DT-UI-NAV-DOC-001
+version: "1.2"
+updated: 2026-11-24
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ANSI/ISA-101.01-2015 (Human Machine Interfaces for Process Automation Systems)
   - ISO 9241-210:2019 (Ergonomics of human-system interaction — Human-centered design)
   - ISO 9241-110:2020 (Interaction principles)

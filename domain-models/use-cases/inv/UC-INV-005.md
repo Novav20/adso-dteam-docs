@@ -6,6 +6,8 @@ user_story: INV-005
 primary_actor: Project Engineer
 secondary_actors:
   - Reliability Engineer
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-005: Register Equipment Unit Master Record

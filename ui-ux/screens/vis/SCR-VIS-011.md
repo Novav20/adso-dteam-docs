@@ -10,12 +10,12 @@ roles:
   - Maintenance Supervisor
   - HSEQ Inspector
 user_stories:
-  - "[[VIS-011]]"
+  - VIS-011
 use_cases:
-  - "[[UC-VIS-011]]"
-version: 2.2
-date: 2026-11-24
-status: Stable
+  - UC-VIS-011
+version: "2.2"
+updated: 2026-11-24
+status: Approved
 ---
 
 # SCR-VIS-011: LOTO Isolation Boundary Matrix and Zero Energy Verification (LOTO-TryOut)

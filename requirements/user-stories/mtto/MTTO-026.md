@@ -1,17 +1,19 @@
 ---
 id: MTTO-026
-nombre: "Backlog Management via Objective Prioritization (RIME)"
+title: "Backlog Management via Objective Prioritization (RIME)"
+status: Approved
+updated: 2026-12-18
 priority: MUST
 points: 5
 role: Maintenance Planner
 epic: MTTO
 observations: The system will calculate the RIME Score by delegating the operation to the configurable prioritization engine under the industrial RIME standard (according to the MVP strategy defined in ADR-002). Being a direct operation based on equipment master data and work type selection, sequential dependency with the inventory module is eliminated.
 applicable_trs:
-  - "[[TR-001]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-008]]"
-  - "[[TR-011]]"
+  - TR-001
+  - TR-005
+  - TR-006
+  - TR-008
+  - TR-011
 ---
 
 # MTTO-026: Backlog Management via Objective Prioritization (RIME)

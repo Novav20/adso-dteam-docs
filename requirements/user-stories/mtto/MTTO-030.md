@@ -1,16 +1,18 @@
 ---
 id: MTTO-030
-nombre: "Equipment Warranty Management"
+title: "Equipment Warranty Management"
+status: Approved
+updated: 2026-12-18
 priority: SHOULD
 points: 3
 role: Maintenance Planner
 epic: MTTO
 observations: This functionality optimizes equipment return on investment (ROI) by automating the detection of active coverages. By integrating warranty dates with the work order creation flow, the system prevents unnecessary expenditure of internal resources and ensures compliance with external provider support contracts.
 applicable_trs:
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-008]]"
-  - "[[TR-011]]"
+  - TR-005
+  - TR-006
+  - TR-008
+  - TR-011
 ---
 
 # MTTO-030: Equipment Warranty Management

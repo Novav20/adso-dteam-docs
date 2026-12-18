@@ -9,12 +9,12 @@ roles:
   - System Administrator
   - Auditor
 user_stories:
-  - "[[ADM-013]]"
+  - ADM-013
 use_cases:
-  - "[[UC-ADM-013]]"
-version: 1.1
-date: 2026-11-16
-status: Stable
+  - UC-ADM-013
+version: "1.1"
+updated: 2026-11-16
+status: Approved
 ---
 
 # SCR-ADM-013: Industrial RBAC Roles and Segregation of Duties (SoD) Permissions Matrix

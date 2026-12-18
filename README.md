@@ -47,18 +47,17 @@ adso-dteam-docs/
 ├── .agents/              # Agent skills for SDLC deep audits, UI coherence, and Use Case auditing
 ├── architecture/         # C4 views (Components & Deployment), ASRs, ADRs, DB guidelines, and Tech Stack Matrix
 │   ├── adr/              # Architecture Decision Records (ADR-001 to ADR-011)
-│   ├── asr/              # Architecturally Significant Requirements (ASR-001, ASR-002)
+│   ├── asr/              # Architecturally Significant Requirements (DT-ARQ-ASR-001)
+│   ├── DT-ARQ-LIM-DOC-001.md # Architectural Limits & Operational Ceilings
 │   └── views/            # C4 Component (CMP) and Physical Deployment (DEP) Structurizr DSL models & specs
 ├── business-processes/   # BPMN 2.0 operational process flows (Draw.io)
-├── compliance/           # Normative shield and ISO 14224 / ISO 55001 compliance justifications
 ├── domain-models/        # Tactical DDD modelling, ERD/DDL, Ubiquitous Language, and Use Cases
 │   ├── class/            # Domain model specifications (DT-DM-DOC-001/002) and PlantUML class diagram
 │   ├── entity-relationship/ # Physical data dictionary (DT-ERD-DOC-001), DBML, and PostgreSQL 18 DDL
-│   ├── ubiquitous-language/ # Ubiquitous Language glossary (DT-UL-DOC-001)
-│   └── use-cases/        # Formal use cases (17 MVP UC-*.md) and Master Traceability Matrix (DT-UC-TRC-001)
-├── reports/              # Persisted screen, use-case, and repository audit reports
+│   ├── ubiquitous-language/ # [Ubiquitous Language glossary (DT-UL-DOC-001)](domain-models/ubiquitous-language/DT-UL-DOC-001.md)
+│   └── use-cases/        # Formal use cases (17 MVP UC-*.md) and [Master Traceability Matrix (DT-UC-TRC-001)](domain-models/use-cases/DT-UC-TRC-001.md)
 ├── requirements/         # Software requirements and master sources
-│   ├── common/           # Transversal Domain and Platform Requirements (TR-001 to TR-011)
+│   ├── common/           # [Transversal Requirements Index (INDEX.md)](requirements/common/INDEX.md) and TR-001 to TR-011
 │   ├── data/             # Master catalogs synchronized as CSVs (actors, SRS, stories, gherkin)
 │   └── user-stories/     # Detailed user stories by module (ADM, INV, MTTO, VIS)
 ├── scripts/              # Generators (DDL, DBML, Structurizr, Tokens, Requirements), Notion importer, verifiers & plot_plan_generator/
@@ -66,10 +65,18 @@ adso-dteam-docs/
 └── ui-ux/                # User interface design and information architecture
     ├── assets/           # Generated tokens.css, MAI figures, icons-src/ SVGs & Affinity design sources
     ├── screens/          # 16 canonical screen specification blueprints (SCR-*.md)
+    ├── DT-UI-CTR-001.md  # Shared UI & SignalR C# Contract Registry
     ├── DT-UI-DS-DOC-001  # Design Tokens, HPHMI principles, and Visual Style Guide
     ├── DT-UI-NAV-DOC-001 # Global Navigation Specification, Transition Matrix, and Safety Guards
-    └── DT-UI-SVG-DOC-001 # Normative 7-Layer SVG Plot Plan Ingestion Contract (Rev 2.0)
+    └── DT-UI-SVG-DOC-001 # Normative 7-Layer SVG Plot Plan Ingestion Contract
 ```
+
+### Normative Entry Points
+- [Ubiquitous Language Glossary (`DT-UL-DOC-001`)](domain-models/ubiquitous-language/DT-UL-DOC-001.md)
+- [Use Case Traceability Matrix (`DT-UC-TRC-001`)](domain-models/use-cases/DT-UC-TRC-001.md)
+- [Transversal Requirements Index (`INDEX.md`)](requirements/common/INDEX.md)
+- [Architectural Limits (`DT-ARQ-LIM-DOC-001`)](architecture/DT-ARQ-LIM-DOC-001.md)
+- [UI Contract Registry (`DT-UI-CTR-001`)](ui-ux/contracts/DT-UI-CTR-001.md)
 
 ---
 
@@ -77,13 +84,17 @@ adso-dteam-docs/
 
 The project operates under two complementary repositories:
 1. **`adso-dteam-docs` (This repository):** Design specifications, formal models, interface contracts, and normative compliance shield.
-2. **`adso-dteam-code` (In preparation):** Source code, unit/integration tests, and CI/CD pipelines.
+2. **`adso-dteam-code` (Active Phase 4 implementation):** .NET 10 Modular Monolith (`Dteam.Api`), Blazor Web App (`Dteam.Web`), .NET MAUI Blazor Hybrid (`Dteam.Mobile`), and automated test/CI gates.
 
 ---
 
 ## 5. Document Control
 
-All technical artifacts are version-controlled under **ISO 9001:2015**. Architectural changes require approval from the Software Architect and must be formalized via a new ADR record or a justified update to the traceability matrices.
+All technical artifacts are governed under a lean Git-native **ISO 9001:2015 §7.5** policy:
+- **Approval:** All `Approved` / `Accepted` artifacts on `main` are approved by the Software Architect via Pull Request merge (no per-file `approver:` fields or manual `## Revision History` tables).
+- **Revision Log:** `git log --follow <file>` serves as the immutable revision log.
+- **Versioning & Freshness:** Every normative document carries a single `updated: YYYY-MM-DD` date (last substantive edit) and quoted `version: "X.Y"` (`MAJOR` `X.0` = breaking schema/API/SignalR/safety/stack/standard-edition change; `MINOR` `X.Y` = backward-compatible additions, Phase 4 back-propagations, or clarifications).
+- **Editorial Bypass:** Commits tagged `[editorial]` in the commit message skip `version:` / `updated:` bumps for trivial typo, CI, or link fixes.
 
 
 ---

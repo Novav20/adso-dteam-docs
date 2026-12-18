@@ -11,12 +11,12 @@ roles:
   - Maintenance Technician
   - Reliability Engineer
 user_stories:
-  - "[[VIS-008]]"
+  - VIS-008
 use_cases:
-  - "[[UC-VIS-008]]"
-version: 2.2
-date: 2026-11-24
-status: Stable
+  - UC-VIS-008
+version: "2.2"
+updated: 2026-11-24
+status: Approved
 ---
 
 # SCR-VIS-008: General Plant Map with Work Permits Layer (SIMOPS)

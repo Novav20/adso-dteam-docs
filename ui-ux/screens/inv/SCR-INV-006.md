@@ -13,12 +13,12 @@ roles:
   - Reliability Engineer
   - Maintenance Technician
 user_stories:
-  - "[[INV-006]]"
+  - INV-006
 use_cases:
-  - "[[UC-INV-006]]"
-version: 1.1
-date: 2026-11-15
-status: Stable
+  - UC-INV-006
+version: "1.1"
+updated: 2026-11-15
+status: Approved
 ---
 
 # SCR-INV-006: Inventory Movements and Chronological Kardex Ledger

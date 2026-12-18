@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Supervisor
   - HSEQ Inspector
   - Plant Operations Manager
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-VIS-011: Verify Zero Energy Condition (LOTO-TryOut)

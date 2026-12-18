@@ -7,6 +7,8 @@ primary_actor: Reliability Engineer
 secondary_actors:
   - Maintenance Planner
   - SCADA / Historian Module (Automated IoT Ingestion)
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-MTTO-023: Schedule Condition-Based Predictive Maintenance (Telemetry)

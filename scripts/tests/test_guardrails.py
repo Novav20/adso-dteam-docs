@@ -222,5 +222,47 @@ class TestTimescaleColumnstoreGuardrail(unittest.TestCase):
         self.assertEqual(evaluate_grd_22(idx), [])
 
 
+class TestDocumentControlGuardrails(unittest.TestCase):
+    """Unit tests for GRD-23, GRD-25, and GRD-26."""
+
+    def test_grd23_flags_legacy_yaml_keys_and_wikilinks(self) -> None:
+        from types import SimpleNamespace
+        from guardrails.rules.document_control import evaluate_grd_23
+
+        idx = RepoIndex(root=Path(".").resolve(), prototype_dir=None)
+        idx.markdown_docs["architecture/DT-TEST-001.md"] = SimpleNamespace(
+            rel_path="architecture/DT-TEST-001.md",
+            raw_text="---\ncode: DT-TEST-001\nstatus: Stable\nupdated: 2026-12-18\nversion: 1.0\nlinked_to:\n  - \"[[MISSING-001]]\"\n---\n# Test\n",
+        )
+        findings = evaluate_grd_23(idx)
+        self.assertTrue(any(f.rule_id == "GRD-23" and "Legacy YAML key" in f.message for f in findings))
+        self.assertTrue(any(f.rule_id == "GRD-23" and "wikilink" in f.message for f in findings))
+
+    def test_grd25_flags_missing_madr_consequences(self) -> None:
+        from types import SimpleNamespace
+        from guardrails.rules.document_control import evaluate_grd_25
+
+        idx = RepoIndex(root=Path(".").resolve(), prototype_dir=None)
+        idx.markdown_docs["architecture/adr/ADR-999.md"] = SimpleNamespace(
+            rel_path="architecture/adr/ADR-999.md",
+            raw_text="---\nid: ADR-999\ndeciders: Architect\n---\n## Context\n## Decision\n## Alternatives Considered\n",
+        )
+        findings = evaluate_grd_25(idx)
+        self.assertTrue(any(f.rule_id == "GRD-25" and "## Consequences" in f.message for f in findings))
+
+    def test_grd26_flags_deprecated_standard_and_notion_url(self) -> None:
+        from types import SimpleNamespace
+        from guardrails.rules.document_control import evaluate_grd_26
+
+        idx = RepoIndex(root=Path(".").resolve(), prototype_dir=None)
+        idx.markdown_docs["architecture/DT-TEST-002.md"] = SimpleNamespace(
+            rel_path="architecture/DT-TEST-002.md",
+            raw_text="---\nid: DT-TEST-002\nstandards:\n  - ISO 27001:2013\n---\nSee https://app.notion.com/p/test\n",
+        )
+        findings = evaluate_grd_26(idx)
+        self.assertTrue(any(f.rule_id == "GRD-26" and "ISO 27001:2013" in f.message for f in findings))
+        self.assertTrue(any(f.rule_id == "GRD-26" and "app.notion.com" in f.message for f in findings))
+
+
 if __name__ == "__main__":
     unittest.main()

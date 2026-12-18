@@ -382,7 +382,9 @@ def render_us_markdown(
     frontmatter = [
         "---",
         f"id: {us_id}",
-        f'nombre: "{title}"',
+        f'title: "{title}"',
+        "status: Approved",
+        "updated: 2026-12-18",
         f"priority: {us['moscow']}",
         f"points: {us['points']}",
         f"role: {us['role']}",
@@ -394,7 +396,7 @@ def render_us_markdown(
     if transversales:
         frontmatter.append("applicable_trs:")
         for tr_id in transversales:
-            frontmatter.append(f'  - "[[{tr_id}]]"')
+            frontmatter.append(f"  - {tr_id}")
     else:
         frontmatter.append("applicable_trs: []")
 

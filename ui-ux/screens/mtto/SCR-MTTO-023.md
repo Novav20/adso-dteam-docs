@@ -9,12 +9,12 @@ roles:
   - Reliability Engineer
   - Maintenance Planner
 user_stories:
-  - "[[MTTO-023]]"
+  - MTTO-023
 use_cases:
-  - "[[UC-MTTO-023]]"
-version: 1.2
-date: 2026-11-13
-status: Stable
+  - UC-MTTO-023
+version: "1.2"
+updated: 2026-11-13
+status: Approved
 ---
 
 # SCR-MTTO-023: Condition-Based Predictive Maintenance Scheduling Form (Telemetry)

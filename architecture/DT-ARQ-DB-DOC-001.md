@@ -1,10 +1,10 @@
 ---
-code: DT-ARQ-DB-DOC-001
-version: 1.1
-date: 2026-11-07
+id: DT-ARQ-DB-DOC-001
+version: "1.1"
+updated: 2026-11-07
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO/IEC 42010:2011 (Software Architecture)
   - PostgreSQL 18.x Documentation
   - ISO 14224:2016 / ISO 55001:2014

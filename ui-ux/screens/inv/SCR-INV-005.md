@@ -14,14 +14,14 @@ roles:
   - Warehouse Manager
   - Auditor
 user_stories:
-  - "[[INV-005]]"
-  - "[[INV-007]]"
+  - INV-005
+  - INV-007
 use_cases:
-  - "[[UC-INV-005]]"
-  - "[[UC-INV-007]]"
-version: 1.2
-date: 2026-11-11
-status: Stable
+  - UC-INV-005
+  - UC-INV-007
+version: "1.2"
+updated: 2026-11-11
+status: Approved
 ---
 
 # SCR-INV-005: Equipment Master Data Card

@@ -6,6 +6,8 @@ user_story: ADM-013
 primary_actor: System Administrator
 secondary_actors:
   - Auditor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-ADM-013: Manage Role-Based Access Control (RBAC) and Security

@@ -10,12 +10,12 @@ roles:
   - Maintenance Supervisor
   - Reliability Engineer
 user_stories:
-  - "[[MTTO-002]]"
+  - MTTO-002
 use_cases:
-  - "[[UC-MTTO-002]]"
-version: 1.7
-date: 2026-11-11
-status: Stable
+  - UC-MTTO-002
+version: "1.7"
+updated: 2026-11-11
+status: Approved
 ---
 
 # SCR-MTTO-002: Mobile Work Order Execution, ISO 14224 Failure Coding, and Technical Closure
@@ -257,7 +257,7 @@ sequenceDiagram
    * Guided workflow: Progressive navigation (`← Previous` and `Next →`) guides the technician sequentially; primary action `[Finalize Work Order]` unlocks strictly on Step 4 (Evidence) once quality gates are satisfied.
 4. **Flush Tab Navigation Physics (`CMP-02`):**
    * Edge-to-edge flush tab bar with zero inter-tab gap or rounded corners, sitting directly adjacent to the LOTO handover strip and workspace bounds.
-   * Supports horizontal touch swipe gestures across touch viewports. Badges are strictly reserved for quantifiable counters (`[5/7]`, `[3 items]`, `[0/7]`, `[0/1]`), purging decorative pseudo-badges per ANSI/ISA-101.01 §6.2.
+   * Supports horizontal touch swipe gestures across touch viewports. Badges are strictly reserved for quantifiable counters (`[5/7]`, `[3 items]`, `[0/7]`, `[0/1]`), purging decorative pseudo-badges per ANSI/ISA-101.01-2015 §6.3 / §7.4.
 
 ### 5.3. Domain Workflows, Taxonomy Enums, and Cryptographic Mutation
 

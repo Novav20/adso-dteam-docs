@@ -1,3 +1,14 @@
+---
+id: DT-UL-DOC-001
+title: "Ubiquitous Language Glossary"
+version: "1.0"
+updated: 2026-12-18
+status: Approved
+standards:
+  - ISO 14224:2016
+  - ISO 55001:2014
+---
+
 # DT-UL-DOC-001: Ubiquitous Language & Glossary
 
 | Document ID | DT-UL-DOC-001 |

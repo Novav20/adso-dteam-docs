@@ -8,6 +8,8 @@ secondary_actors:
   - Reliability Engineer
   - Maintenance Planner
   - Auditor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-027: Structure Taxonomy of Functional Locations

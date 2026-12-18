@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Planner
   - Maintenance Technician
   - Auditor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-MTTO-029: Define Asset Physical Boundaries (Boundaries)

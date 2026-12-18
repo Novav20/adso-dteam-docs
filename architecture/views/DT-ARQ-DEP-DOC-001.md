@@ -1,12 +1,12 @@
 ---
-code: DT-ARQ-DEP-DOC-001
-version: 1.3
-date: 2026-09-25
+id: DT-ARQ-DEP-DOC-001
+version: "1.3"
+updated: 2026-09-25
 status: Approved
 author: Juan David Julio
-standard:
-  - ISO/IEC 42010:2011 (Architecture — C4 Level 4 Views)
-  - ISO 27001:2013 (Information Security)
+standards:
+  - ISO/IEC 42010:2011 (Architecture — C4 Supplementary View — Deployment)
+  - ISO/IEC 27001:2022 (Information Security)
 ---
 
 # Deployment View Specification
@@ -17,11 +17,17 @@ This document defines the deployment topology for the Digital Twin MVP. It acts 
 
 > **Note:** The local control station (SCADA) is implemented as an internal Proof of Concept (PoC) to emulate industrial field instrumentation and validate asynchronous telemetry ingestion into Azure IoT Hub.
 
+### 1.1 Architecture Viewpoint & Governance (ISO/IEC 42010:2011)
+- **Stakeholders:** Software Architect, DevOps/Infrastructure Engineers, OT/IT Security Auditors.
+- **Concerns:** Network segmentation, TLS 1.3/WSS transport, LOTO perimeter fail-safe (`loto_watchdog`), and Docker VPS vs. local Aspire parity.
+- **Viewpoint / Notation:** C4 Supplementary View (Deployment) modeled in Structurizr DSL (`DT-ARQ-DEP-001-deployment-model.dsl`).
+- **View Correspondences:** Maps containers from `DT-ARQ-CMP-DOC-001` onto physical/edge execution nodes (`mobile_node`, `vps_node`).
+
 ---
 
 ## 2. Hierarchical Node and Hosted Component Matrix
 
-This matrix breaks down the physical infrastructure and software artifacts deployed in each execution environment according to the ISO/IEC 42010 standard (C4 Level 4 - Deployment).
+This matrix breaks down the physical infrastructure and software artifacts deployed in each execution environment according to the ISO/IEC 42010 standard (C4 Supplementary View — Deployment).
 
 | Parent Node ID | Node / Execution Environment | Stereotype / Platform | Component ID | Component Name | C4 Type | Technology / Runtime | Technical Responsibility |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

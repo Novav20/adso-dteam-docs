@@ -1,16 +1,18 @@
 ---
 id: MTTO-023
-nombre: "Usage or Telemetry-Based Preventive Maintenance Scheduling"
+title: "Usage or Telemetry-Based Preventive Maintenance Scheduling"
+status: Approved
+updated: 2026-12-18
 priority: MUST
 points: 8
 role: Maintenance Planner
 epic: MTTO
 observations: This story enables predictive/preventive maintenance based on the actual usage of the equipment unit. It consumes usage counter data (hour meters, cycles, gallons) that can be updated manually or through data ingestion from the auxiliary SCADA/IoT system.
 applicable_trs:
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-008]]"
-  - "[[TR-010]]"
+  - TR-005
+  - TR-006
+  - TR-008
+  - TR-010
 ---
 
 # MTTO-023: Usage or Telemetry-Based Preventive Maintenance Scheduling
