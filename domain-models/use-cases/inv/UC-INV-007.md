@@ -6,6 +6,8 @@ user_story: INV-007
 primary_actor: Reliability Engineer
 secondary_actors:
   - Maintenance Supervisor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-007: Validate and Activate Master Asset (Commissioning)

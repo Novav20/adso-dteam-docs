@@ -12,12 +12,12 @@ roles:
   - Warehouse Manager
   - Project Engineer
 user_stories:
-  - "[[INV-025]]"
+  - INV-025
 use_cases:
-  - "[[UC-INV-025]]"
-version: 1.5
-date: 2026-11-11
-status: Stable
+  - UC-INV-025
+version: "1.5"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-INV-025: Rotable Asset Rotation and Replacement Modal (Asset Swap)

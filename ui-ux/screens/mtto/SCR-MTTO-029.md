@@ -12,12 +12,12 @@ roles:
   - Maintenance Supervisor
   - Auditor
 user_stories:
-  - "[[MTTO-029]]"
+  - MTTO-029
 use_cases:
-  - "[[UC-MTTO-029]]"
-version: 1.2
-date: 2026-11-14
-status: Stable
+  - UC-MTTO-029
+version: "1.2"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-MTTO-029: Asset Physical Boundary Limits and ISO 14224 Sub-Tree Decomposition Card

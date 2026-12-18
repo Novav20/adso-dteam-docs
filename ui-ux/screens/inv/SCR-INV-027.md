@@ -14,12 +14,12 @@ roles:
   - Warehouse Manager
   - Auditor
 user_stories:
-  - "[[INV-027]]"
+  - INV-027
 use_cases:
-  - "[[UC-INV-027]]"
-version: 1.1
-date: 2026-11-15
-status: Stable
+  - UC-INV-027
+version: "1.1"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-INV-027: ISO 14224 Functional Locations Hierarchy Tree and Taxonomic Governance

@@ -7,6 +7,8 @@ primary_actor: Maintenance Planner
 secondary_actors:
   - Reliability Engineer
   - Maintenance Supervisor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-MTTO-026: Calculate RIME Priority of Work Requests (Backlog)

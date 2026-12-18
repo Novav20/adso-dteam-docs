@@ -1,17 +1,19 @@
 ---
 id: MTTO-001
-nombre: "Preventive Maintenance Scheduling"
+title: "Preventive Maintenance Scheduling"
+status: Approved
+updated: 2026-12-18
 priority: MUST
 points: 5
 role: Maintenance Planner
 epic: MTTO
 observations: This story is strictly restricted to scheduling by calendar time intervals.
 applicable_trs:
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-008]]"
-  - "[[TR-010]]"
-  - "[[TR-011]]"
+  - TR-005
+  - TR-006
+  - TR-008
+  - TR-010
+  - TR-011
 ---
 
 # MTTO-001: Preventive Maintenance Scheduling

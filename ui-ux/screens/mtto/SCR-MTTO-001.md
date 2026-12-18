@@ -10,12 +10,12 @@ roles:
   - Maintenance Supervisor
   - Reliability Engineer
 user_stories:
-  - "[[MTTO-001]]"
+  - MTTO-001
 use_cases:
-  - "[[UC-MTTO-001]]"
-version: 1.2
-date: 2026-11-13
-status: Stable
+  - UC-MTTO-001
+version: "1.2"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-MTTO-001: Preventive Maintenance Scheduling Form (Calendar Intervals)

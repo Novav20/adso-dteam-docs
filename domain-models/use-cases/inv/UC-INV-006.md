@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Planner
   - Maintenance Technician
   - Auditor
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-INV-006: Process Inventory Transaction (Kardex)

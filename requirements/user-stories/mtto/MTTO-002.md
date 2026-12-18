@@ -1,21 +1,23 @@
 ---
 id: MTTO-002
-nombre: "Digital WO Closure with ISO 14224 Taxonomy"
+title: "Digital WO Closure with ISO 14224 Taxonomy"
+status: Approved
+updated: 2026-12-18
 priority: MUST
 points: 8
 role: Maintenance Technician
 epic: MTTO
 observations: This process is critical to guarantee information quality according to ISO 14224 requirements. The implementation prioritizes an optimized user experience for mobile devices in the field, ensuring the capture of failure data (mode, mechanism, cause) even in low-connectivity conditions.
 applicable_trs:
-  - "[[TR-001]]"
-  - "[[TR-002]]"
-  - "[[TR-003]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-007]]"
-  - "[[TR-008]]"
-  - "[[TR-010]]"
-  - "[[TR-011]]"
+  - TR-001
+  - TR-002
+  - TR-003
+  - TR-005
+  - TR-006
+  - TR-007
+  - TR-008
+  - TR-010
+  - TR-011
 ---
 
 # MTTO-002: Digital WO Closure with ISO 14224 Taxonomy

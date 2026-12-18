@@ -1,10 +1,10 @@
 ---
-code: DT-UC-TRC-001
-version: 1.4
-date: 2026-10-05
+id: DT-UC-TRC-001
+version: "1.4"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO 9001:2015
   - ISO 14224:2016
   - ISO 45001:2018

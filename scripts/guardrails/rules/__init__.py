@@ -30,6 +30,12 @@ from .domain_erd_parity import (
     evaluate_grd_04,
     evaluate_grd_22,
 )
+from .document_control import (
+    evaluate_grd_23,
+    evaluate_grd_24,
+    evaluate_grd_25,
+    evaluate_grd_26,
+)
 from .hygiene_ssot import (
     evaluate_grd_17,
     evaluate_grd_18,
@@ -75,6 +81,10 @@ _RULE_EVALUATORS: dict[str, RuleFunc] = {
     "GRD-20": evaluate_grd_20,
     "GRD-21": evaluate_grd_21,
     "GRD-22": evaluate_grd_22,
+    "GRD-23": evaluate_grd_23,
+    "GRD-24": evaluate_grd_24,
+    "GRD-25": evaluate_grd_25,
+    "GRD-26": evaluate_grd_26,
 }
 
 RULE_REGISTRY: dict[str, tuple[RuleSpec, RuleFunc]] = {

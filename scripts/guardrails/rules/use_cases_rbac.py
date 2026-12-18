@@ -30,7 +30,7 @@ _SCR_REQUIRED_FM_KEYS: tuple[str, ...] = (
     "use_cases",
     "status",
     "version",
-    "date",
+    "updated",
 )
 
 _UC_REQUIRED_FM_KEYS: tuple[str, ...] = (

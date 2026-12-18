@@ -1,16 +1,18 @@
 ---
 id: MTTO-029
-nombre: "Equipment Physical Boundaries Definition"
+title: "Equipment Physical Boundaries Definition"
+status: Approved
+updated: 2026-12-18
 priority: MUST
 points: 3
 role: Reliability Engineer
 epic: MTTO
 observations: This functionality is a mandatory ISO 14224 requirement for reliability data integrity. The precise definition of Boundaries ensures the equipment hierarchy is unique and consistent, eliminating ambiguities in the allocation of costs and technical responsibilities between adjacent equipment units.
 applicable_trs:
-  - "[[TR-001]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-008]]"
+  - TR-001
+  - TR-005
+  - TR-006
+  - TR-008
 ---
 
 # MTTO-029: Equipment Physical Boundaries Definition

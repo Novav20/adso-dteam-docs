@@ -9,12 +9,12 @@ roles:
   - System Administrator
   - Auditor
 user_stories:
-  - "[[ADM-014]]"
+  - ADM-014
 use_cases:
-  - "[[UC-ADM-014]]"
-version: 1.1
-date: 2026-11-17
-status: Stable
+  - UC-ADM-014
+version: "1.1"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-ADM-014: User Lifecycle Management, Brute-Force Lockout Control, and Identity Governance

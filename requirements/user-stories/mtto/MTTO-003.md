@@ -1,17 +1,19 @@
 ---
 id: MTTO-003
-nombre: "Contractor Report Upload"
+title: "Contractor Report Upload"
+status: Approved
+updated: 2026-12-18
 priority: SHOULD
 points: 3
 role: Contractor
 epic: MTTO
 observations: This component digitizes the delivery of third-party reports, unifying technical documentation in a single repository linked to the Work Order. The system must validate the integrity and format of the uploaded documents to ensure the information is actionable and secure, facilitating immediate review by the supervisor.
 applicable_trs:
-  - "[[TR-002]]"
-  - "[[TR-003]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-007]]"
+  - TR-002
+  - TR-003
+  - TR-005
+  - TR-006
+  - TR-007
 ---
 
 # MTTO-003: Contractor Report Upload

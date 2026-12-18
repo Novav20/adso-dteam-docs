@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Supervisor
   - Reliability Engineer
   - Warehouse Manager
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-MTTO-002: Execute and Finalize Work Order

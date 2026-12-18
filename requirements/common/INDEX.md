@@ -1,6 +1,8 @@
 ---
 id: INDEX-COMMON
 title: "Transversal Requirements — Master Index"
+status: Approved
+updated: 2026-12-18
 ---
 
 # INDEX — COMMON (Transversal Requirements)

@@ -1,10 +1,10 @@
 ---
-code: DT-UI-CTR-001
-version: 1.0
-date: 2026-11-27
+id: DT-UI-CTR-001
+version: "1.0"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO/IEC 25010:2023 (Maintainability — Modularity & Reusability)
   - ISA-101.01-2015 (Human Machine Interfaces for Process Automation Systems)
   - ISO 14224:2016 (Equipment Taxonomy & Boundary Limits)

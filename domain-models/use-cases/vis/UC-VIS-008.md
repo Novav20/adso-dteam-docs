@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Supervisor
   - Reliability Engineer
   - Plant Operations Manager
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-VIS-008: Visualize Work Permits Overlay (Digital Twin)

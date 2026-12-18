@@ -9,12 +9,12 @@ roles:
   - Auditor
   - Plant Manager
 user_stories:
-  - "[[ADM-032]]"
+  - ADM-032
 use_cases:
-  - "[[UC-ADM-032]]"
-version: 1.1
-date: 2026-11-18
-status: Stable
+  - UC-ADM-032
+version: "1.1"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-ADM-032: Immutable SHA-256 Audit Log Viewer, Forensic Diff Inspector, and Chain Integrity Verifier

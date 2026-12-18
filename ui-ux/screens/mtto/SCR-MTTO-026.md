@@ -10,12 +10,12 @@ roles:
   - Maintenance Supervisor
   - Reliability Engineer
 user_stories:
-  - "[[MTTO-026]]"
+  - MTTO-026
 use_cases:
-  - "[[UC-MTTO-026]]"
-version: 1.5
-date: 2026-11-11
-status: Stable
+  - UC-MTTO-026
+version: "1.5"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-MTTO-026: RIME Backlog Prioritization Dashboard

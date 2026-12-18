@@ -11,12 +11,12 @@ roles:
   - Reliability Engineer
   - Auditor
 user_stories:
-  - "[[INV-031]]"
+  - INV-031
 use_cases:
-  - "[[UC-INV-031]]"
-version: 1.2
-date: 2026-11-14
-status: Stable
+  - UC-INV-031
+version: "1.2"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-INV-031: Spare Parts Master Catalog and Replenishment Policy Governance

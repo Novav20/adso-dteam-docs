@@ -1,15 +1,14 @@
 ---
-code: DT-ERD-DOC-001
-version: 1.6
-date: 2026-11-13
+id: DT-ERD-DOC-001
+version: "1.7"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO 9001:2015
   - ISO 14224:2016
   - PostgreSQL 18.x Documentation
 linked_to:
-  - DT-ERD-LOG-001
   - DT-DM-DOC-001
   - DT-ARQ-DB-DOC-001
 ---

@@ -1,17 +1,19 @@
 ---
 id: MTTO-004
-nombre: "Automatic Report Data Extraction"
+title: "Automatic Report Data Extraction"
+status: Approved
+updated: 2026-12-18
 priority: SHOULD
 points: 5
 role: Maintenance Supervisor
 epic: MTTO
 observations: This cutting-edge functionality seeks to automate technical data ingestion through the cognitive processing of digital documents. Although extraction success is conditioned by the quality of the source reports, the system implements a mandatory human validation flow and a technical confidence indicator to ensure the integrity of the reliability database.
 applicable_trs:
-  - "[[TR-004]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-009]]"
-  - "[[TR-011]]"
+  - TR-004
+  - TR-005
+  - TR-006
+  - TR-009
+  - TR-011
 ---
 
 # MTTO-004: Automatic Report Data Extraction

@@ -363,6 +363,38 @@ RULE_SPECS: tuple[RuleSpec, ...] = (
         ),
         implemented=True,
     ),
+    RuleSpec(
+        rule_id="GRD-23",
+        name="Lean Frontmatter & YAML Reference Integrity",
+        default_severity=SEVERITY_BLOCKER,
+        scopes=("doc_control",),
+        description="Enforce unified YAML frontmatter (id, status, updated, version) and resolve YAML cross-references.",
+        implemented=True,
+    ),
+    RuleSpec(
+        rule_id="GRD-24",
+        name="PR Freshness Guard",
+        default_severity=SEVERITY_WARNING,
+        scopes=("doc_control",),
+        description="Ensure modified normative docs update 'updated:' on PRs unless [editorial] is present.",
+        implemented=True,
+    ),
+    RuleSpec(
+        rule_id="GRD-25",
+        name="ADR & ISO 42010 Structural Guard",
+        default_severity=SEVERITY_BLOCKER,
+        scopes=("doc_control",),
+        description="Enforce MADR sections + deciders on ADRs and ISO/IEC 42010 viewpoint metadata on architecture views.",
+        implemented=True,
+    ),
+    RuleSpec(
+        rule_id="GRD-26",
+        name="README Path Reality & Standard Edition Hygiene",
+        default_severity=SEVERITY_BLOCKER,
+        scopes=("doc_control",),
+        description="Verify README paths exist on disk and ban deprecated standards or raw Notion URLs in active docs.",
+        implemented=True,
+    ),
 )
 
 RULE_SPEC_MAP: dict[str, RuleSpec] = {spec.rule_id: spec for spec in RULE_SPECS}

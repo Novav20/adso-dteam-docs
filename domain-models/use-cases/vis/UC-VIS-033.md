@@ -8,6 +8,8 @@ secondary_actors:
   - Maintenance Supervisor
   - HSEQ Inspector
   - Reliability Engineer
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-VIS-033: Inspect Equipment Units on the Plant Spatial Representation

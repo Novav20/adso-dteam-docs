@@ -1,10 +1,10 @@
 ---
-code: DT-ARQ-CMP-DOC-001
-version: 1.6
-date: 2026-11-07
+id: DT-ARQ-CMP-DOC-001
+version: "1.7"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
-standard:
+standards:
   - ISO/IEC 42010:2011 (Architecture — C4 Level 3 Views)
   - ISO 9001:2015 (Document Control)
   - ISO 14224:2016
@@ -20,6 +20,12 @@ standard:
 This document constitutes the detailed design specification (C4 Level 3) that complements the component diagram (`DT-ARQ-CMP-001-component-model.dsl`). Its purpose is to serve as the single source of truth (SSoT) for the development team, translating the boundaries and functional ports of the diagram into physical C# (.NET 10) code interfaces and PostgreSQL relational storage schemas.
 
 The specification is strictly limited to the scope of the **Minimum Viable Product (MVP)** (with accepted MVP trade-offs and Post-MVP evolutions governed in [DT-ARQ-LIM-DOC-001](../DT-ARQ-LIM-DOC-001.md)), consolidating the logic of immutable logs without collisions, automatic backlog prioritization based on the RIME industrial standard, reactive telemetry synchronization for safety, and physical inventory control for Asset Swaps.
+
+### 1.1 Architecture Viewpoint & Governance (ISO/IEC 42010:2011)
+- **Stakeholders:** Software Architect, Backend/Frontend Engineers, Security & QA Auditors.
+- **Concerns:** Bounded-context encapsulation, REST/SignalR API surface, WORM auditability, and offline-first sync boundaries.
+- **Viewpoint / Notation:** C4 Level 3 (Component) modeled in Structurizr DSL (`DT-ARQ-CMP-001-component-model.dsl`).
+- **View Correspondences:** Maps 1:1 to `Dteam.slnx` modules in `DT-ARQ-TECH-001` and deployment nodes in `DT-ARQ-DEP-DOC-001`.
 
 ---
 

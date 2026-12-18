@@ -1,18 +1,20 @@
 ---
 id: MTTO-020
-nombre: "Mobile Manuals Consultation"
+title: "Mobile Manuals Consultation"
+status: Approved
+updated: 2026-12-18
 priority: SHOULD
 points: 3
 role: Maintenance Technician
 epic: MTTO
 observations: This functionality seeks to decentralize access to technical information, allowing operational personnel to consult manuals and blueprints directly at the point of work. Although it is a significant productivity improvement for the conceptual prototype, its production implementation requires a robust document management strategy and an integrated document viewer with offline operation capabilities.
 applicable_trs:
-  - "[[TR-002]]"
-  - "[[TR-005]]"
-  - "[[TR-006]]"
-  - "[[TR-007]]"
-  - "[[TR-008]]"
-  - "[[TR-011]]"
+  - TR-002
+  - TR-005
+  - TR-006
+  - TR-007
+  - TR-008
+  - TR-011
 ---
 
 # MTTO-020: Mobile Manuals Consultation

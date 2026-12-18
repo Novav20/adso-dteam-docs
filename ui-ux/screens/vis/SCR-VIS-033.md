@@ -11,12 +11,12 @@ roles:
   - HSEQ Inspector
   - Reliability Engineer
 user_stories:
-  - "[[VIS-033]]"
+  - VIS-033
 use_cases:
-  - "[[UC-VIS-033]]"
-version: 2.3
-date: 2026-11-24
-status: Stable
+  - UC-VIS-033
+version: "2.3"
+updated: 2026-12-18
+status: Approved
 ---
 
 # SCR-VIS-033: Asset Inspection on the 2D Base Map

@@ -1,12 +1,12 @@
 ---
-code: DT-UI-SVG-DOC-001
-version: 2.3
-date: 2026-11-24
+id: DT-UI-SVG-DOC-001
+version: "2.4"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 standards:
   - ISO 13567-1/2 (Organization and naming of layers for CAD)
-  - ISO 128-20 (Technical drawings — General principles of presentation — Basic conventions for lines)
+  - ISO 128-2:2020 (Technical product documentation — General principles of representation — Basic conventions for lines)
   - AIA CAD Layer Guidelines v5
   - ISO 14224:2016 (Collection and exchange of reliability and maintenance data for equipment)
   - ANSI/ISA-101.01-2015 (Human-Machine Interfaces for Process Automation Systems)

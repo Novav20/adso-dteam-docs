@@ -8,6 +8,8 @@ secondary_actors:
   - Auditor
   - Maintenance Supervisor
   - Maintenance Technician
+status: Approved
+updated: 2026-12-18
 ---
 
 # UC-ADM-014: Manage User Lifecycle and Authentication Identity

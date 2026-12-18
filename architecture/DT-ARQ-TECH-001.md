@@ -1,7 +1,7 @@
 ---
-code: DT-ARQ-TECH-001
-version: 1.3
-date: 2026-11-27
+id: DT-ARQ-TECH-001
+version: "1.3"
+updated: 2026-12-18
 status: Approved
 author: Juan David Julio
 ---
