@@ -137,7 +137,8 @@ def evaluate_grd_23(index: RepoIndex) -> list[Finding]:
         stem = Path(rel).stem
         if stem.startswith(("DT-", "ADR-", "SCR-")):
             ver = str(fm.get("version") or "")
-            if not _VERSION_RE.match(ver):
+            raw_ver_line = next((ln.strip() for ln in lines if ln.strip().startswith("version:")), "")
+            if not _VERSION_RE.match(ver) or not re.match(r'^version:\s*"\d+\.\d+"$', raw_ver_line):
                 findings.append(
                     Finding(
                         rule_id="GRD-23",
@@ -145,13 +146,13 @@ def evaluate_grd_23(index: RepoIndex) -> list[Finding]:
                         scope="doc_control",
                         file=rel,
                         line=1,
-                        message=f"Missing or invalid 'version' ({ver!r}) on '{rel}'; expected quoted 'X.Y'.",
-                        remediation='Set version: "1.0" in YAML frontmatter.',
+                        message=f"Missing, invalid, or unquoted 'version' ({raw_ver_line or ver!r}) on '{rel}'; expected quoted '\"X.Y\"'.",
+                        remediation='Set version: "1.0" (double-quoted) in YAML frontmatter.',
                     )
                 )
 
         for idx, line in enumerate(lines, start=1):
-            if line.startswith(("code:", "standard:", "nombre:")):
+            if line.startswith(("code:", "standard:", "nombre:", "date:")):
                 findings.append(
                     Finding(
                         rule_id="GRD-23",
@@ -159,8 +160,8 @@ def evaluate_grd_23(index: RepoIndex) -> list[Finding]:
                         scope="doc_control",
                         file=rel,
                         line=idx,
-                        message=f"Legacy YAML key '{line.split(':', 1)[0]}:' is banned; use id/standards/title.",
-                        remediation="Normalize legacy YAML keys to id/standards/title.",
+                        message=f"Legacy YAML key '{line.split(':', 1)[0]}:' is banned; use id/standards/title/updated.",
+                        remediation="Normalize legacy YAML keys to id/standards/title/updated.",
                     )
                 )
             if "[[" in line or "]]" in line:
@@ -340,6 +341,19 @@ def evaluate_grd_26(index: RepoIndex) -> list[Finding]:
                             line=line_no,
                             message=f"README.md references non-existent directory '{top_dir}/'.",
                             remediation="Remove phantom directory from README.md tree.",
+                        )
+                    )
+            for phantom in ("compliance/", "reports/"):
+                if f"]({phantom}" in line and not (index.root / phantom.rstrip("/")).exists():
+                    findings.append(
+                        Finding(
+                            rule_id="GRD-26",
+                            severity=SEVERITY_BLOCKER,
+                            scope="doc_control",
+                            file="README.md",
+                            line=line_no,
+                            message=f"README.md links to non-existent directory '{phantom}'.",
+                            remediation=f"Replace ']({phantom})' link with an existing normative document.",
                         )
                     )
 

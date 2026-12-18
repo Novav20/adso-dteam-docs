@@ -237,6 +237,45 @@ class TestDocumentControlGuardrails(unittest.TestCase):
         findings = evaluate_grd_23(idx)
         self.assertTrue(any(f.rule_id == "GRD-23" and "Legacy YAML key" in f.message for f in findings))
         self.assertTrue(any(f.rule_id == "GRD-23" and "wikilink" in f.message for f in findings))
+        self.assertTrue(any(f.rule_id == "GRD-23" and "unquoted 'version'" in f.message for f in findings))
+
+    def test_grd23_flags_legacy_date_key(self) -> None:
+        from types import SimpleNamespace
+        from guardrails.rules.document_control import evaluate_grd_23
+
+        idx = RepoIndex(root=Path(".").resolve(), prototype_dir=None)
+        idx.markdown_docs["architecture/DT-TEST-003.md"] = SimpleNamespace(
+            rel_path="architecture/DT-TEST-003.md",
+            raw_text='---\nid: DT-TEST-003\nstatus: Approved\nupdated: 2026-12-18\ndate: 2026-12-18\nversion: "1.0"\n---\n# Test\n',
+        )
+        findings = evaluate_grd_23(idx)
+        self.assertTrue(any(f.rule_id == "GRD-23" and "Legacy YAML key 'date:'" in f.message for f in findings))
+
+    def test_grd24_flags_stale_updated_and_respects_editorial_bypass(self) -> None:
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from guardrails.rules.document_control import evaluate_grd_24
+
+        idx = RepoIndex(root=Path(".").resolve(), prototype_dir=None)
+        idx.markdown_docs["architecture/DT-TEST-004.md"] = SimpleNamespace(
+            rel_path="architecture/DT-TEST-004.md",
+            raw_text='---\nid: DT-TEST-004\nstatus: Approved\nupdated: 2026-11-01\nversion: "1.0"\n---\n# Test\n',
+        )
+
+        with patch("subprocess.run") as mock_run:
+            mock_run.side_effect = [
+                SimpleNamespace(returncode=0, stdout="docs: update spec\n"),
+                SimpleNamespace(returncode=0, stdout="architecture/DT-TEST-004.md\n"),
+                SimpleNamespace(returncode=0, stdout="2026-12-18\n"),
+            ]
+            findings = evaluate_grd_24(idx)
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0].rule_id, "GRD-24")
+
+        with patch("subprocess.run") as mock_run:
+            mock_run.return_value = SimpleNamespace(returncode=0, stdout="docs: fix typo [editorial]\n")
+            findings = evaluate_grd_24(idx)
+            self.assertEqual(findings, [])
 
     def test_grd25_flags_missing_madr_consequences(self) -> None:
         from types import SimpleNamespace

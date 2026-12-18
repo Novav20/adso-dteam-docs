@@ -17,6 +17,7 @@ import csv
 import difflib
 import re
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 from typing import Iterable
 
@@ -217,6 +218,8 @@ def build_tr_markdown(
         "---",
         f"id: {tr_id}",
         f'title: "{title}"',
+        "status: Approved",
+        f"updated: {date.today().isoformat()}",
         'epic: "COMMON"',
         'type: "Transversal Requirement"',
         f"total_requirements: {total}",
@@ -253,6 +256,8 @@ def build_tr_index_markdown(grouped: dict[str, list[dict]], metadata: dict[str, 
         "---",
         "id: INDEX-COMMON",
         'title: "Transversal Requirements — Master Index"',
+        "status: Approved",
+        f"updated: {date.today().isoformat()}",
         "---",
         "",
         "# INDEX — COMMON (Transversal Requirements)",
@@ -384,7 +389,7 @@ def render_us_markdown(
         f"id: {us_id}",
         f'title: "{title}"',
         "status: Approved",
-        "updated: 2026-12-18",
+        f"updated: {date.today().isoformat()}",
         f"priority: {us['moscow']}",
         f"points: {us['points']}",
         f"role: {us['role']}",

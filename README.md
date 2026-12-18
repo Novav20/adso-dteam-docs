@@ -4,7 +4,7 @@
 [![.NET Aspire](https://img.shields.io/badge/.NET_Aspire-Local_Orchestration-512BD4?style=flat-square&logo=dotnet&logoColor=white)](architecture/adr/ADR-011.md)
 [![Blazor & MAUI](https://img.shields.io/badge/UI-Blazor_%2B_MAUI_Hybrid-512BD4?style=flat-square&logo=blazor&logoColor=white)](architecture/adr/ADR-004.md)
 [![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18_%2B_TimescaleDB-4169E1?style=flat-square&logo=postgresql&logoColor=white)](architecture/DT-ARQ-DB-DOC-001.md)
-[![ISO 14224](https://img.shields.io/badge/Standard-ISO_14224_%7C_55001-0B857A?style=flat-square)](compliance/)
+[![ISO 14224](https://img.shields.io/badge/Standard-ISO_14224_%7C_55001-0B857A?style=flat-square)](domain-models/class/DT-DM-DOC-001.md)
 [![ANSI/ISA-101](https://img.shields.io/badge/HMI-ANSI%2FISA--101-2563EB?style=flat-square)](ui-ux/DT-UI-DS-DOC-001.md)
 
 Canonical repository of technical documentation and architecture for the **DTEAM** platform, targeting the industrial Oil & Gas sector.
@@ -54,18 +54,18 @@ adso-dteam-docs/
 ├── domain-models/        # Tactical DDD modelling, ERD/DDL, Ubiquitous Language, and Use Cases
 │   ├── class/            # Domain model specifications (DT-DM-DOC-001/002) and PlantUML class diagram
 │   ├── entity-relationship/ # Physical data dictionary (DT-ERD-DOC-001), DBML, and PostgreSQL 18 DDL
-│   ├── ubiquitous-language/ # [Ubiquitous Language glossary (DT-UL-DOC-001)](domain-models/ubiquitous-language/DT-UL-DOC-001.md)
-│   └── use-cases/        # Formal use cases (17 MVP UC-*.md) and [Master Traceability Matrix (DT-UC-TRC-001)](domain-models/use-cases/DT-UC-TRC-001.md)
+│   ├── ubiquitous-language/ # Ubiquitous Language glossary (DT-UL-DOC-001)
+│   └── use-cases/        # Formal use cases (17 MVP UC-*.md) and Master Traceability Matrix (DT-UC-TRC-001)
 ├── requirements/         # Software requirements and master sources
-│   ├── common/           # [Transversal Requirements Index (INDEX.md)](requirements/common/INDEX.md) and TR-001 to TR-011
+│   ├── common/           # Transversal Requirements Index (INDEX.md) and TR-001 to TR-011
 │   ├── data/             # Master catalogs synchronized as CSVs (actors, SRS, stories, gherkin)
 │   └── user-stories/     # Detailed user stories by module (ADM, INV, MTTO, VIS)
 ├── scripts/              # Generators (DDL, DBML, Structurizr, Tokens, Requirements), Notion importer, verifiers & plot_plan_generator/
 ├── TODO.md               # Engineering roadmap, milestone log, and pre-implementation backlog
 └── ui-ux/                # User interface design and information architecture
     ├── assets/           # Generated tokens.css, MAI figures, icons-src/ SVGs & Affinity design sources
+    ├── contracts/        # Shared UI & SignalR C# Contract Registry (DT-UI-CTR-001.md)
     ├── screens/          # 16 canonical screen specification blueprints (SCR-*.md)
-    ├── DT-UI-CTR-001.md  # Shared UI & SignalR C# Contract Registry
     ├── DT-UI-DS-DOC-001  # Design Tokens, HPHMI principles, and Visual Style Guide
     ├── DT-UI-NAV-DOC-001 # Global Navigation Specification, Transition Matrix, and Safety Guards
     └── DT-UI-SVG-DOC-001 # Normative 7-Layer SVG Plot Plan Ingestion Contract
