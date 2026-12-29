@@ -247,7 +247,7 @@ This segregation allows for:
 | CALENDAR_TIME | The plan is driven by elapsed calendar time. | |
 | OPERATING_HOURS | The plan is driven by accumulated operating hours. | |
 | CYCLES | The plan is driven by cycles or starts. | |
-| SENSOR_THRESHOLD | The plan is driven by process signal thresholds, distance (`KILOMETERS`), or physical wear (`WEAR_DEPTH_MM`) telemetry (`MTTO-023`). | Condition-Based (ISO 13374) |
+| SENSOR_THRESHOLD | The plan is driven by process signal thresholds, distance (`KILOMETERS`), or physical wear (`WEAR_DEPTH_MM`) telemetry. | Condition-Based (ISO 13374; MTTO-023) |
 
 #### 4.14 MaintenancePlan.intervalUnit
 
@@ -257,8 +257,8 @@ This segregation allows for:
 | WEEKS | Calendar interval measured in weeks. | Preventive Cadence |
 | MONTHS | Calendar interval measured in months. | Preventive Cadence |
 | YEARS | Calendar interval measured in years. | Preventive Cadence |
-| OPERATING_HOURS | Cumulative run-time hours from SCADA/hour meter (`MTTO-023`). | Usage-Based / CBM |
-| CYCLES | Cumulative actuation cycles or starts (`MTTO-023`). | Usage-Based / CBM |
+| OPERATING_HOURS | Cumulative run-time hours from SCADA or an hour meter. | Usage-Based / CBM (MTTO-023) |
+| CYCLES | Cumulative actuation cycles or starts. | Usage-Based / CBM (MTTO-023) |
 | KILOMETERS | Cumulative distance counter for mobile fleet Equipment Units. | Usage-Based / CBM |
 | WEAR_DEPTH_MM | Physical thickness or wear delta threshold in millimeters. | Condition-Based (ISO 13374) |
 
@@ -267,7 +267,7 @@ This segregation allows for:
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
 | PREVENTIVE | Systematic preventive maintenance (time/usage-based). | ISO 14224:2016 Table 8 (Preventive) |
-| PREDICTIVE | Predictive monitoring (vibration analysis, thermography, etc.; mapped from `CONDITION_BASED` on generated WOs per `DT-DM-DOC-002`). | Predictive Analytics / RCM (ISO 13374) |
+| PREDICTIVE | Scheduled predictive condition-monitoring routes (e.g., vibration analysis, thermography, ultrasound) to detect incipient degradation. | Predictive Analytics / RCM (ISO 13374; DT-DM-DOC-002) |
 | CONDITION_BASED | Direct actions triggered by sensor limits in telemetry. | ISO 14224:2016 Table 8 (Condition-based) / ISO 13374 |
 
 #### 4.16 MaintenancePlan.monitoredSignalType
@@ -281,8 +281,8 @@ This segregation allows for:
 | VOLTAGE | Electrical voltage deviation trigger. | Condition-Based Monitoring (ISO 13374) |
 | CURRENT | Electrical current draw/overload threshold trigger. | Condition-Based Monitoring (ISO 13374) |
 | RPM | Angular velocity threshold trigger. | Condition-Based Monitoring (ISO 13374) |
-| OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
-| CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
+| OPERATING_HOURS | Monotonic cumulative operating hour counter. | Usage-Based Cadence (ISO 14224; MTTO-023) |
+| CYCLES | Monotonic cumulative start/actuation counter. | Usage-Based Cadence (ISO 14224; MTTO-023) |
 | DISTANCE | Cumulative travel/distance threshold trigger (`KILOMETERS`). | Usage-Based / CBM Cadence |
 | WEAR_DEPTH_MM | Component wear/thickness loss threshold trigger (`WEAR_DEPTH_MM`). | Condition-Based Monitoring (ISO 13374) |
 
@@ -314,9 +314,9 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| PDF | Portable Document Format. | |
-| JPG | JPEG image file. | |
-| PNG | Portable Network Graphics image file. | |
+| PDF | Portable Document Format (`application/pdf`). | IANA Media Types / ADR-008 |
+| JPG | JPEG image file (`image/jpeg`). | IANA Media Types / ADR-008 |
+| PNG | Portable Network Graphics image file (`image/png`). | IANA Media Types / ADR-008 |
 
 #### 4.20 WorkOrder.criticality
 
@@ -352,7 +352,7 @@ This segregation allows for:
 | --- | --- | --- |
 | CORRECTIVE | Reactive corrective maintenance (repair after failure). | ISO 14224:2016 Table 8 (Corrective) |
 | PREVENTIVE | Systematic scheduled preventive (derived from plan). | ISO 14224:2016 Table 8 (Preventive) |
-| PREDICTIVE | Scheduled predictive monitoring or condition-triggered inspection (receives `CONDITION_BASED` plans per `DT-DM-DOC-002`). | RCM / ISO 14224:2016 Table 8 (Condition-based) |
+| PREDICTIVE | Scheduled predictive monitoring or condition-triggered intervention generated from condition-based maintenance plans. | RCM / ISO 14224:2016 Table 8 (Condition-based; DT-DM-DOC-002) |
 | IMPROVEMENT | Modification, redesign, or technical improvement (CAPEX/OPEX). | Change Management / Engineering |
 
 #### 4.23 WorkRequest.status
@@ -431,15 +431,15 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| TEMPERATURE | Thermal measurement. | Temperature Sensor |
-| PRESSURE | Fluid/gas pressure measurement. | Pressure Sensor |
-| VIBRATION | Mechanical oscillation measurement. | Vibration Analysis |
-| FLOW_RATE | Flow rate measurement. | Flowmeter |
-| VOLTAGE | Electrical voltage measurement. | Voltage Sensor |
-| CURRENT | Electrical current measurement. | Ammeter / Current Transformer (CT) |
-| RPM | Angular velocity measurement. | Tachometer |
-| OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage Hour Meter |
-| CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Cycle Counter |
+| TEMPERATURE | Process or surface temperature measurement (e.g., degC). | Temperature Sensor |
+| PRESSURE | Fluid or gas gauge/absolute pressure measurement (e.g., psig, bar). | Pressure Sensor |
+| VIBRATION | Mechanical vibration velocity or acceleration measurement (e.g., mm/s RMS). | Vibration Analysis |
+| FLOW_RATE | Volumetric or mass flow rate measurement (e.g., m3/h). | Flowmeter |
+| VOLTAGE | Electrical potential measurement (e.g., V). | Voltage Sensor |
+| CURRENT | Electrical current draw measurement (e.g., A). | Ammeter / Current Transformer (CT) |
+| RPM | Rotational shaft speed measurement (RPM). | Tachometer |
+| OPERATING_HOURS | Monotonic cumulative operating hour counter. | Usage Hour Meter (MTTO-023) |
+| CYCLES | Monotonic cumulative start/actuation counter. | Cycle Counter (MTTO-023) |
 | DISTANCE | Cumulative travel/distance measurement (`KILOMETERS`). | Distance / Odometer Sensor |
 | WEAR_DEPTH_MM | Component wear/thickness loss measurement (`WEAR_DEPTH_MM`). | Wear / Ultrasonic Thickness Sensor |
 
@@ -458,7 +458,7 @@ This segregation allows for:
 | PENDING_ISOLATION | Isolation point linked to Work Order, physical lockout not yet applied. | LOTO Matrix Preparation |
 | ISOLATED | Physical padlock and tag applied, awaiting physical Try-Out verification. | OSHA 1910.147 (d)(4) |
 | VERIFIED_ZERO_ENERGY | Physical lockout and Try-Out attestation confirmed at zero energy. | OSHA 1910.147 (d)(6) |
-| LEASED_OFFLINE | Governed by an active HMAC-SHA256 cryptographic offline safety lease (`ADR-006`). | Distributed LOTO Safety Lease |
+| LEASED_OFFLINE | Governed by an active HMAC-SHA256 cryptographic offline safety lease for disconnected field execution. | Distributed LOTO Safety Lease (ADR-006) |
 | RELEASED | Padlock removed and energy restored following formal Work Permit closure. | LOTO Restoration |
 
 #### 4.33 WorkOrderIsolation.tryOutMethod
@@ -512,9 +512,9 @@ This segregation allows for:
 | --- | --- | --- |
 | ACCESS | Short-lived bearer token for authenticated session authorization. | IAM Session Control |
 | SESSION_REFRESH | Cryptographic token for rotating expired access tokens. | IAM Session Control |
-| REGISTRATION | Single-use onboarding token for initial account activation (`UC-ADM-014`). | Provisioning Security |
-| PASSWORD_RESET | Single-use recovery token for credential reset (`UC-ADM-014`). | Credential Recovery |
-| OFFLINE_LOTO_LEASE | Bounded HMAC-SHA256 token authorizing disconnected LOTO operations (`ADR-006`). | Field Safety Cryptography |
+| REGISTRATION | Single-use onboarding token for initial account activation. | Provisioning Security (UC-ADM-014) |
+| PASSWORD_RESET | Single-use recovery token for credential reset. | Credential Recovery (UC-ADM-014) |
+| OFFLINE_LOTO_LEASE | Bounded HMAC-SHA256 token authorizing disconnected LOTO operations. | Field Safety Cryptography (ADR-006) |
 
 #### 4.38 IdempotencyLog.status
 
