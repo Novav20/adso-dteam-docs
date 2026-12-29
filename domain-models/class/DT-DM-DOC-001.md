@@ -1,7 +1,7 @@
 ---
 id: DT-DM-DOC-001
-version: "1.8"
-updated: 2026-12-18
+version: "1.9"
+updated: 2026-12-29
 status: Approved
 author: Juan David Julio
 standards:
@@ -129,26 +129,26 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| IN_STORAGE | The asset exists as inventory but is not installed. | |
-| INSTALLED | The asset is physically installed in its functional location. | |
-| COMMISSIONING | The asset is being commissioned / put into service. | |
-| DECOMMISSIONED | The asset has been permanently retired from service. | |
+| IN_STORAGE | The Equipment Unit exists as inventory but is not installed. | |
+| INSTALLED | The Equipment Unit is physically installed in its functional location. | |
+| COMMISSIONING | The Equipment Unit is being commissioned / put into service. | |
+| DECOMMISSIONED | The Equipment Unit has been permanently retired from service. | |
 
 #### 4.3 EquipmentUnit.maintenanceStatus
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| OPERATIONAL | The asset is not currently under maintenance intervention. | |
-| UNDER_MAINTENANCE | The asset is actively being repaired or serviced. | |
-| UNDER_TEST | The asset is under functional testing or verification. | |
+| OPERATIONAL | The Equipment Unit is not currently under maintenance intervention. | |
+| UNDER_MAINTENANCE | The Equipment Unit is actively being repaired or serviced. | |
+| UNDER_TEST | The Equipment Unit is under functional testing or verification. | |
 
 #### 4.4 EquipmentUnit.operationalStatus
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| UP | The asset is running or ready in an operational sense. | |
-| DOWN | The asset is unavailable due to failure or outage. | |
-| STANDBY | The asset is ready but not actively producing. | |
+| UP | The Equipment Unit is running or ready in an operational sense. | |
+| DOWN | The Equipment Unit is unavailable due to failure or outage. | |
+| STANDBY | The Equipment Unit is ready but not actively producing. | |
 
 #### 4.5 FunctionalLocation.criticality
 
@@ -161,7 +161,7 @@ This segregation allows for:
 | 6 | Essential Process Support | Active duty equipment with available hot/cold standby redundancy. |
 | 5 | Moderate Operational Support | Utility or secondary system with buffered surge capacity. |
 | 4 | Minor Process Auxiliary | Localized impact with manual bypass capability. |
-| 3 | Non-Process Utility | Indirect support asset with no immediate production impact. |
+| 3 | Non-Process Utility | Indirect support Equipment Unit with no immediate production impact. |
 | 2 | General Facility Infrastructure | Lighting, perimeter, or non-critical building systems. |
 | 1 | Non-Essential / Redundant Auxiliary | Zero impact on safety, environment, or production continuity. |
 
@@ -259,7 +259,7 @@ This segregation allows for:
 | YEARS | Calendar interval measured in years. | Preventive Cadence |
 | OPERATING_HOURS | Cumulative run-time hours from SCADA/hour meter (`MTTO-023`). | Usage-Based / CBM |
 | CYCLES | Cumulative actuation cycles or starts (`MTTO-023`). | Usage-Based / CBM |
-| KILOMETERS | Cumulative distance counter for mobile fleet assets. | Usage-Based / CBM |
+| KILOMETERS | Cumulative distance counter for mobile fleet Equipment Units. | Usage-Based / CBM |
 | WEAR_DEPTH_MM | Physical thickness or wear delta threshold in millimeters. | Condition-Based (ISO 13374) |
 
 #### 4.15 MaintenancePlan.maintenanceMethod
@@ -368,7 +368,7 @@ This segregation allows for:
 | Code (Weight) | Work Class | Industrial Example |
 | --- | --- | --- |
 | 10 | Safety or Environmental Emergency | Hydrocarbon leak, critical safety isolation failure. |
-| 9 | Production Shutdown (Direct Downtime) | Catastrophic functional failure in a critical asset (Level 6 Pump). |
+| 9 | Production Shutdown (Direct Downtime) | Catastrophic functional failure in a critical Equipment Unit (Level 6 Pump). |
 | 8 | High Priority Process Work | Performance degradation with imminent risk of shutdown. |
 | 7 | Regulated Preventive Maintenance (PM) | Instrumented safety calibrations required by law. |
 | 6 | Systematic Preventive Maintenance | Calendar or telemetry-based cyclical plans. |
@@ -423,8 +423,8 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| MAPPED | The asset is correctly linked to its active spatial representation in the twin. | Digital Linking |
-| UNMAPPED | The asset's spatial representation is missing or unpositioned. | Incomplete Twin |
+| MAPPED | The Equipment Unit is correctly linked to its active spatial representation in the Spatial Representation. | Digital Linking |
+| UNMAPPED | The Equipment Unit's spatial representation is missing or unpositioned. | Incomplete Twin |
 | SYNC_ERROR | Consistency or loading error between the graphics engine and the DB. | Synchronization Error |
 
 #### 4.30 TelemetrySignal.signalType
@@ -528,7 +528,7 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| ASSETS | Management of taxonomy, equipment, and plans. | Assets Domain |
+| ASSETS | Management of taxonomy, equipment, and plans. | Equipment Units Domain |
 | MAINTENANCE | Management of requests, backlog, and history. | Maintenance Domain |
 | INVENTORY | Management of spare parts, warehouses, and movements. | Inventory Domain |
 | SAFETY | Management of telemetry, LOTO permits, and isolations. | Safety Domain |
