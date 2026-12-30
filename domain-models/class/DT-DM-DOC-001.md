@@ -1,7 +1,7 @@
 ---
 id: DT-DM-DOC-001
 version: "1.9"
-updated: 2026-12-29
+updated: 2026-12-30
 status: Approved
 author: Juan David Julio
 standards:
@@ -117,11 +117,11 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| UNDETERMINED | Unknown health status. | ISO 13374-4 Health Assessment |
+| UNDETERMINED | Health condition cannot be assessed due to missing or insufficient telemetry/inspection data. | ISO 13374-4 Health Assessment |
 | GOOD | All indicators within normal limits. | ISO 13374-4 Health Assessment |
 | FAIR | Some minor anomalies detected, no immediate risk. | ISO 13374-4 Health Assessment |
 | SERIOUS_BUT_STABLE | Serious anomalies but without progressive worsening. | ISO 13374-4 Health Assessment |
-| SERIOUS | Serious anomalies deteriorating. | ISO 13374-4 Health Assessment |
+| SERIOUS | Serious anomalies with progressive deterioration requiring planned corrective intervention. | ISO 13374-4 Health Assessment |
 | CRITICAL_BUT_STABLE | Critical condition that does not worsen in the short term. | ISO 13374-4 Health Assessment |
 | CRITICAL | Imminent failure, immediate intervention required. | ISO 13374-4 Health Assessment |
 
@@ -208,7 +208,7 @@ This segregation allows for:
 | CASUAL_OBSERVATION | Discovered by senses (noise, smell, leak) during normal routines. | ISO 14224:2016 Table B.4 |
 | CORRECTIVE_MAINTENANCE | Observed while repairing a different failure. | ISO 14224:2016 Table B.4 |
 | ON_DEMAND | Discovered during an actual attempt to activate (e.g., failure of an ESD valve to close). | ISO 14224:2016 Table B.4 |
-| OTHER | Other unclassified detection method. | ISO 14224:2016 Table B.4 |
+| OTHER | Controlled fallback for failure detection methods not covered by ISO 14224 Table B.4 (requires descriptive note). | ISO 14224:2016 Table B.4 |
 
 #### 4.10 FailureRecord.operationalCondition
 
@@ -414,7 +414,7 @@ This segregation allows for:
 | MECHANICAL | Mechanical locks, pins, or physical blocks. | Mechanical LOTO |
 | PNEUMATIC | Bleeding and locking of compressed air or gas lines. | Pneumatic LOTO |
 | HYDRAULIC | Closing of fluid valves and accumulator bleeding. | Hydraulic LOTO |
-| CHEMICAL | Double Block and Bleed. | Chemical / Process LOTO |
+| CHEMICAL | Process fluid or hazardous chemical isolation via Double Block and Bleed (DBB), spectacle blind, or physical line break. | Chemical / Process LOTO |
 | THERMAL | Thermal isolation of hot or cryogenic surfaces. | Thermal LOTO |
 | GRAVITATIONAL | Physical blocks to prevent suspended masses from falling. | Gravitational LOTO |
 | OTHER | Controlled fallback for non-standard energy isolation (e.g., radiation, vacuum) requiring mandatory description. | Controlled Fallback (`§2.3`) |
@@ -423,7 +423,7 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| MAPPED | The Equipment Unit is correctly linked to its active spatial representation in the Spatial Representation. | Digital Linking |
+| MAPPED | The Equipment Unit is linked to its active Spatial Representation. | Digital Linking |
 | UNMAPPED | The Equipment Unit's spatial representation is missing or unpositioned. | Incomplete Twin |
 | SYNC_ERROR | Consistency or loading error between the graphics engine and the DB. | Synchronization Error |
 
@@ -448,7 +448,7 @@ This segregation allows for:
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
 | VISIBLE | Layer actively displayed in the spatial viewer. | Rendered State |
-| HIDDEN | Layer temporarily hidden. | Rendered State |
+| HIDDEN | Layer excluded from rendering in the active Spatial Viewport. | Rendered State |
 | GHOSTED | Layer visible with transparency to reveal interiors. | Rendered State |
 
 #### 4.32 WorkOrderIsolation.isolationStatus
@@ -528,7 +528,7 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| ASSETS | Management of taxonomy, equipment, and plans. | Equipment Units Domain |
+| ASSETS | Management of taxonomy, equipment, and plans. | Asset Management Domain |
 | MAINTENANCE | Management of requests, backlog, and history. | Maintenance Domain |
 | INVENTORY | Management of spare parts, warehouses, and movements. | Inventory Domain |
 | SAFETY | Management of telemetry, LOTO permits, and isolations. | Safety Domain |

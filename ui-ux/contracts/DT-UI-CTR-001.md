@@ -1,7 +1,7 @@
 ---
 id: DT-UI-CTR-001
 version: "1.1"
-updated: 2026-12-29
+updated: 2026-12-30
 status: Approved
 author: Juan David Julio
 standards:
