@@ -1,7 +1,7 @@
 ---
 id: DT-DM-DOC-001
-version: "1.8"
-updated: 2026-12-18
+version: "1.9"
+updated: 2026-12-30
 status: Approved
 author: Juan David Julio
 standards:
@@ -117,11 +117,11 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| UNDETERMINED | Unknown health status. | ISO 13374-4 Health Assessment |
+| UNDETERMINED | Health condition cannot be assessed due to missing or insufficient telemetry/inspection data. | ISO 13374-4 Health Assessment |
 | GOOD | All indicators within normal limits. | ISO 13374-4 Health Assessment |
 | FAIR | Some minor anomalies detected, no immediate risk. | ISO 13374-4 Health Assessment |
 | SERIOUS_BUT_STABLE | Serious anomalies but without progressive worsening. | ISO 13374-4 Health Assessment |
-| SERIOUS | Serious anomalies deteriorating. | ISO 13374-4 Health Assessment |
+| SERIOUS | Serious anomalies with progressive deterioration requiring planned corrective intervention. | ISO 13374-4 Health Assessment |
 | CRITICAL_BUT_STABLE | Critical condition that does not worsen in the short term. | ISO 13374-4 Health Assessment |
 | CRITICAL | Imminent failure, immediate intervention required. | ISO 13374-4 Health Assessment |
 
@@ -129,26 +129,26 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| IN_STORAGE | The asset exists as inventory but is not installed. | |
-| INSTALLED | The asset is physically installed in its functional location. | |
-| COMMISSIONING | The asset is being commissioned / put into service. | |
-| DECOMMISSIONED | The asset has been permanently retired from service. | |
+| IN_STORAGE | The Equipment Unit exists as inventory but is not installed. | |
+| INSTALLED | The Equipment Unit is physically installed in its functional location. | |
+| COMMISSIONING | The Equipment Unit is being commissioned / put into service. | |
+| DECOMMISSIONED | The Equipment Unit has been permanently retired from service. | |
 
 #### 4.3 EquipmentUnit.maintenanceStatus
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| OPERATIONAL | The asset is not currently under maintenance intervention. | |
-| UNDER_MAINTENANCE | The asset is actively being repaired or serviced. | |
-| UNDER_TEST | The asset is under functional testing or verification. | |
+| OPERATIONAL | The Equipment Unit is not currently under maintenance intervention. | |
+| UNDER_MAINTENANCE | The Equipment Unit is actively being repaired or serviced. | |
+| UNDER_TEST | The Equipment Unit is under functional testing or verification. | |
 
 #### 4.4 EquipmentUnit.operationalStatus
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| UP | The asset is running or ready in an operational sense. | |
-| DOWN | The asset is unavailable due to failure or outage. | |
-| STANDBY | The asset is ready but not actively producing. | |
+| UP | The Equipment Unit is running or ready in an operational sense. | |
+| DOWN | The Equipment Unit is unavailable due to failure or outage. | |
+| STANDBY | The Equipment Unit is ready but not actively producing. | |
 
 #### 4.5 FunctionalLocation.criticality
 
@@ -161,7 +161,7 @@ This segregation allows for:
 | 6 | Essential Process Support | Active duty equipment with available hot/cold standby redundancy. |
 | 5 | Moderate Operational Support | Utility or secondary system with buffered surge capacity. |
 | 4 | Minor Process Auxiliary | Localized impact with manual bypass capability. |
-| 3 | Non-Process Utility | Indirect support asset with no immediate production impact. |
+| 3 | Non-Process Utility | Indirect support Equipment Unit with no immediate production impact. |
 | 2 | General Facility Infrastructure | Lighting, perimeter, or non-critical building systems. |
 | 1 | Non-Essential / Redundant Auxiliary | Zero impact on safety, environment, or production continuity. |
 
@@ -208,7 +208,7 @@ This segregation allows for:
 | CASUAL_OBSERVATION | Discovered by senses (noise, smell, leak) during normal routines. | ISO 14224:2016 Table B.4 |
 | CORRECTIVE_MAINTENANCE | Observed while repairing a different failure. | ISO 14224:2016 Table B.4 |
 | ON_DEMAND | Discovered during an actual attempt to activate (e.g., failure of an ESD valve to close). | ISO 14224:2016 Table B.4 |
-| OTHER | Other unclassified detection method. | ISO 14224:2016 Table B.4 |
+| OTHER | Controlled fallback for failure detection methods not covered by ISO 14224 Table B.4 (requires descriptive note). | ISO 14224:2016 Table B.4 |
 
 #### 4.10 FailureRecord.operationalCondition
 
@@ -247,7 +247,7 @@ This segregation allows for:
 | CALENDAR_TIME | The plan is driven by elapsed calendar time. | |
 | OPERATING_HOURS | The plan is driven by accumulated operating hours. | |
 | CYCLES | The plan is driven by cycles or starts. | |
-| SENSOR_THRESHOLD | The plan is driven by process signal thresholds, distance (`KILOMETERS`), or physical wear (`WEAR_DEPTH_MM`) telemetry (`MTTO-023`). | Condition-Based (ISO 13374) |
+| SENSOR_THRESHOLD | The plan is driven by process signal thresholds, distance (`KILOMETERS`), or physical wear (`WEAR_DEPTH_MM`) telemetry. | Condition-Based (ISO 13374; MTTO-023) |
 
 #### 4.14 MaintenancePlan.intervalUnit
 
@@ -257,9 +257,9 @@ This segregation allows for:
 | WEEKS | Calendar interval measured in weeks. | Preventive Cadence |
 | MONTHS | Calendar interval measured in months. | Preventive Cadence |
 | YEARS | Calendar interval measured in years. | Preventive Cadence |
-| OPERATING_HOURS | Cumulative run-time hours from SCADA/hour meter (`MTTO-023`). | Usage-Based / CBM |
-| CYCLES | Cumulative actuation cycles or starts (`MTTO-023`). | Usage-Based / CBM |
-| KILOMETERS | Cumulative distance counter for mobile fleet assets. | Usage-Based / CBM |
+| OPERATING_HOURS | Cumulative run-time hours from SCADA or an hour meter. | Usage-Based / CBM (MTTO-023) |
+| CYCLES | Cumulative actuation cycles or starts. | Usage-Based / CBM (MTTO-023) |
+| KILOMETERS | Cumulative distance counter for mobile fleet Equipment Units. | Usage-Based / CBM |
 | WEAR_DEPTH_MM | Physical thickness or wear delta threshold in millimeters. | Condition-Based (ISO 13374) |
 
 #### 4.15 MaintenancePlan.maintenanceMethod
@@ -267,7 +267,7 @@ This segregation allows for:
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
 | PREVENTIVE | Systematic preventive maintenance (time/usage-based). | ISO 14224:2016 Table 8 (Preventive) |
-| PREDICTIVE | Predictive monitoring (vibration analysis, thermography, etc.; mapped from `CONDITION_BASED` on generated WOs per `DT-DM-DOC-002`). | Predictive Analytics / RCM (ISO 13374) |
+| PREDICTIVE | Scheduled predictive condition-monitoring routes (e.g., vibration analysis, thermography, ultrasound) to detect incipient degradation. | Predictive Analytics / RCM (ISO 13374; DT-DM-DOC-002) |
 | CONDITION_BASED | Direct actions triggered by sensor limits in telemetry. | ISO 14224:2016 Table 8 (Condition-based) / ISO 13374 |
 
 #### 4.16 MaintenancePlan.monitoredSignalType
@@ -281,8 +281,8 @@ This segregation allows for:
 | VOLTAGE | Electrical voltage deviation trigger. | Condition-Based Monitoring (ISO 13374) |
 | CURRENT | Electrical current draw/overload threshold trigger. | Condition-Based Monitoring (ISO 13374) |
 | RPM | Angular velocity threshold trigger. | Condition-Based Monitoring (ISO 13374) |
-| OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
-| CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Usage-Based Cadence (ISO 14224) |
+| OPERATING_HOURS | Monotonic cumulative operating hour counter. | Usage-Based Cadence (ISO 14224; MTTO-023) |
+| CYCLES | Monotonic cumulative start/actuation counter. | Usage-Based Cadence (ISO 14224; MTTO-023) |
 | DISTANCE | Cumulative travel/distance threshold trigger (`KILOMETERS`). | Usage-Based / CBM Cadence |
 | WEAR_DEPTH_MM | Component wear/thickness loss threshold trigger (`WEAR_DEPTH_MM`). | Condition-Based Monitoring (ISO 13374) |
 
@@ -314,9 +314,9 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| PDF | Portable Document Format. | |
-| JPG | JPEG image file. | |
-| PNG | Portable Network Graphics image file. | |
+| PDF | Portable Document Format (`application/pdf`). | IANA Media Types / ADR-008 |
+| JPG | JPEG image file (`image/jpeg`). | IANA Media Types / ADR-008 |
+| PNG | Portable Network Graphics image file (`image/png`). | IANA Media Types / ADR-008 |
 
 #### 4.20 WorkOrder.criticality
 
@@ -352,7 +352,7 @@ This segregation allows for:
 | --- | --- | --- |
 | CORRECTIVE | Reactive corrective maintenance (repair after failure). | ISO 14224:2016 Table 8 (Corrective) |
 | PREVENTIVE | Systematic scheduled preventive (derived from plan). | ISO 14224:2016 Table 8 (Preventive) |
-| PREDICTIVE | Scheduled predictive monitoring or condition-triggered inspection (receives `CONDITION_BASED` plans per `DT-DM-DOC-002`). | RCM / ISO 14224:2016 Table 8 (Condition-based) |
+| PREDICTIVE | Scheduled predictive monitoring or condition-triggered intervention generated from condition-based maintenance plans. | RCM / ISO 14224:2016 Table 8 (Condition-based; DT-DM-DOC-002) |
 | IMPROVEMENT | Modification, redesign, or technical improvement (CAPEX/OPEX). | Change Management / Engineering |
 
 #### 4.23 WorkRequest.status
@@ -368,7 +368,7 @@ This segregation allows for:
 | Code (Weight) | Work Class | Industrial Example |
 | --- | --- | --- |
 | 10 | Safety or Environmental Emergency | Hydrocarbon leak, critical safety isolation failure. |
-| 9 | Production Shutdown (Direct Downtime) | Catastrophic functional failure in a critical asset (Level 6 Pump). |
+| 9 | Production Shutdown (Direct Downtime) | Catastrophic functional failure in a critical Equipment Unit (Level 6 Pump). |
 | 8 | High Priority Process Work | Performance degradation with imminent risk of shutdown. |
 | 7 | Regulated Preventive Maintenance (PM) | Instrumented safety calibrations required by law. |
 | 6 | Systematic Preventive Maintenance | Calendar or telemetry-based cyclical plans. |
@@ -414,7 +414,7 @@ This segregation allows for:
 | MECHANICAL | Mechanical locks, pins, or physical blocks. | Mechanical LOTO |
 | PNEUMATIC | Bleeding and locking of compressed air or gas lines. | Pneumatic LOTO |
 | HYDRAULIC | Closing of fluid valves and accumulator bleeding. | Hydraulic LOTO |
-| CHEMICAL | Double Block and Bleed. | Chemical / Process LOTO |
+| CHEMICAL | Process fluid or hazardous chemical isolation via Double Block and Bleed (DBB), spectacle blind, or physical line break. | Chemical / Process LOTO |
 | THERMAL | Thermal isolation of hot or cryogenic surfaces. | Thermal LOTO |
 | GRAVITATIONAL | Physical blocks to prevent suspended masses from falling. | Gravitational LOTO |
 | OTHER | Controlled fallback for non-standard energy isolation (e.g., radiation, vacuum) requiring mandatory description. | Controlled Fallback (`§2.3`) |
@@ -423,23 +423,23 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| MAPPED | The asset is correctly linked to its active spatial representation in the twin. | Digital Linking |
-| UNMAPPED | The asset's spatial representation is missing or unpositioned. | Incomplete Twin |
+| MAPPED | The Equipment Unit is linked to its active Spatial Representation. | Digital Linking |
+| UNMAPPED | The Equipment Unit's spatial representation is missing or unpositioned. | Incomplete Twin |
 | SYNC_ERROR | Consistency or loading error between the graphics engine and the DB. | Synchronization Error |
 
 #### 4.30 TelemetrySignal.signalType
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| TEMPERATURE | Thermal measurement. | Temperature Sensor |
-| PRESSURE | Fluid/gas pressure measurement. | Pressure Sensor |
-| VIBRATION | Mechanical oscillation measurement. | Vibration Analysis |
-| FLOW_RATE | Flow rate measurement. | Flowmeter |
-| VOLTAGE | Electrical voltage measurement. | Voltage Sensor |
-| CURRENT | Electrical current measurement. | Ammeter / Current Transformer (CT) |
-| RPM | Angular velocity measurement. | Tachometer |
-| OPERATING_HOURS | Monotonic cumulative operating hour counter (`MTTO-023`). | Usage Hour Meter |
-| CYCLES | Monotonic cumulative start/actuation counter (`MTTO-023`). | Cycle Counter |
+| TEMPERATURE | Process or surface temperature measurement (e.g., degC). | Temperature Sensor |
+| PRESSURE | Fluid or gas gauge/absolute pressure measurement (e.g., psig, bar). | Pressure Sensor |
+| VIBRATION | Mechanical vibration velocity or acceleration measurement (e.g., mm/s RMS). | Vibration Analysis |
+| FLOW_RATE | Volumetric or mass flow rate measurement (e.g., m3/h). | Flowmeter |
+| VOLTAGE | Electrical potential measurement (e.g., V). | Voltage Sensor |
+| CURRENT | Electrical current draw measurement (e.g., A). | Ammeter / Current Transformer (CT) |
+| RPM | Rotational shaft speed measurement (RPM). | Tachometer |
+| OPERATING_HOURS | Monotonic cumulative operating hour counter. | Usage Hour Meter (MTTO-023) |
+| CYCLES | Monotonic cumulative start/actuation counter. | Cycle Counter (MTTO-023) |
 | DISTANCE | Cumulative travel/distance measurement (`KILOMETERS`). | Distance / Odometer Sensor |
 | WEAR_DEPTH_MM | Component wear/thickness loss measurement (`WEAR_DEPTH_MM`). | Wear / Ultrasonic Thickness Sensor |
 
@@ -448,7 +448,7 @@ This segregation allows for:
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
 | VISIBLE | Layer actively displayed in the spatial viewer. | Rendered State |
-| HIDDEN | Layer temporarily hidden. | Rendered State |
+| HIDDEN | Layer excluded from rendering in the active Spatial Viewport. | Rendered State |
 | GHOSTED | Layer visible with transparency to reveal interiors. | Rendered State |
 
 #### 4.32 WorkOrderIsolation.isolationStatus
@@ -458,7 +458,7 @@ This segregation allows for:
 | PENDING_ISOLATION | Isolation point linked to Work Order, physical lockout not yet applied. | LOTO Matrix Preparation |
 | ISOLATED | Physical padlock and tag applied, awaiting physical Try-Out verification. | OSHA 1910.147 (d)(4) |
 | VERIFIED_ZERO_ENERGY | Physical lockout and Try-Out attestation confirmed at zero energy. | OSHA 1910.147 (d)(6) |
-| LEASED_OFFLINE | Governed by an active HMAC-SHA256 cryptographic offline safety lease (`ADR-006`). | Distributed LOTO Safety Lease |
+| LEASED_OFFLINE | Governed by an active HMAC-SHA256 cryptographic offline safety lease for disconnected field execution. | Distributed LOTO Safety Lease (ADR-006) |
 | RELEASED | Padlock removed and energy restored following formal Work Permit closure. | LOTO Restoration |
 
 #### 4.33 WorkOrderIsolation.tryOutMethod
@@ -512,9 +512,9 @@ This segregation allows for:
 | --- | --- | --- |
 | ACCESS | Short-lived bearer token for authenticated session authorization. | IAM Session Control |
 | SESSION_REFRESH | Cryptographic token for rotating expired access tokens. | IAM Session Control |
-| REGISTRATION | Single-use onboarding token for initial account activation (`UC-ADM-014`). | Provisioning Security |
-| PASSWORD_RESET | Single-use recovery token for credential reset (`UC-ADM-014`). | Credential Recovery |
-| OFFLINE_LOTO_LEASE | Bounded HMAC-SHA256 token authorizing disconnected LOTO operations (`ADR-006`). | Field Safety Cryptography |
+| REGISTRATION | Single-use onboarding token for initial account activation. | Provisioning Security (UC-ADM-014) |
+| PASSWORD_RESET | Single-use recovery token for credential reset. | Credential Recovery (UC-ADM-014) |
+| OFFLINE_LOTO_LEASE | Bounded HMAC-SHA256 token authorizing disconnected LOTO operations. | Field Safety Cryptography (ADR-006) |
 
 #### 4.38 IdempotencyLog.status
 
@@ -528,7 +528,7 @@ This segregation allows for:
 
 | Value | Meaning | Reference Norm / Concept |
 | --- | --- | --- |
-| ASSETS | Management of taxonomy, equipment, and plans. | Assets Domain |
+| ASSETS | Management of taxonomy, equipment, and plans. | Asset Management Domain |
 | MAINTENANCE | Management of requests, backlog, and history. | Maintenance Domain |
 | INVENTORY | Management of spare parts, warehouses, and movements. | Inventory Domain |
 | SAFETY | Management of telemetry, LOTO permits, and isolations. | Safety Domain |

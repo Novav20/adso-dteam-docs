@@ -1,7 +1,7 @@
 ---
 id: DT-UI-CTR-001
-version: "1.0"
-updated: 2026-12-18
+version: "1.1"
+updated: 2026-12-30
 status: Approved
 author: Juan David Julio
 standards:
@@ -61,7 +61,7 @@ public record EquipmentUnitLookupDto
     public string? FunctionalLocationTag { get; init; }
     public required string EquipmentClassName { get; init; }
     public int? Criticality { get; init; }
-    public required EquipmentLifecycleStatus LifecycleStatus { get; init; }
+    public required EquipmentUnitLifecycleStatus LifecycleStatus { get; init; }
     public int MappedSignalCount { get; init; }
     public required bool HasBoundaries { get; init; }
     public string? BoundaryStart { get; init; }

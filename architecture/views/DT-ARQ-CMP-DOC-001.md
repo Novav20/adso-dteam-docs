@@ -1,7 +1,7 @@
 ---
 id: DT-ARQ-CMP-DOC-001
-version: "1.7"
-updated: 2026-12-18
+version: "1.8"
+updated: 2026-12-30
 status: Approved
 author: Juan David Julio
 standards:
@@ -199,7 +199,7 @@ The 8 typed SignalR event records (`LotoHeartbeatAck` emits a scalar `DateTimeOf
 | **`RolePermissionsUpdatedEvent`** | `RoleId` (`Guid`), `RoleName` (`string`), `AffectedUserIds` (`IReadOnlyList<Guid>`), `UpdatedByUserId` (`Guid`), `UpdatedAtUtc` (`DateTimeOffset`). |
 | **`SessionRevocationEvent`** | `TargetUserId` (`Guid`), `RevokedTokenId` (`Guid?`), `Reason` (`string`), `RevokedByUserId` (`Guid`), `RevokedAtUtc` (`DateTimeOffset`). |
 | **`WorkPermitStatusEvent`** | `WorkPermitId` (`Guid`), `PermitIdentifier` (`string`), `EquipmentUnitId` (`Guid`), `PreviousStatus` (`WorkPermitStatus`), `NewStatus` (`WorkPermitStatus`), `IsExpiringSoon` (`bool`), `OccurredAtUtc` (`DateTimeOffset`). |
-| **`WorkOrderTransitionEvent`** | `WorkOrderId` (`Guid`), `WorkOrderNumber` (`string`), `EquipmentUnitId` (`Guid`), `OldStatus` (`WorkOrderStatus`), `NewStatus` (`WorkOrderStatus`), `TriggeredByUserId` (`Guid`), `OccurredAtUtc` (`DateTimeOffset`). |
+| **`WorkOrderTransitionEvent`** | `WorkOrderId` (`Guid`), `WorkOrderNumber` (`string`), `EquipmentUnitId` (`Guid`), `OldStatus` (`WorkOrderCurrentStatus`), `NewStatus` (`WorkOrderCurrentStatus`), `TriggeredByUserId` (`Guid`), `OccurredAtUtc` (`DateTimeOffset`). |
 | **`AssetSwapCompletedEvent`** | `InstallationId` (`Guid`), `FunctionalLocationTag` (`string`), `DismountedSerialNumber` (`string`), `InstalledSerialNumber` (`string`), `CryptographicHash` (`string`), `Timestamp` (`DateTimeOffset`). |
 
 ### 5.2. Dual-Lane Ingestion & Development Demo Burst Pattern
